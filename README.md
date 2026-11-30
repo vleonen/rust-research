@@ -163,6 +163,38 @@ The full attempt record is preserved in `scripts/26-bolt-rustc.sh`. Revisiting
 needs a host with ≥48 GB RAM + swap (or relaxed perf paranoia) — the pipeline
 steps are already scripted.
 
+## Input-binary integrity audit
+
+Because the `bolt` / `lto-pgo-bolt` variants each rebuild their BOLT input
+(relocs + unstripped), we verified — per the typst incident — that every input
+actually carried the codegen it was supposed to have. Method: `.text` section
+fingerprint (all `.text*` + `.bolt.org.text`) of every artifact, plus
+`perf stat` instruction counts.
+
+1. **`lto-pgo-bolt` inputs vs `lto-pgo` artifacts** — byte-exact `.text` match
+   for ripgrep (2,461,421), ruff (17,197,856), tokei (2,199,254): all three
+   inputs carried full PGO codegen. typst was the sole offender (input 25.75 MB
+   vs expected 19.43 MB — no-PGO build; fixed and re-measured, see below).
+2. **`bolt` inputs vs `baseline` artifacts** — BOLT preserves its input's
+   `.text` in `.bolt.org.text`, which matched the baseline `.text` byte-exact
+   for all four apps (e.g. ripgrep 2,810,582, ruff 20,559,712): no PGO/LTO
+   contamination of BOLT-only inputs.
+3. **Toolchain-rebuild boundary**: ripgrep's `baseline`/`lto` artifacts predate
+   the stage1 rebuild that added the profiler runtime. Closed with data:
+   (a) the post-rebuild `bolt` input preserved `.text` byte-identical to the
+   pre-rebuild baseline artifact; (b) `perf stat` on ripgrep `lto` (pre) vs
+   `lto-pgo` (post) shows only the expected PGO inlining delta
+   (instructions −4.4%, L1-icache misses −13.5%) — no unrelated codegen shift.
+4. **`perf stat` cross-check on typst** (`lto-pgo` vs `lto-pgo-bolt`): the
+   broken input executed 19.92 G instructions ≈ baseline (19.95 G) instead of
+   the PGO build's 17.36 G — this counter signature (plus `.text` size) is the
+   fast way to detect missing-PGO builds. Saved in
+   `results/perfstat-typst.csv`.
+
+Corrected typst result: `lto-pgo-bolt` = −11.2% (ties `lto-pgo` at −11.6%;
+the residual 0.4 pt is the unstripped+reloc binary's loader startup). The
+invalid artifact is preserved at `artifacts/typst/lto-pgo-bolt-old-invalid/`.
+
 ## Caveats & notes (methodology)
 
 - std is not instrumented (app-level PGO only); rustc's own dist PGO
