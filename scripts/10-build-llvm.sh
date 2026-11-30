@@ -20,6 +20,11 @@ if [ ! -f "$LLVM_BUILD/CMakeCache.txt" ]; then
     -DCMAKE_INSTALL_PREFIX="$LLVM_INSTALL" \
     -DCMAKE_C_COMPILER=gcc \
     -DCMAKE_CXX_COMPILER=g++ \
+    -DCMAKE_C_FLAGS="-Wa,--emit-relocs" \
+    -DCMAKE_CXX_FLAGS="-Wa,--emit-relocs" \
+    -DCMAKE_EXE_LINKER_FLAGS="-Wl,--emit-relocs" \
+    -DCMAKE_SHARED_LINKER_FLAGS="-Wl,--emit-relocs" \
+    -DCMAKE_MODULE_LINKER_FLAGS="-Wl,--emit-relocs" \
     -DLLVM_ENABLE_PROJECTS="clang;lld;bolt" \
     -DLLVM_TARGETS_TO_BUILD="X86" \
     -DLLVM_ENABLE_ASSERTIONS=OFF \
