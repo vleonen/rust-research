@@ -66,15 +66,15 @@ Each cell: **Δ wall time vs baseline · binary `.text` size (KB, all `.text*` s
 
 | Scenario | baseline | full-LTO | PGO | LTO+PGO | BOLT | LTO+PGO+BOLT |
 |---|---|---|---|---|---|---|
-| rg-literal (ripgrep) | 2,745 | −1.5% · 2,515 | +1.0% · 2,495 | −1.3% · 2,404 | −0.0% · 868* | −0.9% · 907* |
-| rg-regex (ripgrep) | 2,745 | −1.6% · 2,515 | −4.9% · 2,495 | −5.8% · 2,404 | −1.6% · 868* | −6.0% · 907* |
-| ruff-check (ruff) | 20,078 | +0.5% · 18,513 | −23.7% · 17,287 | −24.0% · 16,795 | −6.8% · 4,466* | **−25.4%** · 5,043* |
-| tokei-kernel (tokei) | 2,547 | +2.8% · 2,316 | **−11.7%** · 2,335 | +0.3% · 2,148 | +7.5% · 820* | −1.9% · 942* |
-| typst-compile (typst) | 24,085 | −2.6% · 22,807 | −10.1% · 19,800 | **−11.6%** · 18,978 | −3.2% · 3,146* | −5.2% · 3,804* |
+| rg-literal (ripgrep) | 2,745 | −1.5% · 2,515 | +1.0% · 2,495 | −1.3% · 2,404 | −0.0% · 3,612* | −0.9% · 3,311* |
+| rg-regex (ripgrep) | 2,745 | −1.6% · 2,515 | −4.9% · 2,495 | −5.8% · 2,404 | −1.6% · 3,612* | −6.0% · 3,311* |
+| ruff-check (ruff) | 20,078 | +0.5% · 18,513 | −23.7% · 17,287 | −24.0% · 16,795 | −6.8% · 24,544* | **−25.4%** · 21,837* |
+| tokei-kernel (tokei) | 2,547 | +2.8% · 2,316 | **−11.7%** · 2,335 | +0.3% · 2,148 | +7.5% · 3,367* | −1.9% · 3,090* |
+| typst-compile (typst) | 24,085 | −2.6% · 22,807 | −10.1% · 19,800 | **−11.6%** · 18,978 | −3.2% · 27,232* | −11.2% · 19,366 |
 
-\* BOLT rewrites the section layout (splits hot/cold parts across `.text*`
-sections and adds metadata), so its `.text` is not directly comparable to the
-baseline. File sizes for all variants: `results/summary.md`, `results/results.csv`.
+\* BOLT outputs keep the original text (`.bolt.org.text`) plus the reordered
+hot code and relocation/metadata, so their `.text` total is larger than the
+baseline's — not directly comparable.
 
 (full medians, CVs, sizes: `results/summary.md`, `results/results.csv`)
 
@@ -84,9 +84,15 @@ baseline. File sizes for all variants: `results/summary.md`, `results/results.cs
 - **Fat LTO on top of project defaults is small or negative**: helps regex-heavy
   ripgrep slightly (−1.6%), hurts tokei (+2.8%). Several projects already ship
   thin LTO, so "baseline" is stronger than a raw `--release`.
-- **BOLT on a PGO-optimized build can backfire**: typst lto-pgo-bolt (−5.2%) is
-  *slower* than lto-pgo alone (−11.6%); tokei bolt (+7.5%) regresses. BOLT's
-  instrumented-layout ordering can conflict with the PGO-shaped layout.
+- **BOLT stacks safely on PGO when the input build is correct**: corrected
+  lto-pgo-bolt ties lto-pgo on typst (−11.2% vs −11.6%; the gap is the
+  unstripped+reloc binary's loader startup). The earlier apparent backfire
+  (−5.2%) was traced to an input build that had silently missed its PGO
+  codegen — `perf stat` showed instruction counts at baseline level
+  (19.92 G vs the PGO build's 17.36 G) and `.text` at 25.7 MB vs 19.4 MB.
+  Rebuilt correctly, BOLT preserves the instruction stream exactly and even
+  trims cycles ~2%. tokei remains the one genuine BOLT-on-baseline
+  regression (+7.5%).
 - **Full stack wins where PGO dominates**: ruff −25.4%, ripgrep-regex −6.0%.
 - App manifests matter: ruff/tokei/typst already enable thin LTO in their
   release profiles; baseline variants are therefore "project-tuned".

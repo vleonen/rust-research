@@ -9,7 +9,7 @@ RAW="$RESULTS/perfstat-raw"
 mkdir -p "$RAW"
 
 cd "$CORPORA/typst-doc"
-for V in lto-pgo lto-pgo-bolt baseline bolt; do
+for V in lto-pgo lto-pgo-bolt baseline bolt bolt-nosplit; do
   BIN="$ARTIFACTS/typst/$V/typst"
   [ -x "$BIN" ] || { echo "skip $V (no binary)"; continue; }
   echo "=== perf stat $V"
@@ -23,7 +23,7 @@ import sys, glob
 from collections import defaultdict
 
 raw_dir, out_csv = sys.argv[1], sys.argv[2]
-VARIANTS = ["baseline", "lto-pgo", "bolt", "lto-pgo-bolt"]
+VARIANTS = ["baseline", "lto-pgo", "bolt", "bolt-nosplit", "lto-pgo-bolt"]
 data = {}  # variant -> generic-event -> summed aggregate
 for v in VARIANTS:
     counts = defaultdict(float)

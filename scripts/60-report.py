@@ -37,7 +37,7 @@ def text_bytes(p: Path):
         found = False
         for line in out.splitlines():
             parts = line.split()
-            if parts and parts[0].startswith(".text"):
+            if parts and (parts[0].startswith(".text") or parts[0].startswith(".bolt.org.text")):
                 total += int(parts[1])
                 found = True
         return total if found else None
