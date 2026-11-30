@@ -78,6 +78,21 @@ baseline's — not directly comparable.
 
 (full medians, CVs, sizes: `results/summary.md`, `results/results.csv`)
 
+### `.text` size changes (Δ vs baseline `.text`)
+
+Baseline `.text` sizes: ripgrep 2,745 KB · ruff 20,078 KB · tokei 2,547 KB · typst 24,085 KB.
+
+| App | full-LTO | PGO | LTO+PGO | BOLT | LTO+PGO+BOLT |
+|---|---|---|---|---|---|
+| ripgrep | −8.4% | −9.1% | −12.4% | +31.6%* | +20.6%* |
+| ruff | −7.8% | −13.9% | −16.3% | +22.2%* | +8.8%* |
+| tokei | −9.1% | −8.3% | −15.7% | +32.2%* | +21.3%* |
+| typst | −5.3% | −17.8% | −21.2% | +13.1%* | −19.7% |
+
+\* BOLT rows are inflated by relocations, metadata and the preserved original
+text (`.bolt.org.text`) — not comparable to baseline. The corrected typst
+`lto-pgo-bolt` (−19.7%) reflects its own PGO-built input.
+
 ### Key findings
 - **PGO is the biggest lever for compute-heavy apps**: ruff −24%, typst −10%,
   tokei −12%. ripgrep's literal search (I/O + SIMD memchr bound) sees nothing.
@@ -94,6 +109,10 @@ baseline's — not directly comparable.
   trims cycles ~2%. tokei remains the one genuine BOLT-on-baseline
   regression (+7.5%).
 - **Full stack wins where PGO dominates**: ruff −25.4%, ripgrep-regex −6.0%.
+- **Code size**: fat LTO trims `.text` 5–9%; PGO compounds the reduction when
+  stacked on LTO (−12…−21% — inlining removes code rather than moving it).
+  BOLT outputs grow from relocation/metadata and the preserved original text,
+  so their `.text` is not directly comparable (see table above).
 - App manifests matter: ruff/tokei/typst already enable thin LTO in their
   release profiles; baseline variants are therefore "project-tuned".
 
