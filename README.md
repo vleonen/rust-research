@@ -95,6 +95,75 @@ Baseline = each project's own `release` defaults (several already opt into thin 
 - tokei numbers retain CV ≈ 5% (syscall-heavy parallel walk); effects
   cross-checked by two independent runs.
 
+## Phase 6 — rustc self-optimization (PGO)
+
+The compiler itself was optimized with bootstrap-managed PGO
+(`rust.profile-generate` → training → `rust.profile-use`, stage2 flow) and
+registered as the `research-pgo` toolchain next to the plain `research-base`.
+Training workload: clean release builds of all four target apps.
+
+`scripts/70-compile-bench.sh` measures clean-release-build wall time of each
+app under both toolchains (`results/compile-times.md`).
+
+### Results: PGO'd rustc compiles everything faster
+
+| App build | research-base | research-pgo | Δ |
+|---|---|---|---|
+| ripgrep | 8.74 s | 7.81 s | **−7.8%** |
+| ruff | 229.7 s | 225.4 s | −1.9% |
+| tokei | 15.8 s | 13.2 s | **−16.6%** |
+| typst | 165.1 s | 158.4 s | −3.9% |
+
+(median clean-release-build wall time, 2 runs, i7-13700)
+
+### Code size (.text section)
+
+Full LTO shrinks the `.text` section by 5–9% across all four apps
+(cross-crate dead-code elimination):
+
+| binary | original | full-LTO | Δ |
+|---|---|---|---|
+| ripgrep | 2,744 KB | 2,515 KB | −8.4% |
+| ruff | 20,077 KB | 18,513 KB | −7.8% |
+| tokei | 2,547 KB | 2,315 KB | −9.1% |
+| typst | 24,085 KB | 22,806 KB | −5.3% |
+
+The rustc executable is a thin launcher (~0.3 KB `.text`); the compiler code
+lives in `librustc_driver.so`: research-base 112,396 KB vs research-pgo
+112,313 KB `.text` (PGO reshapes layout, size ~unchanged). Per-variant `.text`
+values are in `results/summary.md` and `results.csv`.
+
+Caveats: the PGO profile was trained on exactly these four builds
+(train = test again), so gains on unseen workloads will be smaller than the
+upper bound shown here — rust-lang's own dist PGO reports single-digit
+percent wins on general workloads. The instrumented-training step also required
+two bootstrap quirks worth knowing: `profile-generate` only applies at
+**stage 2**, and `[target.<triple>] rustflags` **shadows** `[rust] rustflags`.
+
+### BOLT of `librustc_driver` — blocked, documented
+
+BOLT-ing the compiler driver on this host (30 GB RAM, no swap) was attempted
+three ways and is recorded as infeasible here:
+
+1. **glibc + `llvm-bolt --instrument`**: OOM-killed at **25.2 GB RSS**
+   (227,030 functions in the driver; `--no-threads` peak identical — the cost
+   is per-function metadata, not thread overhead).
+2. **jemalloc `LD_PRELOAD`**: applied **only to the `llvm-bolt` process
+   itself** (never to the rustc driver or any instrumented binary at runtime).
+   Instrumentation *succeeded* (same 25.3 GB peak), but the instrumented
+   driver — running with no `LD_PRELOAD` at all — then **SIGSEGVs** rustc on
+   real workloads (small build-script crates profile fine; larger crate graphs
+   crash). BOLT instrumentation of a PGO'd shared library with `.cold`
+   fragments is not robust here (611 object-hash collisions, 391 functions
+   skipped). The allocator choice on the BOLT side therefore did not cause the
+   crash.
+3. **perf sampling route**: blocked by host policy
+   (`kernel.perf_event_paranoid = 4`, requires root to relax).
+
+The full attempt record is preserved in `scripts/26-bolt-rustc.sh`. Revisiting
+needs a host with ≥48 GB RAM + swap (or relaxed perf paranoia) — the pipeline
+steps are already scripted.
+
 ## Caveats & notes (methodology)
 
 - std is not instrumented (app-level PGO only); rustc's own dist PGO

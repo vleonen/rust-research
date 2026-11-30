@@ -3,7 +3,6 @@
 import csv
 import json
 import subprocess
-import sys
 from pathlib import Path
 
 ROOT = Path("/home/vleonen/src/rust-research")
@@ -18,12 +17,25 @@ SCENARIOS = {
     "tokei": ["tokei-kernel"],
     "typst": ["typst-compile"],
 }
+BIN = {"ripgrep": "rg", "ruff": "ruff", "tokei": "tokei", "typst": "typst"}
 
 def size_mb(p: Path) -> float:
     try:
         return p.stat().st_size / 1e6
     except FileNotFoundError:
         return float("nan")
+
+def text_bytes(p: Path):
+    """Size of the .text section via binutils `size -A` (bytes, or None)."""
+    try:
+        out = subprocess.check_output(["size", "-A", str(p)], text=True)
+        for line in out.splitlines():
+            parts = line.split()
+            if parts and parts[0] == ".text":
+                return int(parts[1])
+    except Exception:
+        pass
+    return None
 
 def load(app, variant, scn):
     f = RAW / f"{app}-{variant}-{scn}.json"
@@ -43,14 +55,16 @@ for app in APPS:
             if r is None:
                 continue
             delta = (r["median"] / base["median"] - 1) * 100 if base else float("nan")
+            binpath = ARTIFACTS / app / v / BIN[app]
+            tb = text_bytes(binpath)
             rows.append({
                 "app": app, "scenario": scn, "variant": v,
                 "median_ms": round(r["median"] * 1000, 1),
                 "stddev_ms": round(r["stddev"] * 1000, 1),
                 "cv_pct": round(r["stddev"] / r["median"] * 100, 2),
                 "delta_pct_vs_baseline": round(delta, 2),
-                "size_mb": round(size_mb(ARTIFACTS / app / v / {"ripgrep": "rg", "ruff": "ruff",
-                                                                "tokei": "tokei", "typst": "typst"}[app]), 1),
+                "size_mb": round(size_mb(binpath), 1),
+                "text_kb": round(tb / 1024, 1) if tb else "",
             })
 
 with open(RESULTS / "results.csv", "w", newline="") as f:
@@ -64,15 +78,51 @@ lines = ["# Rust LTO / PGO / BOLT benchmark results", "",
          "Median wall time of 30 hyperfine runs, pinned to P-cores.", ""]
 for scn in sorted({s for ss in SCENARIOS.values() for s in ss}):
     lines.append(f"## {scn}")
-    lines.append("| app | variant | median ms | CV % | vs baseline | size MB |")
-    lines.append("|---|---|---|---|---|---|")
+    lines.append("| app | variant | median ms | CV % | vs baseline | size MB | .text KB |")
+    lines.append("|---|---|---|---|---|---|---|")
     for r in rows:
         if r["scenario"] != scn:
             continue
         d = r["delta_pct_vs_baseline"]
         dtxt = f"{d:+.1f}%" if d == d else "n/a"
-        lines.append(f"| {r['app']} | {r['variant']} | {r['median_ms']} | {r['cv_pct']} | {dtxt} | {r['size_mb']} |")
+        tk = r["text_kb"]
+        lines.append(f"| {r['app']} | {r['variant']} | {r['median_ms']} | {r['cv_pct']} | {dtxt} | {r['size_mb']} | {tk} |")
     lines.append("")
+
+# code-size section: original (baseline) vs full-LTO, per app; plus rustc
+lines.append("## Code size (.text section)")
+lines.append("")
+lines.append("| binary | original (.text KB) | full-LTO (.text KB) | Δ |")
+lines.append("|---|---|---|---|")
+for app in APPS:
+    tb = text_bytes(ARTIFACTS / app / "baseline" / BIN[app])
+    tl = text_bytes(ARTIFACTS / app / "lto" / BIN[app])
+    if tb and tl:
+        d = (tl / tb - 1) * 100
+        lines.append(f"| {app} | {tb // 1024:,} | {tl // 1024:,} | {d:+.1f}% |")
+
+base_bin = ROOT / "rust/src/build/host/stage1-plain"
+pgo_bin = ROOT / "rust/src/build/host/stage2"
+def driver(p):
+    try:
+        return sorted(p.glob("lib/librustc_driver-*.so"))[0]
+    except IndexError:
+        return None
+
+for label, root in (("rustc (research-base)", base_bin), ("rustc (research-pgo)", pgo_bin)):
+    tbin = text_bytes(root / "bin" / "rustc")
+    drv = driver(root)
+    tdrv = text_bytes(drv) if drv else None
+    if tdrv:
+        lines.append(f"| {label} — bin/rustc | {tbin // 1024:,} | — | — |" if tbin else
+                     f"| {label} — bin/rustc | n/a | — | — |")
+        lines.append(f"| {label} — librustc_driver | — | {tdrv // 1024:,} | — |")
+
+lines.append("")
+lines.append("Note: the rustc executable is a thin launcher (~0.3 KB .text); all")
+lines.append("compiler code lives in librustc_driver.so. BOLT/unstripped variants")
+lines.append("carry relocation + symbol data, so their file sizes are not comparable.")
+lines.append("")
 
 (RESULTS / "summary.md").write_text("\n".join(lines))
 print(f"wrote {RESULTS/'results.csv'} and {RESULTS/'summary.md'} ({len(rows)} rows)")
