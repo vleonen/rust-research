@@ -62,14 +62,19 @@ results/           raw hyperfine JSON, results.csv, summary.md
 
 Machine: bz-vl (i7-13700, P-core pinned). Toolchain: rustc 1.94.1-dev on stock LLVM 21.1.8.
 Baseline = each project's own `release` defaults (several already opt into thin LTO).
+Each cell: **Δ wall time vs baseline · binary `.text` size (KB, all `.text*` sections)**.
 
-| Scenario | lto | pgo | lto-pgo | bolt | lto-pgo-bolt |
-|---|---|---|---|---|---|
-| rg-literal (ripgrep) | −1.5% | +1.0% | −1.3% | −0.0% | −0.9% |
-| rg-regex (ripgrep) | −1.6% | −4.9% | −5.8% | −1.6% | **−6.0%** |
-| ruff-check (ruff) | +0.5% | **−23.7%** | −24.0% | −6.8% | **−25.4%** |
-| tokei-kernel (tokei) | +2.8% | **−11.7%** | +0.3% | +7.5% | −1.9% |
-| typst-compile (typst) | −2.6% | −10.1% | **−11.6%** | −3.2% | −5.2% |
+| Scenario | baseline | full-LTO | PGO | LTO+PGO | BOLT | LTO+PGO+BOLT |
+|---|---|---|---|---|---|---|
+| rg-literal (ripgrep) | 2,745 | −1.5% · 2,515 | +1.0% · 2,495 | −1.3% · 2,404 | −0.0% · 868* | −0.9% · 907* |
+| rg-regex (ripgrep) | 2,745 | −1.6% · 2,515 | −4.9% · 2,495 | −5.8% · 2,404 | −1.6% · 868* | −6.0% · 907* |
+| ruff-check (ruff) | 20,078 | +0.5% · 18,513 | −23.7% · 17,287 | −24.0% · 16,795 | −6.8% · 4,466* | **−25.4%** · 5,043* |
+| tokei-kernel (tokei) | 2,547 | +2.8% · 2,316 | **−11.7%** · 2,335 | +0.3% · 2,148 | +7.5% · 820* | −1.9% · 942* |
+| typst-compile (typst) | 24,085 | −2.6% · 22,807 | −10.1% · 19,800 | **−11.6%** · 18,978 | −3.2% · 3,146* | −5.2% · 3,804* |
+
+\* BOLT rewrites the section layout (splits hot/cold parts across `.text*`
+sections and adds metadata), so its `.text` is not directly comparable to the
+baseline. File sizes for all variants: `results/summary.md`, `results/results.csv`.
 
 (full medians, CVs, sizes: `results/summary.md`, `results/results.csv`)
 
@@ -116,22 +121,10 @@ app under both toolchains (`results/compile-times.md`).
 
 (median clean-release-build wall time, 2 runs, i7-13700)
 
-### Code size (.text section)
-
-Full LTO shrinks the `.text` section by 5–9% across all four apps
-(cross-crate dead-code elimination):
-
-| binary | original | full-LTO | Δ |
-|---|---|---|---|
-| ripgrep | 2,744 KB | 2,515 KB | −8.4% |
-| ruff | 20,077 KB | 18,513 KB | −7.8% |
-| tokei | 2,547 KB | 2,315 KB | −9.1% |
-| typst | 24,085 KB | 22,806 KB | −5.3% |
-
-The rustc executable is a thin launcher (~0.3 KB `.text`); the compiler code
-lives in `librustc_driver.so`: research-base 112,396 KB vs research-pgo
-112,313 KB `.text` (PGO reshapes layout, size ~unchanged). Per-variant `.text`
-values are in `results/summary.md` and `results.csv`.
+Note: the rustc executable is a thin launcher (~0.3 KB `.text`); the compiler
+code lives in `librustc_driver.so` — research-base 112,396 KB vs research-pgo
+112,313 KB `.text` (PGO reshapes layout, size ~unchanged). App `.text` sizes
+are in the combined results table above.
 
 Caveats: the PGO profile was trained on exactly these four builds
 (train = test again), so gains on unseen workloads will be smaller than the

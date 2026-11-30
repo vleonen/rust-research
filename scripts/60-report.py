@@ -26,13 +26,21 @@ def size_mb(p: Path) -> float:
         return float("nan")
 
 def text_bytes(p: Path):
-    """Size of the .text section via binutils `size -A` (bytes, or None)."""
+    """Sum of all .text* sections via binutils `size -A` (bytes, or None).
+
+    Sums every section named `.text*` so BOLT outputs (which split code into
+    .text/.text.unlikely/... during reordering) are counted fully.
+    """
     try:
         out = subprocess.check_output(["size", "-A", str(p)], text=True)
+        total = 0
+        found = False
         for line in out.splitlines():
             parts = line.split()
-            if parts and parts[0] == ".text":
-                return int(parts[1])
+            if parts and parts[0].startswith(".text"):
+                total += int(parts[1])
+                found = True
+        return total if found else None
     except Exception:
         pass
     return None
