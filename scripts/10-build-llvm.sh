@@ -13,9 +13,8 @@ fi
 
 mkdir -p "$LLVM_BUILD"
 
-if [ ! -f "$LLVM_BUILD/CMakeCache.txt" ]; then
-  echo "=== Configuring LLVM ==="
-  cmake -G Ninja -S "$LLVM_SRC/llvm" -B "$LLVM_BUILD" \
+echo "=== Configuring LLVM (always reconfigure — flags may have changed)"
+cmake -G Ninja -S "$LLVM_SRC/llvm" -B "$LLVM_BUILD" \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX="$LLVM_INSTALL" \
     -DCMAKE_C_COMPILER=gcc \
@@ -37,7 +36,6 @@ if [ ! -f "$LLVM_BUILD/CMakeCache.txt" ]; then
     -DLLVM_INCLUDE_EXAMPLES=OFF \
     -DLLVM_INSTALL_UTILS=ON \
     -DLLVM_PARALLEL_LINK_JOBS=4
-fi
 
 echo "=== Building LLVM (jobs=$BUILD_JOBS) ==="
 cmake --build "$LLVM_BUILD" -j "$BUILD_JOBS"
