@@ -7,13 +7,14 @@
 set -euo pipefail
 . "$(dirname "$0")/env.sh"
 
-STAGE1="$RUST_SRC/build/host/stage1"
-BASE_COPY="$RUST_SRC/build/host/stage1-plain"
-RPROF="$PROFILES/rustc-pgo"
 case "$(uname -m)" in
   aarch64|arm64) TARGET_TRIPLE="aarch64-unknown-linux-gnu" ;;
   *)             TARGET_TRIPLE="x86_64-unknown-linux-gnu" ;;
 esac
+
+STAGE1="$RUST_SRC/build/$TARGET_TRIPLE/stage1"
+BASE_COPY="$RUST_SRC/build/$TARGET_TRIPLE/stage1-plain"
+RPROF="$PROFILES/rustc-pgo"
 mkdir -p "$RPROF/raw"
 
 boot_toml() { # keep [rust] section consistent; $1 = profile-generate value or empty
@@ -29,6 +30,11 @@ download-ci-llvm = false
 llvm-config = "$LLVM_INSTALL/bin/llvm-config"
 llvm-has-rust-patches = false
 optimized-compiler-builtins = false
+# aarch64: +lse removes out-of-line atomic stub calls (CALL26 range fix);
+# NO --emit-relocs here — the PGO-instrumented driver is too large for
+# veneer-resolvable static relocs (see results/segv-investigation.md)
+rustflags = ["-Ctarget-feature=+lse", "-Clink-arg=-fuse-ld=lld"]
+rustflags = ["-Clink-arg=-Wl,--emit-relocs", "-Ctarget-feature=+lse"]
 
 [rust]
 channel = "release"
@@ -54,13 +60,13 @@ cd "$RUST_SRC"
 echo "=== Step 2/4: training on app workloads (instrumented stage2 rustc)"
 rm -f "$RPROF"/raw/*.profraw
 rustup toolchain uninstall research-pgo-gen >/dev/null 2>&1 || true
-rustup toolchain link research-pgo-gen "$RUST_SRC/build/host/stage2"
+rustup toolchain link research-pgo-gen "$RUST_SRC/build/$TARGET_TRIPLE/stage2"
 for APP in ripgrep ruff tokei typst; do
   echo "    training: $APP (clean build)"
   cd "$APPS/$APP"
   rm -rf target
   LLVM_PROFILE_FILE="$RPROF/raw/%p-%m.profraw" \
-    RUSTUP_TOOLCHAIN=research-pgo-gen cargo build --release --ignore-rust-version \
+    RUSTUP_TOOLCHAIN=research-pgo-gen cargo build -j 4 --release --ignore-rust-version \
     2>&1 | tail -n 1
 done
 
@@ -73,6 +79,6 @@ cd "$RUST_SRC"
 ./x.py build --stage 2 library 2>&1 | tail -n 3
 
 rustup toolchain uninstall research-pgo >/dev/null 2>&1 || true
-rustup toolchain link research-pgo "$RUST_SRC/build/host/stage2"
-"$RUST_SRC/build/host/stage2/bin/rustc" --version --verbose
+rustup toolchain link research-pgo "$RUST_SRC/build/$TARGET_TRIPLE/stage2"
+"$RUST_SRC/build/$TARGET_TRIPLE/stage2/bin/rustc" --version --verbose
 echo "PGO rustc build complete. Run 26-bolt-rustc.sh for the BOLT step."
