@@ -19,7 +19,6 @@ esac
 # the plain aarch64/x86 rustc (research toolchain); used for ALL app variants
 RUSTC_BIN="$RUST_SRC/build/$RSEARCH_TARGET_TRIPLE/stage1/bin/rustc"
 # the plain aarch64 rustc (research toolchain); used for ALL app variants
-
 BIN=$(app_bin "$APP")
 WS="$APPS/$APP"
 OUT="$ARTIFACTS/$APP/$VARIANT"
