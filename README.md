@@ -117,6 +117,13 @@ text (`.bolt.org.text`) — not comparable to baseline. The corrected typst
   release profiles; baseline variants are therefore "project-tuned".
 
 ### Caveats
+
+- tokei's `lto` variant is **bimodal across measurement sessions**
+  (~960 ms vs ~1,110 ms states; CV up to 6.7%) — the +2.8% figure quotes the
+  fast state; treat the lto tokei cell as ±10%.
+- tokei's BOLT training ran unpinned in an early attempt; the final binary
+  used pinned training. ripgrep/ruff BOLT training ran unpinned throughout
+  (profiles are valid either way — train=test held for all).
 - Training = benchmark workload (same corpus); measures best-case generalization.
 - std is not instrumented (app-level PGO only).
 - BOLT binaries are unstripped + carry relocs → their sizes are not comparable.
@@ -124,6 +131,50 @@ text (`.bolt.org.text`) — not comparable to baseline. The corrected typst
   removed from its manifest (metadata only) to allow `--emit-relocs`.
 - tokei numbers retain CV ≈ 5% (syscall-heavy parallel walk); effects
   cross-checked by two independent runs.
+
+## Case study: tokei-kernel — why BOLT regressed (+7.5%)
+
+tokei is the one workload where BOLT-on-baseline regresses. Counter and
+scaling-sweep evidence (`scripts/72`, `scripts/74`; `results/perfstat-tokei.csv`,
+`results/scaling-sweep/`) traces it to a **parallel-efficiency loss, not
+codegen**:
+
+**perf stat** (P-cores 0–7, `-r 10`): the BOLT binary is strictly better
+on-CPU — cycles −8.9%, instructions −1.5%, IPC +8.0% (2.41 vs 2.23),
+L1-icache misses per k-instruction −25%.
+
+**Scaling sweep** (wall time vs CPU width, Amdahl fit `wall(w) = S + P/w`):
+
+| variant | w=1 | w=2 | w=4 | w=8 | w=16 | serial S | serial % @w=8 |
+|---|---|---|---|---|---|---|---|
+| baseline | 4,711 ms | 2,170 ms | 1,144 ms | 1,086 ms | 751 ms | 246 ms | 22.6% |
+| bolt | 3,955 ms | 2,016 ms | 1,118 ms | 1,004 ms | 700 ms | **380 ms** | **37.9%** |
+| lto-pgo | 3,637 ms | 1,857 ms | 986 ms | 941 ms | 654 ms | 341 ms | 36.2% |
+
+At width 1 (zero contention possible) BOLT is **16% faster** than baseline —
+a pure per-thread codegen win. But its **serial/contended fraction grew +54%**
+(246 → 380 ms), and at width 8 that cost dominates: 37.9% of wall is serial,
+so the 16%-faster parallel part cannot pay for it. Effective parallelism
+(task-clock ÷ wall) drops from 7.4× to 6.4×.
+
+**Mechanism** (source inspection): tokei merges per-file results through a
+single global `parking_lot::Mutex` (`utils/fs.rs`) fed by a crossbeam channel.
+Baseline workers process files slower → merge arrivals spread out → low
+contention. BOLT workers arrive faster → lock contention grows non-linearly,
+and the Amdahl fit absorbs that as a larger serial cost. A minor addition: the
+12.3 MB unstripped+relocs binary loads slower than the 5.6 MB baseline.
+
+**Contrast with typst**: compute-bound workloads convert faster-per-thread
+directly into wall wins (corrected typst BOLT-on-PGO: −2.4% cycles, −11.2%
+wall). Serialization-bound workloads (tokei) convert it into contention. The
+same BOLT transform, opposite wall outcome — the discriminator is the
+workload's serial-fraction structure, not the BOLT flags (split vs no-split
+made no measurable difference here).
+
+**What would fix tokei**: shard the per-thread aggregation and merge once at
+the end; use a faster hasher for the language maps (SipHash → FxHash/ahash).
+Both are app-level changes — BOLT flag tuning cannot address global-mutex
+serialization.
 
 ## Phase 6 — rustc self-optimization (PGO)
 
