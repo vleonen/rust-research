@@ -10,6 +10,10 @@ set -euo pipefail
 STAGE1="$RUST_SRC/build/host/stage1"
 BASE_COPY="$RUST_SRC/build/host/stage1-plain"
 RPROF="$PROFILES/rustc-pgo"
+case "$(uname -m)" in
+  aarch64|arm64) TARGET_TRIPLE="aarch64-unknown-linux-gnu" ;;
+  *)             TARGET_TRIPLE="x86_64-unknown-linux-gnu" ;;
+esac
 mkdir -p "$RPROF/raw"
 
 boot_toml() { # keep [rust] section consistent; $1 = profile-generate value or empty
@@ -21,7 +25,7 @@ change-id = "ignore"
 [llvm]
 download-ci-llvm = false
 
-[target.x86_64-unknown-linux-gnu]
+[target.$TARGET_TRIPLE]
 llvm-config = "$LLVM_INSTALL/bin/llvm-config"
 llvm-has-rust-patches = false
 optimized-compiler-builtins = false

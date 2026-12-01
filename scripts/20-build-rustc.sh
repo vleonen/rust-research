@@ -4,6 +4,11 @@
 set -euo pipefail
 . "$(dirname "$0")/env.sh"
 
+case "$(uname -m)" in
+  aarch64|arm64) TARGET_TRIPLE="aarch64-unknown-linux-gnu" ;;
+  *)             TARGET_TRIPLE="x86_64-unknown-linux-gnu" ;;
+esac
+
 if [ ! -d "$RUST_SRC" ]; then
   echo "=== Cloning rust $RUSTC_TAG (shallow) ==="
   git clone --depth 1 --branch "$RUSTC_TAG" \
@@ -18,17 +23,18 @@ change-id = "ignore"
 [llvm]
 download-ci-llvm = false
 
-[target.x86_64-unknown-linux-gnu]
+[target.$TARGET_TRIPLE]
 llvm-config = "$LLVM_INSTALL/bin/llvm-config"
 llvm-has-rust-patches = false
 optimized-compiler-builtins = false
+rustflags = ["-Clink-arg=-Wl,--emit-relocs"]
 
 [rust]
 channel = "release"
 debug = false
+debuginfo-level-rustc = 1
 
 [build]
-# build the profiler runtime so -Cprofile-generate works for app PGO
 profiler = true
 EOF
 
@@ -37,9 +43,9 @@ cd "$RUST_SRC"
 ./x.py build --stage 1 library
 
 echo "=== Registering rustup toolchain '$RESEARCH_TOOLCHAIN_NAME' ==="
-# bootstrap puts the build dir inside the checkout: rust/src/build/host/stage1
+# bootstrap puts the build dir inside the checkout: rust/src/build/{host,$TRIPLE}/stage1
 STAGE1=""
-for CAND in "$RUST_SRC/build/host/stage1" "$RUST_SRC/build/x86_64-unknown-linux-gnu/stage1"; do
+for CAND in "$RUST_SRC/build/host/stage1" "$RUST_SRC/build/$TARGET_TRIPLE/stage1"; do
   [ -d "$CAND" ] && STAGE1="$CAND" && break
 done
 [ -n "$STAGE1" ] || { echo "stage1 sysroot not found" >&2; exit 1; }

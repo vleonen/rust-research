@@ -10,14 +10,21 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(dirname "$HERE")"
 IMAGE="${IMAGE:-rust-research-env:aarch64-v1}"
 
-# persistent cargo registry across container runs (toolchain stays in image)
-mkdir -p "$ROOT/.container-cargo-registry"
+# persistent cargo registry + rustup home across container runs
+mkdir -p "$ROOT/.container-cargo-registry" "$ROOT/.container-rustup"
 
 exec docker run --rm \
   --user "$(id -u):$(id -g)" \
   -v "$ROOT:/work" \
   -v "$ROOT/.container-cargo-registry:/usr/local/cargo/registry" \
+  -v "$ROOT/.container-rustup:/usr/local/rustup" \
   -w /work \
   -e RSEARCH_ROOT=/work \
   -e HOME=/home/builder \
-  "$IMAGE" bash -ec "$*"
+  "$IMAGE" bash -ec '
+    # first run: seed the persistent rustup home with the image-baked toolchain
+    if [ ! -d /work/.container-rustup/toolchains ]; then
+      cp -a /usr/local/rustup/. /work/.container-rustup/
+    fi
+    exec "$@"
+  ' init "$@"
