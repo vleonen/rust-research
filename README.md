@@ -221,19 +221,27 @@ crashed) and later produced a deterministic LLVM mid-end miscompile
 `ArgumentPromotionPass`).
 
 **Root cause** (gdb exit-breakpoint backtrace + relocation audit, full record
-in `results/segv-investigation.md`): the LLVM static libraries linked into
-`librustc_driver` were built **without emit-relocs flags**, leaving the
-driver relocation-sparse; any BOLT rewrite of a relocation-sparse binary
-corrupts it. The signature: `perf stat` instruction counts at *baseline*
-level (19.92 G vs the PGO build's 17.36 G) and `.text` at 25.7 MB vs 19.4 MB
-on the affected build.
+in `results/segv-investigation.md`): **two independent issues, now separated**:
 
-**Fix**: rebuild LLVM 21.1.8 with emit-relocs flags
-(`-Wa,--emit-relocs` on C/CXX, `-Wl,--emit-relocs` on all link modes,
-`scripts/10-build-llvm.sh`) and re-link the driver. After that, the full
-pipeline works: instrument (jemalloc-preloaded `llvm-bolt --instrument`,
-~25 GB RSS — run with swap), train on a clean ripgrep build, merge, optimize
-(`ext-tsp` + `hfsort+`).
+1. **Training SIGSEGV** (regex-syntax, `-j24`, no swap): memory exhaustion —
+   each rustc process maps the ~836 MB instrumented driver plus its own heap;
+   24 concurrent processes exceeded the no-swap 30 GB host. Fixed by enabling
+   15 GiB swap; the identical training then passed. (An earlier note in this
+   file claimed the fix was an "emit-relocs LLVM rebuild" — that rebuild was a
+   silent no-op due to a cmake cache-skip bug and is NOT part of the fix.)
+2. **memchr miscompile** (`LLVM ERROR: Invalid size request on a scalable
+   vector`, deterministic): BOLT-rewrite corruption of this driver — present
+   even in a pure rewrite with all transforms disabled — associated with
+   degenerate zero-size `.cold` stubs carrying **zero relocations** and data
+   objects in their padding regions (611 object-hash collisions). A fresh
+   instrument+train cycle (with swap) produced a driver that passes memchr and
+   regex-syntax; BOLT rewriting this artifact is therefore *nondeterministically*
+   unreliable — validate every output.
+
+**Fix applied**: 15 GiB swap + fresh instrument/train/optimize cycle
+(`scripts/26-bolt-rustc.sh`). The aarch64 LLVM build keeps
+`-Wl,--emit-relocs` linker flags on LLVM's own tools; note `-Wa,--emit-relocs`
+is invalid for GNU as and was removed.
 
 **Results** (median clean-release-build wall time, 2 runs): BOLT on the PGO'd
 compiler adds a further −1…−2.5% over PGO alone on three of four apps

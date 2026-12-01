@@ -1,12 +1,16 @@
 # Segfault investigation: BOLT-instrumented rustc driver
 
-> **RESOLVED (2026-12-01)**: root cause found — the LLVM static libraries
-> linked into `librustc_driver` were built without emit-relocs flags,
-> leaving the driver relocation-sparse; any BOLT rewrite corrupted it.
-> Fix: rebuild LLVM with `-Wa,--emit-relocs` / `-Wl,--emit-relocs`
-> (`scripts/10-build-llvm.sh`). The completed BOLT'd rustc (research-pgo-bolt)
-> compiles all four target apps correctly and beats PGO-only rustc on 3 of 4
-> compile-time benchmarks. Investigation record below preserved as-is.
+> **RESOLVED / CORRECTED (2026-12-01)**: two independent issues were
+> conflated. (1) Training SIGSEGV = memory exhaustion (`-j24` instrumented
+> builds, no swap) — fixed with 15 GiB swap. (2) memchr/regex-syntax
+> miscompile (`Invalid size request on a scalable vector`) = nondeterministic
+> BOLT-rewrite corruption of this driver (zero-reloc degenerate `.cold` stubs,
+> padding-region objects, 611 hash collisions) — mitigated by a fresh
+> instrument/train cycle whose output was validated. An "emit-relocs LLVM
+> rebuild" mentioned earlier was a silent no-op (cmake cache-skip bug) and is
+> NOT part of the fix. `-Wa,--emit-relocs` is invalid for GNU as; the driver
+> link keeps `-Wl,--emit-relocs` via rustflags. Investigation record below
+> preserved as-is; see README Phase 6b for the corrected summary.
 
 ## Symptom
 Training with the BOLT-instrumented `librustc_driver` (research-pgo-bolt
