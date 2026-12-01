@@ -4,6 +4,13 @@
 
 export RSEARCH_ROOT="${RSEARCH_ROOT:-/home/vleonen/src/rust-research}"
 
+# target triple for rust builds (host-derived; override via env)
+case "$(uname -m)" in
+  aarch64|arm64) RSEARCH_TARGET_TRIPLE="aarch64-unknown-linux-gnu" ;;
+  *)             RSEARCH_TARGET_TRIPLE="x86_64-unknown-linux-gnu" ;;
+esac
+export RSEARCH_TARGET_TRIPLE
+
 # LLVM 21.1.8 baseline (built from source)
 export LLVM_SRC="$RSEARCH_ROOT/llvm/src"
 export LLVM_BUILD="$RSEARCH_ROOT/llvm/build"

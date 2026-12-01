@@ -16,6 +16,10 @@ case "$VARIANT" in
   *) echo "unknown variant $VARIANT" >&2; exit 2;;
 esac
 
+# the plain aarch64/x86 rustc (research toolchain); used for ALL app variants
+RUSTC_BIN="$RUST_SRC/build/$RSEARCH_TARGET_TRIPLE/stage1/bin/rustc"
+# the plain aarch64 rustc (research toolchain); used for ALL app variants
+
 BIN=$(app_bin "$APP")
 WS="$APPS/$APP"
 OUT="$ARTIFACTS/$APP/$VARIANT"
@@ -30,7 +34,7 @@ LINKER_FLAGS=""
 
 cbuild() { # $1 = RUSTFLAGS string; cargo env vars may be set as prefix assignments by the caller
   echo "--- [$APP/$VARIANT] cargo build --release (rustflags: ${1:-none})"
-  RUSTFLAGS="${1:-}${LINKER_FLAGS}" rustup run "$RESEARCH_TOOLCHAIN_NAME" \
+  RUSTC="$RUSTC_BIN" RUSTFLAGS="${1:-}${LINKER_FLAGS}" \
     cargo build --release --bin "$BIN" --ignore-rust-version 2>&1 | tail -n 3
   cp "target/release/$BIN" "$OUT/$BIN"
 }
