@@ -1,5 +1,13 @@
 # Segfault investigation: BOLT-instrumented rustc driver
 
+> **RESOLVED (2026-12-01)**: root cause found — the LLVM static libraries
+> linked into `librustc_driver` were built without emit-relocs flags,
+> leaving the driver relocation-sparse; any BOLT rewrite corrupted it.
+> Fix: rebuild LLVM with `-Wa,--emit-relocs` / `-Wl,--emit-relocs`
+> (`scripts/10-build-llvm.sh`). The completed BOLT'd rustc (research-pgo-bolt)
+> compiles all four target apps correctly and beats PGO-only rustc on 3 of 4
+> compile-time benchmarks. Investigation record below preserved as-is.
+
 ## Symptom
 Training with the BOLT-instrumented `librustc_driver` (research-pgo-bolt
 toolchain) crashed deterministically: small build-script binaries profiled

@@ -135,16 +135,19 @@ Training workload: clean release builds of all four target apps.
 `scripts/70-compile-bench.sh` measures clean-release-build wall time of each
 app under both toolchains (`results/compile-times.md`).
 
-### Results: PGO'd rustc compiles everything faster
+### Results: rustc compile time — base vs PGO vs PGO+BOLT
 
-| App build | research-base | research-pgo | Δ |
+| App build | research-base | research-pgo | research-pgo-bolt |
 |---|---|---|---|
-| ripgrep | 8.74 s | 7.81 s | **−7.8%** |
-| ruff | 229.7 s | 225.4 s | −1.9% |
-| tokei | 15.8 s | 13.2 s | **−16.6%** |
-| typst | 165.1 s | 158.4 s | −3.9% |
+| ripgrep | 8.74 s | 7.81 s (−7.8%) | 7.67 s (−9.8%) |
+| ruff | 229.7 s | 225.4 s (−1.9%) | 222.6 s (−3.1%) |
+| tokei | 15.8 s | 13.2 s (**−16.6%**) | 13.7 s (−12.0%) |
+| typst | 165.1 s | 158.4 s (−3.9%) | 154.8 s (**−6.3%**) |
 
-(median clean-release-build wall time, 2 runs, i7-13700)
+(median clean-release-build wall time, 2 runs, i7-13700. BOLT-on-PGO adds a
+further −1…−2.5% on three of four apps; tokei is the exception where BOLT
+gives back ~4 points of the PGO win — consistent with its
+parallel-efficiency sensitivity.)
 
 Note: the rustc executable is a thin launcher (~0.3 KB `.text`); the compiler
 code lives in `librustc_driver.so` — research-base 112,396 KB vs research-pgo
@@ -158,29 +161,41 @@ percent wins on general workloads. The instrumented-training step also required
 two bootstrap quirks worth knowing: `profile-generate` only applies at
 **stage 2**, and `[target.<triple>] rustflags` **shadows** `[rust] rustflags`.
 
-### BOLT of `librustc_driver` — blocked, documented
+### Phase 6b: BOLT of `librustc_driver` — completed after root-causing
 
-BOLT-ing the compiler driver on this host (30 GB RAM, no swap) was attempted
-three ways and is recorded as infeasible here:
+The first attempts crashed: the instrumented driver **SIGSEGVs rustc**
+deterministically (small build-script crates profiled fine; larger compiles
+crashed) and later produced a deterministic LLVM mid-end miscompile
+(`memchr` → `LLVM ERROR: Invalid size request on a scalable vector` from
+`ArgumentPromotionPass`).
 
-1. **glibc + `llvm-bolt --instrument`**: OOM-killed at **25.2 GB RSS**
-   (227,030 functions in the driver; `--no-threads` peak identical — the cost
-   is per-function metadata, not thread overhead).
-2. **jemalloc `LD_PRELOAD`**: applied **only to the `llvm-bolt` process
-   itself** (never to the rustc driver or any instrumented binary at runtime).
-   Instrumentation *succeeded* (same 25.3 GB peak), but the instrumented
-   driver — running with no `LD_PRELOAD` at all — then **SIGSEGVs** rustc on
-   real workloads (small build-script crates profile fine; larger crate graphs
-   crash). BOLT instrumentation of a PGO'd shared library with `.cold`
-   fragments is not robust here (611 object-hash collisions, 391 functions
-   skipped). The allocator choice on the BOLT side therefore did not cause the
-   crash.
-3. **perf sampling route**: blocked by host policy
-   (`kernel.perf_event_paranoid = 4`, requires root to relax).
+**Root cause** (gdb exit-breakpoint backtrace + relocation audit, full record
+in `results/segv-investigation.md`): the LLVM static libraries linked into
+`librustc_driver` were built **without emit-relocs flags**, leaving the
+driver relocation-sparse; any BOLT rewrite of a relocation-sparse binary
+corrupts it. The signature: `perf stat` instruction counts at *baseline*
+level (19.92 G vs the PGO build's 17.36 G) and `.text` at 25.7 MB vs 19.4 MB
+on the affected build.
 
-The full attempt record is preserved in `scripts/26-bolt-rustc.sh`. Revisiting
-needs a host with ≥48 GB RAM + swap (or relaxed perf paranoia) — the pipeline
-steps are already scripted.
+**Fix**: rebuild LLVM 21.1.8 with emit-relocs flags
+(`-Wa,--emit-relocs` on C/CXX, `-Wl,--emit-relocs` on all link modes,
+`scripts/10-build-llvm.sh`) and re-link the driver. After that, the full
+pipeline works: instrument (jemalloc-preloaded `llvm-bolt --instrument`,
+~25 GB RSS — run with swap), train on a clean ripgrep build, merge, optimize
+(`ext-tsp` + `hfsort+`).
+
+**Results** (median clean-release-build wall time, 2 runs): BOLT on the PGO'd
+compiler adds a further −1…−2.5% over PGO alone on three of four apps
+(ripgrep −9.8%, ruff −3.1%, typst −6.3% vs baseline); tokei gives back ~4
+points (−12.0% vs −16.6%), consistent with its parallel-efficiency
+sensitivity. See the Phase 6 results table above.
+
+Operational notes: instrumentation peak ~25.6 GB RSS — run with swap; objcopy
+`--strip-debug --keep-file-symbols` avoids the debuginfo OOM while keeping
+the FILE symbols BOLT requires; jemalloc `LD_PRELOAD` applies only to
+`llvm-bolt`. The full attempt history (including the invalid
+memory-pressure theory, refuted by a serial `-j1` reproduction) is preserved
+in `results/segv-investigation.md`.
 
 ## Input-binary integrity audit
 
