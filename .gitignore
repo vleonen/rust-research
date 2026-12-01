@@ -1,3 +1,10 @@
-results/raw/
 logs/
 .fidelity-256mb
+.container-cargo-registry/
+llvm/
+rust/
+apps/
+corpora/
+artifacts/
+profiles/
+results/raw/
