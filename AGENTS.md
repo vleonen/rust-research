@@ -63,7 +63,9 @@ Numbered scripts run in order — each stage depends on the previous:
   recipe; override with `IMAGE=`; repo mounted at `/work`, so
   `RSEARCH_ROOT=/work` there). `hyperfine` 2.0.0 (aarch64) lives at
   `.container-tools/bin/hyperfine` (gitignored); `env.sh` puts it on PATH
-  when no system hyperfine exists.
+  when no system hyperfine exists. `perf stat` work uses
+  `rust-research-env:aarch64-v1.2` (= v1.1 + vendor kernel-matched perf,
+  `--security-opt seccomp=unconfined`).
 
 ## Hard-won gotchas (full records: README, `results/segv-investigation.md`)
 
@@ -92,9 +94,13 @@ Numbered scripts run in order — each stage depends on the previous:
   skips the copy for instrumented passes.
 - BOLT cells inherit their input's codegen: verify every `lto-pgo-bolt` input
   carries the intended codegen (`.text` fingerprint: `.bolt.org.text` in the
-  BOLT output is the input's `.text` byte-exact). On opi6, 3 of 4 matrix
-  lto-pgo-bolt inputs had silently lost cross-crate fat-LTO — see
-  `results/arm64-incidents.md`.
+  BOLT output is the input's `.text` byte-exact) **and** runtime instruction
+  counts (perf). On opi6, 3 of 4 matrix lto-pgo-bolt inputs are fat-LTO
+  builds whose `-Cprofile-use` had no runtime effect (executed instructions
+  lto-class, `.text` pgo-class): cargo 1.100.1/rustc 1.94.1 aarch64 applies
+  `-Cprofile-use` inertly to fresh-compiled deps in fat-LTO builds; it only
+  binds via the generate→use sequence, which cannot carry `--emit-relocs`.
+  See `results/arm64-incidents.md`.
 - The PGO training profile for the `pgo`/`lto-pgo` cells is collected on
   this machine by the cell's own instrumented build (`lto-pgo`'s
   instrumented pass is itself fat-LTO) and merged to `app.profdata`, which

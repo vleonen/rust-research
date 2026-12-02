@@ -40,7 +40,8 @@ were boot-time device noise).
   with the board; its instrumented intermediate had already been copied, so
   `artifacts/ruff/lto-pgo/ruff` held a second poisoned binary.
 - Strike count after this: 2/2 machine-level anomalies → a third one ends the
-  phase (none occurred).
+  phase (none occurred; the Phase-6 docker daemon wedge is ruled
+  non-strike — monitoring-side only, no workload lost to it).
 
 ## 2026-12-01 ~19:45 MSK — typst/baseline: openssl-sys probe fails (config bug, not a strike)
 
@@ -73,10 +74,10 @@ path to a 30-run measurement. The stale instrumented artifact was deleted
 
 Note the contrast, now resolved: ruff **lto-pgo-bolt**'s input build — the
 same flag set plus `--emit-relocs` and `strip=none` — completed normally
-earlier the same evening (its link did not stall because, per the audit
-below, cross-crate fat-LTO was absent from it: a much smaller link). That
-input failed the codegen audit for the separate reason recorded in the final
-entry.
+earlier the same evening (its link did not stall because `-Cprofile-use`
+never bound in that build shape — the Phase-6 root cause below — so there
+was no pgo-class fat-LTO link to perform). That input failed the codegen
+audit for the separate reason recorded in the final entry.
 
 ## 2026-12-02 — lto-pgo-bolt input-codegen audit: 3 of 4 inputs did not carry LTO+PGO
 
@@ -89,6 +90,10 @@ the input's `.text` byte-exact):
 | ruff | 17,933,360 | ~15.2–15.7 MB (pgo/lto class) | **invalid** — above baseline |
 | tokei | 1,993,124 | 1,798,512 | **invalid** — pgo-class (1,996,644), LTO missing |
 | typst | 21,833,016 | 16,502,912 | **invalid** — above baseline, matches the x86 invalid-artifact signature |
+
+(The table's "LTO?" column is a static-`.text`-size inference; the Phase-6
+section below re-verdicts it with runtime instruction counts — same
+conclusion, corrected mechanism.)
 
 ### Root-cause investigation (tokei as the control app; all builds byte-reproducible)
 
@@ -138,15 +143,82 @@ Findings:
 
 - Root cause is a cargo/rustc (1.100.1 / 1.94.1-dev aarch64) interaction;
   no remediation that preserves `--emit-relocs` was found within the
-  investigation budget (nine controlled builds). Hard stop per the
+  investigation budget (nine controlled builds; Phase 6 added five more,
+  runtime-verified — see the Phase-6 entry below). Hard stop per the
   two-strikes-equivalent rule for fix loops.
 - ripgrep `lto-pgo-bolt` is audit-valid and stands as a true full-stack cell.
-  ruff/tokei/typst `lto-pgo-bolt` cells are shipped as measured but are
-  **PGO+BOLT, not LTO+PGO+BOLT** (README arm64 table, footnote ‡); their
-  inputs are deterministic (tokei reproduced byte-exact across a clean
-  target rebuild), so the measurements are internally consistent.
+  ruff/tokei/typst `lto-pgo-bolt` cells are shipped as measured but their
+  `-Cprofile-use` had no runtime effect (lto-class executed instructions,
+  pgo-class `.text`) — **fat-LTO + BOLT without effective PGO, not
+  LTO+PGO+BOLT** (README arm64 table, footnote ‡); their inputs are
+  deterministic (tokei reproduced byte-exact across a clean target rebuild),
+  so the measurements are internally consistent. Phase 6 refined this
+  disposition: the "PGO+BOLT" label here and the "bitcode absent" mechanism
+  in the audit above are superseded by the Phase-6 entry (bitcode was
+  present; the flag is runtime-inert) — kept for attempt history per the
+  refuted-theory rule.
 - The `.text` fingerprint audit is a standing pre-commit step for every BOLT
   cell (AGENTS.md gotcha), per the x86 "typst incident" precedent.
+
+## 2026-12-02 (Phase 6) — fix attempts for the ‡ inputs: all refuted; mechanism corrected
+
+Phase 6 attempted to repair the three invalid `lto-pgo-bolt` inputs.
+First action: re-analyze the Phase-5 verbose capture. The original
+classification ("91 units with embed-bitcode=no") was a **parse bug** —
+units carrying both cargo's `-Cembed-bitcode=no` and the user's trailing
+`-Cembed-bitcode=yes` (last wins) had been bucketed as "no". Reparsed: zero
+`no-only` units; all 66 target lib deps carried embedded bitcode. **The
+bitcode-absence hypothesis is refuted** — the earlier embed-bitcode fix
+attempts were aimed at a non-mechanism.
+
+Ten further controlled builds (six distinct flag configurations, each on a
+fresh target, plus a runtime-verification rerun; verdicts by `.text` class
+and by runtime instruction counts on the host vendor perf):
+
+- `-Cembed-bitcode=yes` (RUSTFLAGS), manifest `lto="fat"` via `--config`,
+  target-scoped rustflags via `--config` (with/without embed flag), and
+  `-Clto=fat` moved into RUSTFLAGS: all fail. The last produces a hard
+  rustc error on host units (`embed-bitcode=no and -C lto are
+  incompatible`) because cargo emits its `no` before RUSTFLAGS regardless.
+- `cargo rustc` final-crate-only flags: refuted on arrival (deps must carry
+  bitcode for cross-crate LTO).
+- Runtime verification (host perf, CPUs 6,7): a fresh-target fat+use build
+  with any flag channel executes **68.00 G instructions — lto-class**, not
+  pgo-class (49–58 G), matching the matrix ‡ inputs (68.06 G).
+  `-Cprofile-use` loads without warnings but has **no runtime effect** in
+  one-shot fat-LTO builds on this toolchain.
+
+**Corrected mechanism**: cargo 1.100.1 applies `-Cprofile-use` silently but
+inertly to fresh-compiled dependencies in fat-LTO builds; `profile-use`
+only produces its documented effect through the generate→use
+fingerprint-reuse path (the cell sequence), which cannot carry
+`--emit-relocs` (BOLT requirement). Valid inputs are unobtainable via
+`cargo build` here; the arm64 `lto-pgo-bolt` cells stand as measured
+(PGO+BOLT-class), labeled ‡. Records: `results/perf-stat-analysis.md`
+(Phase-6 section, runtime numbers). Upstream-worthy: a minimal repro is
+tokei + `-Cprofile-use` in RUSTFLAGS + `-C lto=fat` via profile env on
+aarch64.
+
+## 2026-12-02 (Phase 6) — ruff/lto-pgo fourth launch, third stall: hangs in rustc codegen, permanently blocked
+
+Phase 6 retried ruff/lto-pgo on an isolated **fresh** target (prior stalls
+had happened in warm/contaminated targets — target state was the last
+untested variable), `timeout 10800` guard. Outcome: the cargo log's last
+three `Compiling` lines (`ty_module_resolver`, `ruff_python_formatter`,
+`tikv-jemallocator`) are byte-identical at +16 min and at +3 h — **zero
+progress for 2h44m**, exit 124 at the guard. Combined with launches 1–3
+(warm target, >3h49m stall, killed; relaunch interrupted externally;
+isolated fresh target, 3 h timeout), the
+hang is intrinsic: **rustc 1.94.1-dev aarch64 hangs compiling specific ruff
+crates while `-Cprofile-use` is active** — the same `profile-use` pathology
+family as the ‡ input builds (where it is silently inert instead of
+hanging). ruff/lto-pgo stays permanently blocked; the matrix stands at
+29/30. Separately, the docker daemon wedged (~18:55, `docker ps` hung
+>120 s) and self-recovered — monitoring-side only, no workload lost to it.
+(Note: the tokei `lto-pgo-bolt` artifact's `.text` reads 3,922.0 KB in the
+current CSV vs 3,921.7 KB in the Dec-1 CSV — the artifact was re-BOLTed by
+the clean-target rebuild after its timing run; the perf study measured the
+replacement, consistent with the +1.2 vs +1.0 cross-check.)
 
 ## 2026-12-02 12:50 MSK — perf-stat counters refine the lto-pgo-bolt ‡ audit (no strike)
 
@@ -156,7 +228,8 @@ bolt inputs execute plain-LTO-class instruction counts (tokei: 68.06 G ≈
 lto 68.00 G) with **no PGO-class instruction reduction** (pgo 49.41 G,
 lto-pgo 58.37 G). The README's "PGO applied" reads as: flag present in the
 build line; profile-guided *codegen benefit* absent — PGO's wins here come
-from LTO-stage inlining, which needs the bitcode cargo declines to embed.
-BOLT's layout work is confirmed real (icache-miss/1K −19%, iTLB-miss/1K −59%
-vs lto-pgo) but cannot offset +16.6% executed instructions. Honest cell
-label: within-crate-LTO + PGO-flag + BOLT.
+from LTO-stage inlining. BOLT's layout work is confirmed real (icache-miss/
+1K −19%, iTLB-miss/1K −59% vs lto-pgo) but cannot offset +16.6% executed
+instructions. Honest cell label (superseded by the Phase-6 entry below,
+which corrects the bitcode-based mechanism): within-crate-LTO +
+PGO-flag + BOLT.
