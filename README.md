@@ -149,11 +149,11 @@ baseline · binary `.text` size (KB, all `.text*` sections)**.
 
 | Scenario | baseline | full-LTO | PGO | LTO+PGO | BOLT | LTO+PGO+BOLT |
 |---|---|---|---|---|---|---|
-| rg-literal (ripgrep) | 1,206 · 2,432 | −1.3% · 2,258 | −4.5% · 2,268 | −6.6% · 2,009 | −3.1% · 4,932* | **−7.3%**‡ · 4,072* |
-| rg-regex (ripgrep) | 2,241 · 2,432 | −1.5% · 2,258 | −5.2% · 2,268 | −6.7% · 2,009 | −3.4% · 4,932* | **−7.0%**‡ · 4,072* |
+| rg-literal (ripgrep) | 1,206 · 2,432 | −1.3% · 2,258 | −4.5% · 2,268 | −6.6% · 2,009 | −3.1% · 4,932* | **−7.3%** · 4,072* |
+| rg-regex (ripgrep) | 2,241 · 2,432 | −1.5% · 2,258 | −5.2% · 2,268 | −6.7% · 2,009 | −3.4% · 4,932* | **−7.0%** · 4,072* |
 | ruff-check (ruff) | 12,044 · 16,620 | −0.4% · 15,379 | **−23.3%** · 15,224 | blocked† | −4.8% · 33,644* | −10.7%‡ · 35,336* |
-| tokei-kernel (tokei) | 4,743 · 2,166 | −0.2% · 1,900 | **−28.2%** · 1,950 | −20.3% · 1,756 | −10.8% · 4,377* | +1.0%‡ · 3,922* |
-| typst-compile (typst) | 3,950 · 20,292 | −1.1% · 19,097 | **−17.8%** · 16,815 | **−18.5%** · 16,116 | −6.9% · 40,996* | −7.8%‡ · 43,014* |
+| tokei-kernel (tokei) | 4,743 · 2,166 | −0.2% · 1,900 | **−28.2%** · 1,950 | −20.3% · 1,756 | −10.8% · 4,377* | −20.2% · 3,554* |
+| typst-compile (typst) | 3,950 · 20,292 | −1.1% · 19,097 | −17.8% · 16,815 | **−18.5%** · 16,116 | −6.9% · 40,996* | −17.7% · 32,612* |
 
 \* BOLT outputs keep the original text (`.bolt.org.text`) plus the reordered
 hot code, so a BOLT output's `.text` total is roughly the input's `.text`
@@ -172,23 +172,29 @@ fresh-target log localizes it to crate codegen, believed the same site).
 Four launches, three stalls — permanently blocked. Single blocked cell —
 29/30 cells shipped.
 
-‡ input-codegen audit: ripgrep's `lto-pgo-bolt` input is valid; the ruff,
-tokei and typst inputs are fat-LTO builds whose `-Cprofile-use` had **no
-runtime effect** (executed instructions are lto-class — 68.06 G ≈ plain lto
-— while `.text` lands pgo-class; runtime-verified, see
-`results/perf-stat-analysis.md`), so those three cells measure **fat-LTO +
-BOLT without effective PGO**, not LTO+PGO+BOLT, and their Δ values are not
-comparable to the x86 full-stack column. The full investigation — nine
-controlled builds, a refuted target-dir theory, a refuted primer fix, and
-the Phase-6 refutations (embed-bitcode yes via RUSTFLAGS/config, manifest
-lto, target-scoped rustflags, `-Clto=fat` in RUSTFLAGS, `cargo rustc`) with
-runtime instruction-count verification — is in `results/arm64-incidents.md`.
+‡ ruff's `lto-pgo-bolt` keeps its historical Dec-1 measurement of a
+**pre-fix** binary (archived from commit a8e27ad after the 6-R rebuild; 30
+runs, clean pass). That binary was a fat-LTO build whose `-Cprofile-use`
+had **no runtime effect** (executed instructions lto-class — the tokei
+equivalent measured 68.06 G ≈ plain lto; ruff's binary itself was not
+counter-measured, evidence is the `.text` fingerprint plus the shared
+build path — while `.text` lands pgo-class), so the cell
+measures **fat-LTO + BOLT without effective PGO**, not LTO+PGO+BOLT, and is
+not comparable to the x86 full-stack column. tokei and typst
+`lto-pgo-bolt` were rebuilt with the **primer recipe** (probe B8; see
+`results/pgo-relocs-research.md`) and are true full-stack binaries:
+runtime-verified pgo-class instructions (58.16 G / 17.76 G), `.text`
+fingerprints matching their `lto-pgo` cells (±0.2%), and full-stack Δ
+within 0.8 pt of their `lto-pgo` cells. ruff itself hangs in rustc codegen
+of specific crates with `-Cprofile-use` active (four launches, three
+stalls + one signature-identical hang, killed) — the recipe cannot
+complete for ruff on this toolchain; see `results/arm64-incidents.md`.
 A perf-stat counter study (`results/perf-stat-analysis.md`, raw CSVs in
-`results/raw-perf/`) confirmed at counter level that the ‡ inputs also lack
-PGO's instruction reduction (tokei: 68.06 G executed instructions ≈ plain
-LTO, vs 58.37 G for real lto-pgo), while BOLT's layout gains are real
-(icache-miss/1K −19%, iTLB-miss/1K −59%) but cannot offset +16.6% executed
-instructions.
+`results/raw-perf/`) documented the pre-fix state at counter level (the ‡
+inputs executed plain-LTO instruction counts — tokei 68.06 G vs 58.37 G for
+real lto-pgo — while BOLT's layout gains were real: icache-miss/1K −19%,
+iTLB-miss/1K −59%); the rebuilt tokei/typst cells remove that deficit
+(58.16 G / 17.76 G).
 
 ### arm64 methodology notes
 
@@ -215,17 +221,23 @@ instructions.
   −7.3% full stack vs +1.0%/−0.9% on x86). Two-core execution changes the
   bottleneck mix — the corpus no longer fits the same I/O+memchr-dominated
   profile.
-- **tokei's BOLT regression flips sign on arm64**: BOLT on baseline is −10.8%
-  here vs +7.5% on x86; `lto-pgo-bolt` is ≈neutral (+1.0% vs −1.9%).
+- **tokei's BOLT-on-baseline regression flips sign on arm64** (−10.8% here
+  vs +7.5% on x86), and the rebuilt `lto-pgo-bolt` now ties `lto-pgo`
+  (−20.2% vs −20.3%) where x86's full stack paid ~2 pt vs its lto-pgo
+  (−1.9% vs +0.3%).
 - **Fat LTO on project-tuned baselines stays ≈neutral** (−0.2…−1.5%),
   consistent with x86.
-- **ruff `lto-pgo-bolt` (−10.7%) underperforms PGO alone (−23.3%)** — and per
-  the ‡ caveat its `-Cprofile-use` had no runtime effect, so this cell is
-  fat-LTO + BOLT without effective PGO, not the full stack (ruff-specific
-  counters were not taken; tokei/typst counter studies confirm the
-  mechanism). tokei's `lto-pgo-bolt` (+1.0%) carries the same caveat;
-  ripgrep's input was audit-valid, and its full-stack results (−7.0…−7.3%)
-  are the arm64 equivalent of x86's −6.0% full stack.
+- **The primer recipe fixes the full stack where the toolchain allows it**:
+  rebuilt `lto-pgo-bolt` = **−20.2%** (tokei) and **−17.7%** (typst), within
+  0.82 pt of their `lto-pgo` cells; BOLT outputs counter-verified pgo-class
+  (58.16 G / 17.76 G). ruff cannot complete the recipe — rustc hangs in
+  codegen of specific crates with `-Cprofile-use` active (four launches,
+  three stalls + one signature-identical hang; see
+  `results/arm64-incidents.md`) — so its
+  ‡ cell keeps the archived pre-fix measurement (−10.7%, fat-LTO + BOLT
+  without effective PGO). ripgrep's input was audit-valid, and its
+  full-stack results (−7.0…−7.3%) are the arm64 equivalent of x86's −6.0%
+  full stack.
 - **Thread-width scaling (tokei, widths 1→2 on the pair)**: 1.96× speedup for
   all three variants (baseline/bolt/lto-pgo), serial fraction 3.6–4.3% at w=2
   (`results/scaling-sweep-arm64/`, 15 runs per width; script:

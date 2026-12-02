@@ -1,0 +1,13 @@
+[build]
+[checksum]
+checksum: checksum 17299600724204393738 12678621337078009081 12678621337078009081
+[static]
+text: 225428
+symbols_total: 564
+symbols_hotlib: 3
+symbols_midlib: 0
+symbols_coldmix: 1
+symbols_coldsplit: 0
+blr: 137
+[perf x3]
+[probe B1-ss-relocs done]

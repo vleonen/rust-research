@@ -97,8 +97,31 @@ case "$VARIANT" in
     if [ "$VARIANT" = bolt ]; then
       CARGO_PROFILE_RELEASE_STRIP=none cbuild "-Clink-arg=-Wl,--emit-relocs"
     else
-      CARGO_PROFILE_RELEASE_STRIP=none CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 \
-        cbuild "-Clink-arg=-Wl,--emit-relocs -Cprofile-use=$P/app.profdata"
+      if [ "$(uname -m)" = "aarch64" ]; then
+        # aarch64: single-shot -Cprofile-use binds INERTLY on fresh deps in
+        # fat-LTO builds (cargo 1.100.1 / rustc 1.94.1-dev): the profile loads
+        # silently but codegen stays lto-class (counter-verified; probe B1).
+        # A primer generate build in the same target dir re-enables binding
+        # (probe B8: -27.8% executed instructions, pgo-class) — see
+        # results/pgo-relocs-research.md. Relocs are NOT carried in the primer
+        # pass (arm64 linker limitation); they are final-link-only and ride
+        # the use pass freely (probe B2/B8).
+        PRIMER_RAW="$P/bolt/primer-raw"
+        rm -rf "$PRIMER_RAW"; mkdir -p "$PRIMER_RAW"
+        echo "--- [$APP/$VARIANT] primer generate build (profile binding)"
+        CARGO_PROFILE_RELEASE_STRIP=none CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 \
+          cbuild "-Cprofile-generate=$PRIMER_RAW"
+        echo "--- [$APP/$VARIANT] primer training run"
+        LLVM_PROFILE_FILE="$PRIMER_RAW/app-%p-%m.profraw" \
+          "$(dirname "$0")/train.sh" "$APP"
+        "$LLVM_BIN/llvm-profdata" merge -o "$P/bolt/primer.profdata" "$PRIMER_RAW"/*.profraw
+        echo "--- [$APP/$VARIANT] primer done: $P/bolt/primer.profdata"
+        CARGO_PROFILE_RELEASE_STRIP=none CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 \
+          cbuild "-Clink-arg=-Wl,--emit-relocs -Cprofile-use=$P/bolt/primer.profdata"
+      else
+        CARGO_PROFILE_RELEASE_STRIP=none CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 \
+          cbuild "-Clink-arg=-Wl,--emit-relocs -Cprofile-use=$P/app.profdata"
+      fi
     fi
     cp "target/release/$BIN" "$SRC/$BIN"
 

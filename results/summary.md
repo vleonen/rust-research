@@ -12,6 +12,7 @@ Machine: arm64 (aarch64; this repo's arm64 section documents the exact CPU pair)
 | ripgrep | bolt | 1169.6 | 1.01 | -3.1% | 14.2 | 4932.0 |
 | ripgrep | lto-pgo-bolt | 1118.4 | 0.56 | -7.3% | 10.2 | 4071.9 |
 
+
 ## rg-regex
 | app | variant | median ms | CV % | vs baseline | size MB | .text KB |
 |---|---|---|---|---|---|---|
@@ -22,6 +23,7 @@ Machine: arm64 (aarch64; this repo's arm64 section documents the exact CPU pair)
 | ripgrep | bolt | 2165.7 | 0.85 | -3.4% | 14.2 | 4932.0 |
 | ripgrep | lto-pgo-bolt | 2085.2 | 0.86 | -7.0% | 10.2 | 4071.9 |
 
+
 ## ruff-check
 | app | variant | median ms | CV % | vs baseline | size MB | .text KB |
 |---|---|---|---|---|---|---|
@@ -31,6 +33,7 @@ Machine: arm64 (aarch64; this repo's arm64 section documents the exact CPU pair)
 | ruff | bolt | 11461.8 | 0.35 | -4.8% | 58.5 | 33643.6 |
 | ruff | lto-pgo-bolt | 10760.6 | 2.95 | -10.7% | 55.4 | 35336.2 |
 
+
 ## tokei-kernel
 | app | variant | median ms | CV % | vs baseline | size MB | .text KB |
 |---|---|---|---|---|---|---|
@@ -39,7 +42,8 @@ Machine: arm64 (aarch64; this repo's arm64 section documents the exact CPU pair)
 | tokei | pgo | 3405.0 | 0.72 | -28.2% | 5.3 | 1949.8 |
 | tokei | lto-pgo | 3778.0 | 0.46 | -20.3% | 3.8 | 1756.4 |
 | tokei | bolt | 4231.8 | 0.61 | -10.8% | 11.0 | 4376.9 |
-| tokei | lto-pgo-bolt | 4791.0 | 0.67 | +1.0% | 9.5 | 3922.0 |
+| tokei | lto-pgo-bolt | 3784.2 | 0.56 | -20.2% | 9.7 | 3554.0 |
+
 
 ## typst-compile
 | app | variant | median ms | CV % | vs baseline | size MB | .text KB |
@@ -49,8 +53,13 @@ Machine: arm64 (aarch64; this repo's arm64 section documents the exact CPU pair)
 | typst | pgo | 3247.9 | 0.18 | -17.8% | 42.8 | 16814.6 |
 | typst | lto-pgo | 3218.0 | 0.14 | -18.5% | 41.0 | 16116.1 |
 | typst | bolt | 3676.8 | 0.26 | -6.9% | 88.8 | 40996.3 |
-| typst | lto-pgo-bolt | 3643.0 | 0.28 | -7.8% | 84.8 | 43013.6 |
+| typst | lto-pgo-bolt | 3250.6 | 0.41 | -17.7% | 75.8 | 32612.4 |
 
+
+
+Note: ruff lto-pgo-bolt is an archived Dec-1 measurement (the raw
+JSON was purged during the Phase 6-R rebuild; values are verbatim
+from commit a8e27ad). That binary was ‡-caveated — see README.
 ## Code size (.text section)
 
 | binary | original (.text KB) | full-LTO (.text KB) | Δ |

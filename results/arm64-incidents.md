@@ -27,7 +27,6 @@ MATRIX-EXIT marker, so the failure surfaced only as a vanished container.
   rebuilt (PGO-EXIT:0, 32.4 MB), re-benched Dec 2 09:33 MSK (30 runs,
   CV 0.19%, −23.3%), and its input was symbol-audited (0 `__llvm_profile`
   symbols).
-
 ## 2026-12-01 17:42 MSK — hardware watchdog reset of the whole board (anomaly #2, machine-level)
 
 Kernel: `last hw reboot reason: 0x8 (CSU_SE WDT 2ND TIME-OUT)` (CIX SoC
@@ -42,7 +41,6 @@ were boot-time device noise).
 - Strike count after this: 2/2 machine-level anomalies → a third one ends the
   phase (none occurred; the Phase-6 docker daemon wedge is ruled
   non-strike — monitoring-side only, no workload lost to it).
-
 ## 2026-12-01 ~19:45 MSK — typst/baseline: openssl-sys probe fails (config bug, not a strike)
 
 `OpenSSL library directory does not exist: ["/usr/lib/x86_64-linux-gnu"]` —
@@ -51,7 +49,6 @@ were boot-time device noise).
 dir from `uname -m`; `libssl-dev` 3.5.9 + `pkg-config` baked into image tag
 `rust-research-env:aarch64-v1.1` (docker commit; `docker/Dockerfile` updated
 to match).
-
 ## 2026-12-01 ~20:15 MSK — typst/bolt + typst/lto-pgo-bolt: ld.lld rejects --strip-all + --emit-relocs (config bug, not a strike)
 
 typst upstream ships `[profile.release.package."typst-cli"] strip = true`.
@@ -61,7 +58,6 @@ BOLT cells (which add `--emit-relocs`) failed. Fix: manifest edit + comment
 (see README Caveats). Diagnosis had been delayed twice because `cbuild`
 piped cargo through `tail -n 3`; build-variant.sh now captures the full log
 per cell and dumps the last 40 lines on failure.
-
 ## 2026-12-01 22:45 MSK → 2026-12-02 — ruff/lto-pgo profile-use fat-LTO link stalls, then times out (blocked cell, not a strike)
 
 First attempt (inside the matrix container) stalled in the final fat-LTO link
@@ -78,7 +74,19 @@ earlier the same evening (its link did not stall because `-Cprofile-use`
 never bound in that build shape — the Phase-6 root cause below — so there
 was no pgo-class fat-LTO link to perform). That input failed the codegen
 audit for the separate reason recorded in the final entry.
+## 2026-12-02 12:50 MSK — perf-stat counters refine the lto-pgo-bolt ‡ audit (no strike)
 
+The `embed-bitcode` incident above was verified at counter level
+(`results/perf-stat-analysis.md`, `results/raw-perf/*.csv`): the three ‡
+bolt inputs execute plain-LTO-class instruction counts (tokei: 68.06 G ≈
+lto 68.00 G) with **no PGO-class instruction reduction** (pgo 49.41 G,
+lto-pgo 58.37 G). The README's "PGO applied" reads as: flag present in the
+build line; profile-guided *codegen benefit* absent — PGO's wins here come
+from LTO-stage inlining. BOLT's layout work is confirmed real (icache-miss/
+1K −19%, iTLB-miss/1K −59% vs lto-pgo) but cannot offset +16.6% executed
+instructions. Honest cell label (superseded by the Phase-6 entry below,
+which corrects the bitcode-based mechanism): within-crate-LTO +
+PGO-flag + BOLT.
 ## 2026-12-02 — lto-pgo-bolt input-codegen audit: 3 of 4 inputs did not carry LTO+PGO
 
 Pre-commit `.text` fingerprint audit (`.bolt.org.text` in a BOLT output is
@@ -147,19 +155,19 @@ Findings:
   runtime-verified — see the Phase-6 entry below). Hard stop per the
   two-strikes-equivalent rule for fix loops.
 - ripgrep `lto-pgo-bolt` is audit-valid and stands as a true full-stack cell.
-  ruff/tokei/typst `lto-pgo-bolt` cells are shipped as measured but their
-  `-Cprofile-use` had no runtime effect (lto-class executed instructions,
+  ruff/tokei/typst `lto-pgo-bolt` cells were shipped as measured with their
+  `-Cprofile-use` having no runtime effect (lto-class executed instructions,
   pgo-class `.text`) — **fat-LTO + BOLT without effective PGO, not
   LTO+PGO+BOLT** (README arm64 table, footnote ‡); their inputs are
   deterministic (tokei reproduced byte-exact across a clean target rebuild),
-  so the measurements are internally consistent. Phase 6 refined this
-  disposition: the "PGO+BOLT" label here and the "bitcode absent" mechanism
-  in the audit above are superseded by the Phase-6 entry (bitcode was
-  present; the flag is runtime-inert) — kept for attempt history per the
-  refuted-theory rule.
+  so the measurements were internally consistent.
+  **Superseded (Phase 6-R)**: tokei and typst were rebuilt with the primer
+  recipe and are now true full-stack cells (−20.2% / −17.7%); ruff's ‡ cell
+  keeps the archived pre-fix measurement (see the Phase 6-R entry below).
+  The "PGO+BOLT" label here and the "bitcode absent" mechanism in the audit
+  above are kept for attempt history per the refuted-theory rule.
 - The `.text` fingerprint audit is a standing pre-commit step for every BOLT
   cell (AGENTS.md gotcha), per the x86 "typst incident" precedent.
-
 ## 2026-12-02 (Phase 6) — fix attempts for the ‡ inputs: all refuted; mechanism corrected
 
 Phase 6 attempted to repair the three invalid `lto-pgo-bolt` inputs.
@@ -187,6 +195,10 @@ and by runtime instruction counts on the host vendor perf):
   pgo-class (49–58 G), matching the matrix ‡ inputs (68.06 G).
   `-Cprofile-use` loads without warnings but has **no runtime effect** in
   one-shot fat-LTO builds on this toolchain.
+  (Phase-6-R supersede note: the tokei/typst part of this finding is
+  historical — the primer recipe now produces pgo-class binaries for both,
+  58.16 G / 17.76 G; only ruff remains in this regime, via a codegen hang
+  instead of inert binding.)
 
 **Corrected mechanism**: cargo 1.100.1 applies `-Cprofile-use` silently but
 inertly to fresh-compiled dependencies in fat-LTO builds; `profile-use`
@@ -199,6 +211,14 @@ fingerprint-reuse path (the cell sequence), which cannot carry
 tokei + `-Cprofile-use` in RUSTFLAGS + `-C lto=fat` via profile env on
 aarch64.
 
+**Superseded (Phase 6-R)**: the coordinator's probe project found the
+working primer recipe — a generate build with NO other RUSTFLAGS flags,
+then the relocs-carrying use build (`--emit-relocs` is link-only and rides
+the use pass; carrying it in the generate pass was M1's design flaw).
+tokei and typst `lto-pgo-bolt` were rebuilt with it and are now true
+full-stack cells (−20.2% / −17.7%, runtime-verified pgo-class); only ruff
+remains blocked (its use pass hangs in per-crate codegen with
+`profile-use` active — see the Phase 6-R entry below).
 ## 2026-12-02 (Phase 6) — ruff/lto-pgo fourth launch, third stall: hangs in rustc codegen, permanently blocked
 
 Phase 6 retried ruff/lto-pgo on an isolated **fresh** target (prior stalls
@@ -206,9 +226,12 @@ had happened in warm/contaminated targets — target state was the last
 untested variable), `timeout 10800` guard. Outcome: the cargo log's last
 three `Compiling` lines (`ty_module_resolver`, `ruff_python_formatter`,
 `tikv-jemallocator`) are byte-identical at +16 min and at +3 h — **zero
-progress for 2h44m**, exit 124 at the guard. Combined with launches 1–3
-(warm target, >3h49m stall, killed; relaunch interrupted externally;
-isolated fresh target, 3 h timeout), the
+progress for 2h44m**, exit 124 at the guard. Launch ledger: (1) Dec-1 warm
+target, >3h49m stall, killed; (2) coordinator relaunch, interrupted
+externally by a container restart; (3) same container's third run on the
+warm target, `timeout 10800`, exit 124 at 12:31; (4) this Phase-6 launch on
+an isolated fresh target, exit 124 at the 3 h guard — three stalls (1, 3,
+4) and one external interruption (2). The
 hang is intrinsic: **rustc 1.94.1-dev aarch64 hangs compiling specific ruff
 crates while `-Cprofile-use` is active** — the same `profile-use` pathology
 family as the ‡ input builds (where it is silently inert instead of
@@ -219,17 +242,39 @@ hanging). ruff/lto-pgo stays permanently blocked; the matrix stands at
 current CSV vs 3,921.7 KB in the Dec-1 CSV — the artifact was re-BOLTed by
 the clean-target rebuild after its timing run; the perf study measured the
 replacement, consistent with the +1.2 vs +1.0 cross-check.)
+## 2026-12-02 (Phase 6-R) — primer recipe validated at scale; tokei + typst ‡ cells fixed; ruff structural
 
-## 2026-12-02 12:50 MSK — perf-stat counters refine the lto-pgo-bolt ‡ audit (no strike)
+The coordinator's probe project found the working recipe (B8 in
+`results/pgo-relocs-research.md`): a **primer generate build** (fat-LTO,
+STRIP=none, `--emit-relocs` NOT carried — relocs in the generate pass were
+M1's design flaw) followed by the real input build (fat-LTO, STRIP=none,
+relocs, `-Cprofile-use=primer.profdata`) re-enables profile binding.
+`build-variant.sh` implements it for aarch64 `lto-pgo-bolt` (primer build →
+primer training via `train.sh` → merge to `primer.profdata` → input build).
 
-The `embed-bitcode` incident above was verified at counter level
-(`results/perf-stat-analysis.md`, `results/raw-perf/*.csv`): the three ‡
-bolt inputs execute plain-LTO-class instruction counts (tokei: 68.06 G ≈
-lto 68.00 G) with **no PGO-class instruction reduction** (pgo 49.41 G,
-lto-pgo 58.37 G). The README's "PGO applied" reads as: flag present in the
-build line; profile-guided *codegen benefit* absent — PGO's wins here come
-from LTO-stage inlining. BOLT's layout work is confirmed real (icache-miss/
-1K −19%, iTLB-miss/1K −59% vs lto-pgo) but cannot offset +16.6% executed
-instructions. Honest cell label (superseded by the Phase-6 entry below,
-which corrects the bitcode-based mechanism): within-crate-LTO +
-PGO-flag + BOLT.
+Production verdicts (fingerprint + runtime gates before acceptance):
+
+| app | input .text | runtime instr (input) | runtime instr (BOLT output) | verdict |
+|---|---|---|---|---|
+| tokei | 1,802,488 (lto-pgo class +0.2%) | 58.23–58.25 G (pgo-class; lto-pgo cell 58.37 G) | 58.16 G | **fixed** |
+| typst | 16,496,824 (lto-pgo class −0.04%) | 17.77–17.80 G (pgo-class; lto-pgo cell 17.31 G) | 17.76 G | **fixed** |
+| ruff | — (killed per directive) | — | — | **structural hang** |
+
+- tokei/typst rebuilt end-to-end (exit 0), re-benched (30 runs, CV ≤ 0.56%):
+  tokei **−20.2%** (was +1.0%‡ — the full-stack anomaly is gone; matches
+  lto-pgo −20.3%), typst **−17.7%** (was −7.8%‡; lto-pgo −18.5%).
+- ruff: primer sequence ran (generate → training → merge → use pass), then
+  the use pass froze at 21:01:19 on the same three-crate signature as every
+  prior stall (`ruff_python_formatter`, `tikv-jemallocator` — the hang is
+  per-crate codegen with `-Cprofile-use` active, which the primer cannot
+  bypass). Killed on directive (~21:05, 4th launch, 3rd stall + 1
+  signature-identical hang); poison-guarded; **structural for ruff**.
+- ruff `lto-pgo-bolt` measurement: the pre-fix (‡) raw JSON had been purged
+  and `results/raw/` is gitignored, so the row is **archived** in the
+  report pipeline (`ARCHIVED_ROWS` in `scripts/60-report.py`, values
+  verbatim from commit a8e27ad, disclosed in summary.md) — the published
+  −10.7% stands with the corrected caveat.
+- Matrix state: **29/30 live measurements** — the archived ruff
+  `lto-pgo-bolt` row restores that cell's number (pre-fix binary), and ruff
+  `lto-pgo` (†) remains the single unmeasured cell, both structural on this
+  toolchain.

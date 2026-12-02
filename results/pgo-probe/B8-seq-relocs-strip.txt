@@ -1,0 +1,17 @@
+   Compiling hotlib v0.1.0 (/work/apps/probe-pgo/hotlib)
+   Compiling midlib v0.1.0 (/work/apps/probe-pgo/midlib)
+   Compiling app v0.1.0 (/work/apps/probe-pgo/app)
+    Finished `release` profile [optimized] target(s) in 5.28s
+[build]
+[checksum]
+checksum: checksum 17299600724204393738 12678621337078009081 12678621337078009081
+[static]
+text: 225324
+symbols_total: 578
+symbols_hotlib: 6
+symbols_midlib: 2
+symbols_coldmix: 1
+symbols_coldsplit: 0
+blr: 135
+[perf x3]
+[probe B8-seq-relocs-strip done]

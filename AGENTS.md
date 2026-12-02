@@ -95,12 +95,12 @@ Numbered scripts run in order — each stage depends on the previous:
 - BOLT cells inherit their input's codegen: verify every `lto-pgo-bolt` input
   carries the intended codegen (`.text` fingerprint: `.bolt.org.text` in the
   BOLT output is the input's `.text` byte-exact) **and** runtime instruction
-  counts (perf). On opi6, 3 of 4 matrix lto-pgo-bolt inputs are fat-LTO
-  builds whose `-Cprofile-use` had no runtime effect (executed instructions
-  lto-class, `.text` pgo-class): cargo 1.100.1/rustc 1.94.1 aarch64 applies
-  `-Cprofile-use` inertly to fresh-compiled deps in fat-LTO builds; it only
-  binds via the generate→use sequence, which cannot carry `--emit-relocs`.
-  See `results/arm64-incidents.md`.
+  counts (perf). On opi6, single-shot `-Cprofile-use` binds inertly in
+  fat-LTO builds (cargo 1.100.1/rustc 1.94.1 aarch64); the **primer
+  generate→use sequence in `build-variant.sh` fixes it** (probe B8,
+  `results/pgo-relocs-research.md`) — validated at scale for tokei/typst.
+  ruff cannot complete the recipe (rustc hangs in per-crate codegen with
+  `profile-use` active — structural). See `results/arm64-incidents.md`.
 - The PGO training profile for the `pgo`/`lto-pgo` cells is collected on
   this machine by the cell's own instrumented build (`lto-pgo`'s
   instrumented pass is itself fat-LTO) and merged to `app.profdata`, which

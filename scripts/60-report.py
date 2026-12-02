@@ -25,6 +25,21 @@ SCENARIOS = {
 }
 BIN = {"ripgrep": "rg", "ruff": "ruff", "tokei": "tokei", "typst": "typst"}
 
+# Archived measurement (raw JSON purged; values verbatim from commit a8e27ad's
+# summary.md — the Dec-1 measurement of the pre-fix (‡) ruff lto-pgo-bolt
+# binary, 30 runs, clean pass; mean/min/max were not recorded in that summary
+# and are not used by this pipeline). The binary itself was removed by the
+# Phase 6-R poison guard after the primer recipe could not complete for ruff
+# (see results/arm64-incidents.md).
+ARCHIVED_ROWS = {
+    ("ruff", "ruff-check", "lto-pgo-bolt"): {
+        "median": 10.7606, "stddev": 0.3176,
+        "mean": None, "min": None, "max": None, "runs": 30,
+        "size_mb": 55.4, "text_kb": 35336.2,
+        "source": "archived (a8e27ad)",
+    },
+}
+
 def size_mb(p: Path) -> float:
     try:
         return p.stat().st_size / 1e6
@@ -75,26 +90,45 @@ def data_arch():
 ARCH = data_arch()
 
 rows = []
+archived_used = False
 for app in APPS:
     for scn in SCENARIOS[app]:
         base = load(app, "baseline", scn)
         for v in VARIANTS:
             r = load(app, v, scn)
+            key = (app, scn, v)
+            archived = r is None and key in ARCHIVED_ROWS
             if r is None:
-                continue
+                if not archived:
+                    # No measurement and no archived record (e.g. the blocked
+                    # ruff/lto-pgo cell) — the cell stays absent from the
+                    # outputs.
+                    continue
+                # Archived rows: measurements whose raw JSON was later purged
+                # (e.g. ruff/lto-pgo-bolt in the Phase 6-R rebuild — the raw
+                # dir is gitignored, so the committed summary row of the
+                # arm64 phase (commit a8e27ad) is the only surviving record).
+                # Values are verbatim from that commit; disclosed in
+                # summary.md as archived. A future re-measure (raw JSON
+                # present) supersedes the archived row automatically.
+                archived_used = True
+                r = ARCHIVED_ROWS[key]
             delta = (r["median"] / base["median"] - 1) * 100 if base else float("nan")
             binpath = ARTIFACTS / app / v / BIN[app]
-            tb = text_bytes(binpath)
-            rows.append({
+            tb = None if archived else text_bytes(binpath)
+            row = {
                 "app": app, "scenario": scn, "variant": v,
                 "median_ms": round(r["median"] * 1000, 1),
                 "stddev_ms": round(r["stddev"] * 1000, 1),
                 "cv_pct": round(r["stddev"] / r["median"] * 100, 2),
                 "runs": r["runs"],
                 "delta_pct_vs_baseline": round(delta, 2),
-                "size_mb": round(size_mb(binpath), 1),
-                "text_kb": round(tb / 1024, 1) if tb else "",
-            })
+                "size_mb": round(size_mb(binpath), 1) if not archived else ARCHIVED_ROWS[key]["size_mb"],
+                "text_kb": (ARCHIVED_ROWS[key]["text_kb"] if archived
+                            else (round(tb / 1024, 1) if tb else "")),
+                "source": ARCHIVED_ROWS[key]["source"] if archived else "",
+            }
+            rows.append(row)
 
 with open(RESULTS / "results.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
@@ -124,6 +158,13 @@ for scn in sorted({s for ss in SCENARIOS.values() for s in ss}):
         lines.append(f"| {r['app']} | {r['variant']} | {r['median_ms']} | {r['cv_pct']} | {dtxt} | {r['size_mb']} | {tk} |")
     lines.append("")
 
+    lines.append("")
+
+if archived_used:
+    lines.append("")
+    lines.append("Note: ruff lto-pgo-bolt is an archived Dec-1 measurement (the raw")
+    lines.append("JSON was purged during the Phase 6-R rebuild; values are verbatim")
+    lines.append("from commit a8e27ad). That binary was ‡-caveated — see README.")
 # code-size section: original (baseline) vs full-LTO, per app; plus rustc
 lines.append("## Code size (.text section)")
 lines.append("")
