@@ -9,8 +9,10 @@ Rust applications, using a purpose-built toolchain:
   (bootstrap `llvm-config` external-LLVM configuration, no rust patches)
 - Applications built with the resulting `research` toolchain
 
-Host: `bz-vl` (i7-13700, 24 threads, Ubuntu 26.04), benchmarks pinned to the
-8 physical P-cores (`taskset -c 0-7`).
+Hosts: `bz-vl` (x86_64, i7-13700, 24 threads, Ubuntu 26.04; benchmarks pinned
+to the 8 physical P-cores, `taskset -c 0-7`) and `opi6` (aarch64 hybrid;
+benchmarks pinned to the 2.3 GHz Cortex-A720 pair, `taskset -c 6,7` — see the
+arm64 results section). Pinning is host-derived in `scripts/env.sh`.
 
 ## Targets
 
@@ -40,14 +42,14 @@ same corpus (train = test; see Caveats).
 ## Layout
 
 ```
-scripts/           numbered pipeline (run on bz-vl)
-  env.sh           shared paths + CPU pinning
+scripts/           numbered pipeline (bz-vl natively; opi6 containerized)
+  env.sh           shared paths + host-derived CPU pinning
   10-build-llvm.sh       LLVM 21.1.8 from source
   20-build-rustc.sh      rustc 1.94.1 vs external LLVM, toolchain "research"
   30-fetch-apps.sh       pinned app clones + corpora
   build-variant.sh       one app × one variant (PGO/BOLT pipelines)
   40-build-all.sh        all 4 apps × 6 variants
-  50-bench.sh            hyperfine, 30 runs, P-core pinned
+  50-bench.sh            hyperfine, 30 runs, pinned per env.sh
   60-report.py           results.csv + summary.md
 llvm/              LLVM source / build / install
 rust/              rust-lang/rust checkout + build
@@ -76,7 +78,9 @@ Each cell: **Δ wall time vs baseline · binary `.text` size (KB, all `.text*` s
 hot code and relocation/metadata, so their `.text` total is larger than the
 baseline's — not directly comparable.
 
-(full medians, CVs, sizes: `results/summary.md`, `results/results.csv`)
+(full medians, CVs, sizes: `results/bz-vl-summary.md`, `results/bz-vl-results.csv`
+— the x86 snapshot as archived; `results/summary.md`/`results.csv` now track
+the most recent machine's run, see the arm64 section below)
 
 ### `.text` size changes (Δ vs baseline `.text`)
 
@@ -131,6 +135,81 @@ text (`.bolt.org.text`) — not comparable to baseline. The corrected typst
   removed from its manifest (metadata only) to allow `--emit-relocs`.
 - tokei numbers retain CV ≈ 5% (syscall-heavy parallel walk); effects
   cross-checked by two independent runs.
+
+## Results (arm64, Cortex-A720 pair)
+
+Machine: opi6 (aarch64 hybrid big.LITTLE). The only comparable quiet unit is
+the 2.3 GHz Cortex-A720 pair = CPUs 6,7 (measured ~50–82 IRQs/5 s vs 1,683 on
+cpu0). Toolchain: same research stack built for aarch64 (research rustc stage1
+on LLVM 21.1.8). PGO/BOLT training and all benchmarks are pinned to CPUs 6,7
+(`env.sh` derives the pin from the host; `scenarios.sh` reads it). App builds
+themselves run unpinned (cargo uses all cores). Median wall time of 30
+hyperfine runs; CVs ≤ 3% across all cells. Each cell: **Δ wall time vs
+baseline · binary `.text` size (KB, all `.text*` sections)**.
+
+| Scenario | baseline | full-LTO | PGO | LTO+PGO | BOLT | LTO+PGO+BOLT |
+|---|---|---|---|---|---|---|
+| rg-literal (ripgrep) | 1,206 · 2,432 | −1.3% · 2,258 | −4.5% · 2,268 | −6.6% · 2,009 | −3.1% · 4,932* | **−7.3%**‡ · 4,072* |
+| rg-regex (ripgrep) | 2,241 · 2,432 | −1.5% · 2,258 | −5.2% · 2,268 | −6.7% · 2,009 | −3.4% · 4,932* | **−7.0%**‡ · 4,072* |
+| ruff-check (ruff) | 12,044 · 16,620 | −0.4% · 15,379 | **−23.3%** · 15,224 | blocked† | −4.8% · 33,644* | −10.7%‡ · 35,336* |
+| tokei-kernel (tokei) | 4,743 · 2,166 | −0.2% · 1,900 | **−28.2%** · 1,950 | −20.3% · 1,756 | −10.8% · 4,377* | +1.0%‡ · 3,922* |
+| typst-compile (typst) | 3,950 · 20,292 | −1.1% · 19,097 | **−17.8%** · 16,815 | **−18.5%** · 16,116 | −6.9% · 40,996* | −7.8%‡ · 43,014* |
+
+\* BOLT outputs keep the original text (`.bolt.org.text`) plus the reordered
+hot code, so a BOLT output's `.text` total is roughly the input's `.text`
+duplicated — the ~2× ratios here (vs +13–32% on x86) mean the rewritten copy
+covers nearly the whole original. Not directly comparable to baseline.
+
+† ruff `lto-pgo` is blocked on arm64: the profile-use fat-LTO build stalled
+>3h49m in the final LTO link (frozen RSS, no progress) and was killed; a retry
+with a 3 h hard timeout hit the limit (exit 124). Single blocked cell —
+29/30 cells shipped.
+
+‡ input-codegen audit: ripgrep's `lto-pgo-bolt` input is valid; ruff, tokei
+and typst inputs silently lost cross-crate fat-LTO, so those three cells
+measure **PGO+BOLT**, not LTO+PGO+BOLT, and their Δ values are not
+comparable to the x86 full-stack column. The full investigation — nine
+controlled builds, a refuted target-dir theory, a refuted primer fix — is in
+`results/arm64-incidents.md`.
+
+### arm64 methodology notes
+
+- Evidence is wall-time + `.text` only: `perf stat` counters are unavailable
+  on this kernel (6.6.89-cix, no matching perf binary).
+- rustc-PGO/BOLT compiler experiments are deferred to the x86 study.
+- PGO/BOLT training ran pinned to 6,7 (same mask as the benchmarks; `train.sh`
+  reads the pin from the same scenario table). Train = test as on x86.
+- The container image was bumped to `rust-research-env:aarch64-v1.1`:
+  + `libssl-dev` 3.5.9 and `pkg-config` (typst's `openssl-sys` needs the
+    aarch64 headers); `env.sh` now derives the multiarch OpenSSL lib dir from
+    `uname -m` instead of hardcoding the x86 path.
+
+### arm64 findings
+
+- **PGO is the dominant lever on the A720 pair**: tokei −28.2% (x86 −11.7%),
+  typst −17.8% (x86 −10.1%), ruff −23.3% (x86 −23.7%). ripgrep-literal gains
+  modestly (−4.5%) where x86 saw ~0.
+- **ripgrep's literal scenario gains here where x86 saw ~0** (−4.5% PGO,
+  −7.3% full stack vs +1.0%/−0.9% on x86). Two-core execution changes the
+  bottleneck mix — the corpus no longer fits the same I/O+memchr-dominated
+  profile.
+- **tokei's BOLT regression flips sign on arm64**: BOLT on baseline is −10.8%
+  here vs +7.5% on x86; `lto-pgo-bolt` is ≈neutral (+1.0% vs −1.9%).
+- **Fat LTO on project-tuned baselines stays ≈neutral** (−0.2…−1.5%),
+  consistent with x86.
+- **ruff `lto-pgo-bolt` (−10.7%) underperforms PGO alone (−23.3%)** — and per
+  the ‡ caveat its input lacks cross-crate LTO, so this cell is PGO+BOLT, not
+  the full stack. tokei's `lto-pgo-bolt` (+1.0%) carries the same caveat;
+  ripgrep's input was audit-valid, and its full-stack results (−7.0…−7.3%)
+  are the arm64 equivalent of x86's −6.0% full stack.
+- **Thread-width scaling (tokei, widths 1→2 on the pair)**: 1.96× speedup for
+  all three variants (baseline/bolt/lto-pgo), serial fraction 3.6–4.3% at w=2
+  (`results/scaling-sweep-arm64/`, 15 runs per width; script:
+  `scripts/79-scaling-sweep-arm64.sh`; w=2 medians cross-check
+  the 30-run matrix within noise; the two-point serial-fraction solve has zero
+  degrees of freedom — treat ±2 pt as derivation noise). Wider widths are
+  skipped deliberately: they would cross CPU clusters/frequency bins on this
+  hybrid SoC.
 
 ## Case study: tokei-kernel — why BOLT regressed (+7.5%)
 

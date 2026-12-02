@@ -35,10 +35,10 @@ clone_pinned "typst/typst"         "typst"
 KVER="6.12"
 if [ ! -d "$CORPORA/linux-$KVER" ]; then
   echo "=== Downloading linux-$KVER corpus ==="
-  curl -fL --retry 3 -o "/tmp/opencode/linux-$KVER.tar.xz" \
+  curl -fL --retry 3 -o "$CORPORA/linux-$KVER.tar.xz" \
     "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-$KVER.tar.xz"
-  tar -xJf "/tmp/opencode/linux-$KVER.tar.xz" -C "$CORPORA"
-  rm -f "/tmp/opencode/linux-$KVER.tar.xz"
+  tar -xJf "$CORPORA/linux-$KVER.tar.xz" -C "$CORPORA"
+  rm -f "$CORPORA/linux-$KVER.tar.xz"
 fi
 
 # --- Corpus: CPython source (for ruff) ---------------------------------------

@@ -8,7 +8,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(dirname "$HERE")"
-IMAGE="${IMAGE:-rust-research-env:aarch64-v1}"
+IMAGE="${IMAGE:-rust-research-env:aarch64-v1.1}"
 
 # persistent cargo registry + rustup home across container runs
 mkdir -p "$ROOT/.container-cargo-registry" "$ROOT/.container-rustup"

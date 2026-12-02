@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
-"""Aggregate hyperfine JSON results + binary sizes into results.csv and summary.md."""
+"""Aggregate hyperfine JSON results + binary sizes into results.csv and summary.md.
+
+Writes results for the machine whose raw JSONs live in results/raw; the
+per-run machine/arch is taken from the hyperfine metadata, not the host.
+"""
 import csv
 import json
+import os
+import platform
 import subprocess
 from pathlib import Path
 
-ROOT = Path("/home/vleonen/src/rust-research")
+ROOT = Path(os.environ.get("RSEARCH_ROOT", "/home/vleonen/src/rust-research"))
 RESULTS = ROOT / "results"
 RAW = RESULTS / "raw"
 ARTIFACTS = ROOT / "artifacts"
@@ -54,6 +60,20 @@ def load(app, variant, scn):
     return {"median": s["median"], "mean": s["mean"], "stddev": s["stddev"],
             "min": s["min"], "max": s["max"], "runs": s["count"]}
 
+def data_arch():
+    """Architecture of the measured binaries, from raw JSON metadata (fallback: host)."""
+    for f in sorted(RAW.glob("*.json")):
+        try:
+            m = json.loads(f.read_text()).get("metadata", {})
+            a = m.get("platform", {}).get("architecture")
+            if a:
+                return a
+        except Exception:
+            continue
+    return platform.machine()
+
+ARCH = data_arch()
+
 rows = []
 for app in APPS:
     for scn in SCENARIOS[app]:
@@ -70,6 +90,7 @@ for app in APPS:
                 "median_ms": round(r["median"] * 1000, 1),
                 "stddev_ms": round(r["stddev"] * 1000, 1),
                 "cv_pct": round(r["stddev"] / r["median"] * 100, 2),
+                "runs": r["runs"],
                 "delta_pct_vs_baseline": round(delta, 2),
                 "size_mb": round(size_mb(binpath), 1),
                 "text_kb": round(tb / 1024, 1) if tb else "",
@@ -81,9 +102,15 @@ with open(RESULTS / "results.csv", "w", newline="") as f:
     w.writerows(rows)
 
 # markdown summary grouped by scenario
-lines = ["# Rust LTO / PGO / BOLT benchmark results", "",
-         "Machine: bz-vl (i7-13700), rustc 1.94.1 on stock LLVM 21.1.8.",
-         "Median wall time of 30 hyperfine runs, pinned to P-cores.", ""]
+IS_ARM = ARCH in ("aarch64", "arm64")
+if IS_ARM:
+    mach = (f"Machine: arm64 ({ARCH}; this repo's arm64 section documents the exact "
+            "CPU pair), app builds via research rustc stage1 on LLVM 21.1.8. "
+            f"Median wall time per cell (run counts in results.csv).")
+else:
+    mach = (f"Machine: bz-vl ({ARCH}, i7-13700), rustc 1.94.1 on stock LLVM 21.1.8. "
+            "Median wall time per cell (run counts in results.csv), pinned to P-cores.")
+lines = ["# Rust LTO / PGO / BOLT benchmark results", "", mach, ""]
 for scn in sorted({s for ss in SCENARIOS.values() for s in ss}):
     lines.append(f"## {scn}")
     lines.append("| app | variant | median ms | CV % | vs baseline | size MB | .text KB |")
@@ -117,19 +144,22 @@ def driver(p):
     except IndexError:
         return None
 
-for label, root in (("rustc (research-base)", base_bin), ("rustc (research-pgo)", pgo_bin)):
-    tbin = text_bytes(root / "bin" / "rustc")
-    drv = driver(root)
-    tdrv = text_bytes(drv) if drv else None
-    if tdrv:
-        lines.append(f"| {label} — bin/rustc | {tbin // 1024:,} | — | — |" if tbin else
-                     f"| {label} — bin/rustc | n/a | — | — |")
-        lines.append(f"| {label} — librustc_driver | — | {tdrv // 1024:,} | — |")
+# rustc rows only apply where the x86 compiler-experiment build tree exists
+# (bz-vl); arm64 defers rustc-PGO/BOLT to the x86 study.
+if base_bin.exists() or pgo_bin.exists():
+    for label, root in (("rustc (research-base)", base_bin), ("rustc (research-pgo)", pgo_bin)):
+        tbin = text_bytes(root / "bin" / "rustc")
+        drv = driver(root)
+        tdrv = text_bytes(drv) if drv else None
+        if tdrv:
+            lines.append(f"| {label} — bin/rustc | {tbin // 1024:,} | — | — |" if tbin else
+                         f"| {label} — bin/rustc | n/a | — | — |")
+            lines.append(f"| {label} — librustc_driver | — | {tdrv // 1024:,} | — |")
 
-lines.append("")
-lines.append("Note: the rustc executable is a thin launcher (~0.3 KB .text); all")
-lines.append("compiler code lives in librustc_driver.so. BOLT/unstripped variants")
-lines.append("carry relocation + symbol data, so their file sizes are not comparable.")
+    lines.append("")
+    lines.append("Note: the rustc executable is a thin launcher (~0.3 KB .text); all")
+    lines.append("compiler code lives in librustc_driver.so. BOLT/unstripped variants")
+    lines.append("carry relocation + symbol data, so their file sizes are not comparable.")
 lines.append("")
 
 (RESULTS / "summary.md").write_text("\n".join(lines))

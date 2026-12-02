@@ -1,6 +1,9 @@
 logs/
 .fidelity-256mb
 .container-cargo-registry/
+.container-rustup/
+.container-tools/
+.container-tools-target/
 llvm/
 rust/
 apps/

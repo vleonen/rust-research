@@ -1,18 +1,21 @@
 #!/usr/bin/env bash
 # Scenario definitions: cwd / pinned cpuset / command template.
 # Command templates use $BIN (absolute path, expanded by the caller) and $OUTTMP.
+# Pinning comes from env.sh (host-derived); every consumer sources env.sh
+# BEFORE this file. Single-threaded scenarios use BENCH_CORES_STRICT,
+# multithreaded ones BENCH_CPUSET.
 scenario_fields() { # $1 = scenario name -> prints "cwd|cores|command"
   case "$1" in
     rg-literal)
-      echo "$CORPORA/linux-6.12|0,2,4,6,8,10,12,14|\$BIN --no-config -j1 --count-matches unstable .";;
+      echo "$CORPORA/linux-6.12|$BENCH_CORES_STRICT|\$BIN --no-config -j1 --count-matches unstable .";;
     rg-regex)
-      echo "$CORPORA/linux-6.12|0,2,4,6,8,10,12,14|\$BIN --no-config -j1 --count-matches '\\b(struct|class)[[:space:]]+[a-z_]+_(ops|operations)\\b' .";;
+      echo "$CORPORA/linux-6.12|$BENCH_CORES_STRICT|\$BIN --no-config -j1 --count-matches '\\b(struct|class)[[:space:]]+[a-z_]+_(ops|operations)\\b' .";;
     ruff-check)
-      echo "$CORPORA|0-7|\$BIN check --no-cache --exit-zero --select ALL cpython/";;
+      echo "$CORPORA|$BENCH_CPUSET|\$BIN check --no-cache --exit-zero --select ALL cpython/";;
     tokei-kernel)
-      echo "$CORPORA|0-7|\$BIN linux-6.12 > /dev/null";;
+      echo "$CORPORA|$BENCH_CPUSET|\$BIN linux-6.12 > /dev/null";;
     typst-compile)
-      echo "$CORPORA/typst-doc|0-7|\$BIN compile main.typ /tmp/opencode/bench.pdf";;
+      echo "$CORPORA/typst-doc|$BENCH_CPUSET|\$BIN compile main.typ /tmp/bench.pdf";;
     *) echo "unknown scenario $1" >&2; return 1;;
   esac
 }

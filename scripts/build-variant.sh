@@ -18,7 +18,6 @@ esac
 
 # the plain aarch64/x86 rustc (research toolchain); used for ALL app variants
 RUSTC_BIN="$RUST_SRC/build/$RSEARCH_TARGET_TRIPLE/stage1/bin/rustc"
-# the plain aarch64 rustc (research toolchain); used for ALL app variants
 BIN=$(app_bin "$APP")
 WS="$APPS/$APP"
 OUT="$ARTIFACTS/$APP/$VARIANT"
@@ -33,8 +32,30 @@ LINKER_FLAGS=""
 
 cbuild() { # $1 = RUSTFLAGS string; cargo env vars may be set as prefix assignments by the caller
   echo "--- [$APP/$VARIANT] cargo build --release (rustflags: ${1:-none})"
-  RUSTC="$RUSTC_BIN" RUSTFLAGS="${1:-}${LINKER_FLAGS}" \
-    cargo build --release --bin "$BIN" --ignore-rust-version 2>&1 | tail -n 3
+  # full output to a per-cell log: cbuild must never swallow cargo errors
+  # (the | tail -n 3 form hid a fatal link error for two matrix runs)
+  mkdir -p "$RSEARCH_ROOT/logs"
+  if ! RUSTC="$RUSTC_BIN" RUSTFLAGS="${1:-}${LINKER_FLAGS}" \
+      cargo build --release --bin "$BIN" --ignore-rust-version \
+      > "$RSEARCH_ROOT/logs/cargo-$APP-$VARIANT.log" 2>&1; then
+    echo "--- [$APP/$VARIANT] cargo build FAILED - last 40 lines of logs/cargo-$APP-$VARIANT.log:" >&2
+    tail -n 40 "$RSEARCH_ROOT/logs/cargo-$APP-$VARIANT.log" >&2
+    return 1
+  fi
+  tail -n 3 "$RSEARCH_ROOT/logs/cargo-$APP-$VARIANT.log"
+  # Instrumented (-Cprofile-generate) builds must NOT reach the artifact dir:
+  # a crash after this point would otherwise leave an instrumented binary that
+  # 40-build-all.sh skips and 50-bench.sh measures as if it were the real
+  # build (the Dec-2026 ruff incident on opi6; see results/arm64-incidents.md).
+  # BOLT input builds are skipped too: their output goes to $SRC and the real
+  # artifact is written by llvm-bolt afterwards; a crash in between must not
+  # leave the pre-BOLT input masquerading as the "bolt" artifact.
+  case "${1:-}" in
+    *-Cprofile-generate=*) echo "--- [$APP/$VARIANT] instrumented build - no artifact copy"; return 0;;
+  esac
+  case "$VARIANT" in
+    bolt|lto-pgo-bolt) echo "--- [$APP/$VARIANT] bolt input build - artifact written by llvm-bolt"; return 0;;
+  esac
   cp "target/release/$BIN" "$OUT/$BIN"
 }
 

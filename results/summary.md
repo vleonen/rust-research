@@ -1,54 +1,61 @@
 # Rust LTO / PGO / BOLT benchmark results
 
-Machine: bz-vl (i7-13700), rustc 1.94.1 on stock LLVM 21.1.8.
-Median wall time of 30 hyperfine runs, pinned to P-cores.
+Machine: arm64 (aarch64; this repo's arm64 section documents the exact CPU pair), app builds via research rustc stage1 on LLVM 21.1.8. Median wall time per cell (run counts in results.csv).
 
 ## rg-literal
-| app | variant | median ms | CV % | vs baseline | size MB |
-|---|---|---|---|---|---|
-| ripgrep | baseline | 398.9 | 1.18 | +0.0% | 26.3 |
-| ripgrep | lto | 393.0 | 1.15 | -1.5% | 18.3 |
-| ripgrep | pgo | 403.0 | 4.54 | +1.0% | 23.9 |
-| ripgrep | lto-pgo | 393.7 | 1.25 | -1.3% | 18.5 |
-| ripgrep | bolt | 398.8 | 5.23 | -0.0% | 12.7 |
-| ripgrep | lto-pgo-bolt | 395.5 | 5.2 | -0.9% | 9.6 |
+| app | variant | median ms | CV % | vs baseline | size MB | .text KB |
+|---|---|---|---|---|---|---|
+| ripgrep | baseline | 1206.4 | 0.9 | +0.0% | 27.3 | 2431.6 |
+| ripgrep | lto | 1190.3 | 0.62 | -1.3% | 19.3 | 2258.5 |
+| ripgrep | pgo | 1152.0 | 0.68 | -4.5% | 25.1 | 2267.6 |
+| ripgrep | lto-pgo | 1126.3 | 0.42 | -6.6% | 18.9 | 2009.1 |
+| ripgrep | bolt | 1169.6 | 1.01 | -3.1% | 14.2 | 4932.0 |
+| ripgrep | lto-pgo-bolt | 1118.4 | 0.56 | -7.3% | 10.2 | 4071.9 |
 
 ## rg-regex
-| app | variant | median ms | CV % | vs baseline | size MB |
-|---|---|---|---|---|---|
-| ripgrep | baseline | 779.1 | 3.37 | +0.0% | 26.3 |
-| ripgrep | lto | 766.8 | 3.37 | -1.6% | 18.3 |
-| ripgrep | pgo | 741.2 | 3.8 | -4.9% | 23.9 |
-| ripgrep | lto-pgo | 734.3 | 3.5 | -5.8% | 18.5 |
-| ripgrep | bolt | 767.1 | 3.09 | -1.6% | 12.7 |
-| ripgrep | lto-pgo-bolt | 732.4 | 3.74 | -6.0% | 9.6 |
+| app | variant | median ms | CV % | vs baseline | size MB | .text KB |
+|---|---|---|---|---|---|---|
+| ripgrep | baseline | 2241.3 | 1.1 | +0.0% | 27.3 | 2431.6 |
+| ripgrep | lto | 2208.0 | 0.98 | -1.5% | 19.3 | 2258.5 |
+| ripgrep | pgo | 2123.9 | 0.88 | -5.2% | 25.1 | 2267.6 |
+| ripgrep | lto-pgo | 2092.0 | 0.69 | -6.7% | 18.9 | 2009.1 |
+| ripgrep | bolt | 2165.7 | 0.85 | -3.4% | 14.2 | 4932.0 |
+| ripgrep | lto-pgo-bolt | 2085.2 | 0.86 | -7.0% | 10.2 | 4071.9 |
 
 ## ruff-check
-| app | variant | median ms | CV % | vs baseline | size MB |
-|---|---|---|---|---|---|
-| ruff | baseline | 5073.5 | 1.91 | +0.0% | 33.1 |
-| ruff | lto | 5098.7 | 1.82 | +0.5% | 30.4 |
-| ruff | pgo | 3869.8 | 2.62 | -23.7% | 33.0 |
-| ruff | lto-pgo | 3854.1 | 2.71 | -24.0% | 28.3 |
-| ruff | bolt | 4727.9 | 2.16 | -6.8% | 45.8 |
-| ruff | lto-pgo-bolt | 3784.6 | 2.83 | -25.4% | 41.5 |
+| app | variant | median ms | CV % | vs baseline | size MB | .text KB |
+|---|---|---|---|---|---|---|
+| ruff | baseline | 12043.6 | 0.21 | +0.0% | 30.9 | 16620.0 |
+| ruff | lto | 11994.7 | 0.52 | -0.4% | 28.5 | 15379.4 |
+| ruff | pgo | 9238.4 | 0.19 | -23.3% | 32.4 | 15224.3 |
+| ruff | bolt | 11461.8 | 0.35 | -4.8% | 58.5 | 33643.6 |
+| ruff | lto-pgo-bolt | 10760.6 | 2.95 | -10.7% | 55.4 | 35336.2 |
 
 ## tokei-kernel
-| app | variant | median ms | CV % | vs baseline | size MB |
-|---|---|---|---|---|---|
-| tokei | baseline | 935.2 | 1.32 | +0.0% | 5.6 |
-| tokei | lto | 961.8 | 1.08 | +2.8% | 4.0 |
-| tokei | pgo | 825.9 | 5.15 | -11.7% | 5.4 |
-| tokei | lto-pgo | 938.3 | 3.85 | +0.3% | 3.9 |
-| tokei | bolt | 1005.7 | 4.77 | +7.5% | 12.3 |
-| tokei | lto-pgo-bolt | 917.6 | 4.56 | -1.9% | 9.3 |
+| app | variant | median ms | CV % | vs baseline | size MB | .text KB |
+|---|---|---|---|---|---|---|
+| tokei | baseline | 4742.9 | 0.4 | +0.0% | 5.5 | 2165.5 |
+| tokei | lto | 4732.0 | 0.51 | -0.2% | 3.8 | 1899.6 |
+| tokei | pgo | 3405.0 | 0.72 | -28.2% | 5.3 | 1949.8 |
+| tokei | lto-pgo | 3778.0 | 0.46 | -20.3% | 3.8 | 1756.4 |
+| tokei | bolt | 4231.8 | 0.61 | -10.8% | 11.0 | 4376.9 |
+| tokei | lto-pgo-bolt | 4791.0 | 0.67 | +1.0% | 9.5 | 3922.0 |
 
 ## typst-compile
-| app | variant | median ms | CV % | vs baseline | size MB |
-|---|---|---|---|---|---|
-| typst | baseline | 1683.6 | 4.44 | +0.0% | 50.6 |
-| typst | lto | 1640.5 | 3.55 | -2.6% | 48.0 |
-| typst | pgo | 1513.1 | 2.55 | -10.1% | 46.3 |
-| typst | lto-pgo | 1487.9 | 4.5 | -11.6% | 44.1 |
-| typst | bolt | 1629.7 | 2.77 | -3.2% | 70.6 |
-| typst | lto-pgo-bolt | 1596.3 | 2.61 | -5.2% | 64.9 |
+| app | variant | median ms | CV % | vs baseline | size MB | .text KB |
+|---|---|---|---|---|---|---|
+| typst | baseline | 3950.1 | 0.22 | +0.0% | 46.4 | 20292.2 |
+| typst | lto | 3905.9 | 0.26 | -1.1% | 44.0 | 19096.9 |
+| typst | pgo | 3247.9 | 0.18 | -17.8% | 42.8 | 16814.6 |
+| typst | lto-pgo | 3218.0 | 0.14 | -18.5% | 41.0 | 16116.1 |
+| typst | bolt | 3676.8 | 0.26 | -6.9% | 88.8 | 40996.3 |
+| typst | lto-pgo-bolt | 3643.0 | 0.28 | -7.8% | 84.8 | 43013.6 |
+
+## Code size (.text section)
+
+| binary | original (.text KB) | full-LTO (.text KB) | Δ |
+|---|---|---|---|
+| ripgrep | 2,431 | 2,258 | -7.1% |
+| ruff | 16,619 | 15,379 | -7.5% |
+| tokei | 2,165 | 1,899 | -12.3% |
+| typst | 20,292 | 19,096 | -5.9% |
