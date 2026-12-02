@@ -147,3 +147,16 @@ Findings:
   target rebuild), so the measurements are internally consistent.
 - The `.text` fingerprint audit is a standing pre-commit step for every BOLT
   cell (AGENTS.md gotcha), per the x86 "typst incident" precedent.
+
+## 2026-12-02 12:50 MSK — perf-stat counters refine the lto-pgo-bolt ‡ audit (no strike)
+
+The `embed-bitcode` incident above was verified at counter level
+(`results/perf-stat-analysis.md`, `results/raw-perf/*.csv`): the three ‡
+bolt inputs execute plain-LTO-class instruction counts (tokei: 68.06 G ≈
+lto 68.00 G) with **no PGO-class instruction reduction** (pgo 49.41 G,
+lto-pgo 58.37 G). The README's "PGO applied" reads as: flag present in the
+build line; profile-guided *codegen benefit* absent — PGO's wins here come
+from LTO-stage inlining, which needs the bitcode cargo declines to embed.
+BOLT's layout work is confirmed real (icache-miss/1K −19%, iTLB-miss/1K −59%
+vs lto-pgo) but cannot offset +16.6% executed instructions. Honest cell
+label: within-crate-LTO + PGO-flag + BOLT.

@@ -167,10 +167,16 @@ with a 3 h hard timeout hit the limit (exit 124). Single blocked cell —
 
 ‡ input-codegen audit: ripgrep's `lto-pgo-bolt` input is valid; ruff, tokei
 and typst inputs silently lost cross-crate fat-LTO, so those three cells
-measure **PGO+BOLT**, not LTO+PGO+BOLT, and their Δ values are not
-comparable to the x86 full-stack column. The full investigation — nine
-controlled builds, a refuted target-dir theory, a refuted primer fix — is in
-`results/arm64-incidents.md`.
+measure **within-crate-LTO + PGO-flag + BOLT**, not LTO+PGO+BOLT, and their
+Δ values are not comparable to the x86 full-stack column. The full
+investigation — nine controlled builds, a refuted target-dir theory, a
+refuted primer fix — is in `results/arm64-incidents.md`. A perf-stat
+counter study (`results/perf-stat-analysis.md`, raw CSVs in
+`results/raw-perf/`) confirmed at counter level that the ‡ inputs also lack
+PGO's instruction reduction (tokei: 68.06 G executed instructions ≈ plain
+LTO, vs 58.37 G for real lto-pgo), while BOLT's layout gains are real
+(icache-miss/1K −19%, iTLB-miss/1K −59%) but cannot offset +16.6% executed
+instructions.
 
 ### arm64 methodology notes
 
@@ -198,8 +204,10 @@ controlled builds, a refuted target-dir theory, a refuted primer fix — is in
 - **Fat LTO on project-tuned baselines stays ≈neutral** (−0.2…−1.5%),
   consistent with x86.
 - **ruff `lto-pgo-bolt` (−10.7%) underperforms PGO alone (−23.3%)** — and per
-  the ‡ caveat its input lacks cross-crate LTO, so this cell is PGO+BOLT, not
-  the full stack. tokei's `lto-pgo-bolt` (+1.0%) carries the same caveat;
+  the ‡ caveat its input lacks cross-crate LTO, so this cell is
+  within-crate-LTO + PGO-flag + BOLT, not the full stack. Counters confirm it
+  also lacks PGO's instruction reduction (see `results/perf-stat-analysis.md`).
+  tokei's `lto-pgo-bolt` (+1.0%) carries the same caveat;
   ripgrep's input was audit-valid, and its full-stack results (−7.0…−7.3%)
   are the arm64 equivalent of x86's −6.0% full stack.
 - **Thread-width scaling (tokei, widths 1→2 on the pair)**: 1.96× speedup for
