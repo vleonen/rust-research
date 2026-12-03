@@ -1,23 +1,29 @@
 #!/usr/bin/env bash
 # perf-record sampling study: <app> across variants x scenarios.
-# Purpose: cycle-sample hotspots, per-symbol annotate and pgo-vs-bolt diff
-# as the location-level companion to 80-perf-stat counters.
+# Purpose: cycle-sample hotspots, per-symbol annotate and a two-variant
+# perf diff as the location-level companion to 80-perf-stat counters.
 #
 # Usage: scripts/82-perf-record.sh <app> [variants...]
 #   default variants: baseline lto pgo lto-pgo bolt lto-pgo-bolt
+# DIFFPAIR="a b" overrides the perf-diff pair (default: pgo bolt)
 # Requires rust-research-env:aarch64-v1.2 (perf + host libs baked in) and
 # --security-opt seccomp=unconfined (Docker's default seccomp blocks
 # perf_event_open; host perf_event_paranoid=-1).
 #
 # Per scenario: ONE docker invocation covering all requested variants
 # sequentially in the same container (container /tmp is per-invocation
-# ephemeral, so the pgo and bolt perf.data files can only coexist there).
+# ephemeral, so the diff pair's perf.data files can only coexist there).
 # perf.data lives ONLY in the container's /tmp (never under /work); all
 # text artifacts are written via the /work mount into results/raw-perf/:
 #   hotspots-<app>-<scen>-<variant>.txt           perf report --no-children -n
 #   annotate-<app>-<scen>-<variant>-{1,2,3}.txt   top-3 real report symbols
-#   hotspots-diff-<app>-<scen>-pgo-bolt.txt       perf diff, emitted at the
-#     end of the same invocation when both pgo and bolt were recorded.
+#   hotspots-diff-<app>-<scen>-<a>-<b>.txt        perf diff of pair a,b,
+#     emitted at the end of the same invocation when both were recorded
+#     (default pair pgo,bolt -> hotspots-diff-<app>-<scen>-pgo-bolt.txt).
+#     The <a>-<b> filename join is not injective for hyphenated variant
+#     pairs: "lto pgo-bolt" and "lto-pgo bolt" collide on
+#     hotspots-diff-<app>-<scen>-lto-pgo-bolt.txt. Documented, not guarded;
+#     the default pair is unaffected.
 # REPS=N workloads inside one record (default 3; ~30k samples/rep literal,
 # ~50k/rep regex at -c 100000 — scenario-dependent). A variant ending below
 # 10000 samples aborts the run and names the cell. Skip-existing per
@@ -32,6 +38,19 @@ APP="${1:?usage: scripts/82-perf-record.sh <app> [variants...]}"
 shift
 VARIANTS="${*:-baseline lto pgo lto-pgo bolt lto-pgo-bolt}"
 REPS="${REPS:-3}"
+# perf-diff pair: exactly two whitespace-separated variant tokens. With the
+# default (pgo bolt) the artifact name below is the legacy
+# hotspots-diff-<app>-<scen>-pgo-bolt.txt.
+# DIFF_A = DIFF_B is not guarded (perf diff of a file with itself) —
+# harmless for current use.
+DIFFPAIR="${DIFFPAIR:-pgo bolt}"
+set -- $DIFFPAIR
+if [ "$#" -ne 2 ]; then
+  echo "usage: DIFFPAIR=\"<variant-a> <variant-b>\" (two tokens, got: \"$DIFFPAIR\")" >&2
+  exit 2
+fi
+DIFF_A="$1"
+DIFF_B="$2"
 PERF="/usr/sbin/perf"
 IMG="${IMAGE:-rust-research-env:aarch64-v1.2}"
 OUT="$RESULTS/raw-perf"
@@ -65,11 +84,11 @@ AWK_SYMBOLS='
 BINNAME=$(app_bin "$APP")
 SCENS=$(scenario_list "$APP")
 
-HAVE_PGO=false
-HAVE_BOLT=false
+HAVE_A=false
+HAVE_B=false
 for V in $VARIANTS; do
-  if [ "$V" = pgo ]; then HAVE_PGO=true; fi
-  if [ "$V" = bolt ]; then HAVE_BOLT=true; fi
+  if [ "$V" = "$DIFF_A" ]; then HAVE_A=true; fi
+  if [ "$V" = "$DIFF_B" ]; then HAVE_B=true; fi
 done
 
 mkdir -p "$OUT"
@@ -85,7 +104,7 @@ for SCEN in $SCENS; do
   CCWD="/work${CWD#"$RSEARCH_ROOT"}"
 
   # skip-existing per scenario: every expected artifact of every requested
-  # variant, plus the diff when both pgo and bolt are in the list
+  # variant, plus the diff when both DIFF_A and DIFF_B are in the list
   ALL=1
   for V in $VARIANTS; do
     for F in "$OUT/hotspots-$APP-$SCEN-$V.txt" \
@@ -95,10 +114,10 @@ for SCEN in $SCENS; do
       if [ ! -f "$F" ]; then ALL=0; fi
     done
   done
-  if [ "$HAVE_PGO" = true ] && [ "$HAVE_BOLT" = true ]; then
+  if [ "$HAVE_A" = true ] && [ "$HAVE_B" = true ]; then
     # -s, not -f: a failed perf diff leaves an empty file that must not
     # count as present
-    if [ ! -s "$OUT/hotspots-diff-$APP-$SCEN-pgo-bolt.txt" ]; then ALL=0; fi
+    if [ ! -s "$OUT/hotspots-diff-$APP-$SCEN-$DIFF_A-$DIFF_B.txt" ]; then ALL=0; fi
   fi
   if [ "$ALL" = 1 ]; then
     echo "--- skip $APP/$SCEN (all artifacts exist)"
@@ -106,13 +125,13 @@ for SCEN in $SCENS; do
   fi
 
   # the diff runs inside the same container invocation as the records, so
-  # /tmp/perf-pgo.data and /tmp/perf-bolt.data can both be seen by perf
-  CDIFF="$COUT/hotspots-diff-$APP-$SCEN-pgo-bolt.txt"
+  # /tmp/perf-$DIFF_A.data and /tmp/perf-$DIFF_B.data can both be seen by perf
+  CDIFF="$COUT/hotspots-diff-$APP-$SCEN-$DIFF_A-$DIFF_B.txt"
   DIFFCMD=""
-  if [ "$HAVE_PGO" = true ] && [ "$HAVE_BOLT" = true ]; then
+  if [ "$HAVE_A" = true ] && [ "$HAVE_B" = true ]; then
     DIFFCMD="
-        echo \"--- perf-diff $APP/$SCEN pgo vs bolt x$REPS\"
-        $PERF diff /tmp/perf-pgo.data /tmp/perf-bolt.data > '$CDIFF'
+        echo \"--- perf-diff $APP/$SCEN $DIFF_A vs $DIFF_B x$REPS\"
+        $PERF diff /tmp/perf-$DIFF_A.data /tmp/perf-$DIFF_B.data > '$CDIFF'
 "
   fi
 

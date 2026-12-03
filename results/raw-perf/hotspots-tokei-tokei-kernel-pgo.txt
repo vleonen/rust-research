@@ -1,0 +1,25 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 477K of event 'cycles'
+# Event count (approx.): 47727500000
+#
+# Overhead       Samples  Command  Shared Object          Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+# ........  ............  .......  .....................  .............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    42.58%        203233  tokei    tokei                  [.] _RNvMs0_NtNtCs6YDVrnr93K7_5tokei8language6syntaxNtB5_13SyntaxCounter27perform_multi_line_analysis
+    15.40%         73493  tokei    tokei                  [.] _RINvNtCs3WJF85z4nod_12aho_corasick9automaton12try_find_fwdRNtNtB4_3dfa3DFAEB4_
+     9.89%         47222  tokei    tokei                  [.] _RNvMs_NtNtCs6YDVrnr93K7_5tokei8language13language_typeNtB4_12LanguageType11parse_lines
+     5.73%         27364  tokei    tokei                  [.] _RNvMs_NtNtCs6YDVrnr93K7_5tokei8language13language_typeNtB4_12LanguageType11parse_lines
+     1.97%          9419  tokei    [unknown]              [k] 0xffffae20f94834e0
+     1.77%          8439  tokei    [unknown]              [k] 0xffffae20f9455a60
+     0.89%          4268  tokei    libc.so.6              [.] 0x000000000008f1ec
+     0.54%          2561  tokei    [unknown]              [k] 0xffffae20f9455a44
+     0.52%          2480  tokei    [unknown]              [k] 0xffffae20f83b6b98
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

@@ -1,0 +1,24 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 528K of event 'cycles'
+# Event count (approx.): 52856200000
+#
+# Overhead       Samples  Command  Shared Object          Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                              
+# ........  ............  .......  .....................  ....................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    56.31%        297614  tokei    tokei                  [.] _RNvMs_NtNtCshPzq7SpWwA0_5tokei8language13language_typeNtB4_12LanguageType11parse_lines
+    12.59%         66554  tokei    tokei                  [.] _RINvNtCsfmkURLNDYRq_12aho_corasick9automaton12try_find_fwdRNtNtB4_3dfa3DFAEB4_
+     6.95%         36749  tokei    libc.so.6              [.] memcmp
+     1.78%          9419  tokei    [unknown]              [k] 0xffffae20f94834e0
+     1.60%          8459  tokei    [unknown]              [k] 0xffffae20f9455a60
+     0.90%          4763  tokei    tokei                  [.] bcmp@plt
+     0.81%          4293  tokei    libc.so.6              [.] 0x000000000008f1ec
+     0.55%          2901  tokei    [unknown]              [k] 0xffffae20f83b6b98
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#
