@@ -321,13 +321,15 @@ rustc 1.94.1-dev aarch64. Log: `logs/cargo-ruff-lto-pgo-attempt5.log`
 ## 2026-12-03 10:02 MSK — ruff/lto-pgo sixth launch (final attempt): dropped by coordinator while in flight; ledger closed, 29/30 stands
 
 Attempt #6 (launched 2026-12-03 08:08:21 MSK) ran under the
-extended-resources directive. The recipe was attempt #5's conventional
-single-shot use pass on a fresh isolated target (container-internal
-`CARGO_TARGET_DIR=/tmp/t-ruff-a6`), fat-LTO + CGU=1 + `-Cprofile-use`,
-with two changes: `timeout 21600` (6 h) and `CARGO_BUILD_JOBS=16` on the
-12-core box (directed, mild oversubscription). The profile was reused
-again — `profiles/ruff/app.profdata`, the launch-4 generate-pass merge,
-same toolchain, train = test.
+extended-resources directive. It was a coordinator-directed exception
+to the #5 stop rule, not a stall-based retry. The recipe was attempt
+#5's conventional single-shot use pass on a fresh isolated target
+(container-internal `CARGO_TARGET_DIR=/tmp/t-ruff-a6`), fat-LTO
++ CGU=1 + `-Cprofile-use`, with two changes: `timeout 21600`
+(6 h) and `CARGO_BUILD_JOBS=16` on the 12-core box (directed,
+mild oversubscription). The profile was reused again —
+`profiles/ruff/app.profdata`, the launch-4 generate-pass merge, same
+toolchain, train = test.
 
 The coordinator dropped the attempt while it was in flight. The 6 h
 timeout never fired — the drop came first. Extended wall time (6 h
@@ -367,5 +369,6 @@ is CLOSED permanently. ruff `lto-pgo` final: blocked, cell skipped by
 directive. The opi6 final dataset stands at 28 live cells + 1 archived
 row = 29/30 shipped. Log:
 `logs/cargo-ruff-lto-pgo-attempt6.log` (markers `logs/A6-STARTED`,
-`logs/A6-EXIT-DROPPED`) (`A6-EXIT-DROPPED` is a hand-written marker; the
-launcher died with the container, so the log carries no exit line).
+`logs/A6-EXIT-DROPPED`) (`logs/A6-EXIT-DROPPED` is a hand-written marker
+— the launcher died with the container, so the log carries no exit line;
+launcher scripts `logs/a6-launch.sh` + `logs/a6-inner.sh`).
