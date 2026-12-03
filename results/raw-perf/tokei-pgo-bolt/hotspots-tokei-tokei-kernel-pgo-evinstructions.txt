@@ -1,0 +1,38 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 123K of event 'instructions'
+# Event count (approx.): 246356000000
+#
+# Overhead       Samples  Command  Shared Object     Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+# ........  ............  .......  ................  .............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    58.58%         72154  tokei    tokei             [.] _RNvMs0_NtNtCs6YDVrnr93K7_5tokei8language6syntaxNtB5_13SyntaxCounter27perform_multi_line_analysis
+    14.59%         17970  tokei    tokei             [.] _RINvNtCs3WJF85z4nod_12aho_corasick9automaton12try_find_fwdRNtNtB4_3dfa3DFAEB4_
+     9.32%         11477  tokei    tokei             [.] _RNvMs_NtNtCs6YDVrnr93K7_5tokei8language13language_typeNtB4_12LanguageType11parse_lines
+     6.04%          7436  tokei    tokei             [.] _RNvMs_NtNtCs6YDVrnr93K7_5tokei8language13language_typeNtB4_12LanguageType11parse_lines
+     1.01%          1242  tokei    [unknown]         [k] 0xffffae20f94834e0
+     0.59%           730  tokei    [unknown]         [k] 0xffffae20f9455a60
+     0.52%           643  tokei    libc.so.6         [.] 0x000000000008f1ec
+     0.21%           262  tokei    libc.so.6         [.] 0x00000000001439e0
+     0.20%           243  tokei    libc.so.6         [.] realloc
+     0.18%           218  tokei    tokei             [.] _RNvMs3_Csfn5b8CNmQwY_7globsetNtB5_7GlobSet22matches_candidate_into
+     0.17%           208  tokei    tokei             [.] _RNvMs2_NtNtCs6YDVrnr93K7_5tokei8language9embeddingNtB5_10RegexCache5build
+     0.16%           203  tokei    libc.so.6         [.] 0x00000000000a41f8
+     0.16%           199  tokei    tokei             [.] _RNvNtNtCs5JVAKUG84SK_14regex_automata6hybrid6search20find_overlapping_fwd
+     0.15%           185  tokei    tokei             [.] _RNvMsa_Csfn5b8CNmQwY_7globsetNtB5_23BasenameLiteralStrategy12matches_into
+     0.14%           172  tokei    tokei             [.] _RNvMs9_Csfn5b8CNmQwY_7globsetNtB5_15LiteralStrategy12matches_into
+     0.13%           157  tokei    libc.so.6         [.] 0x0000000000082898
+     0.13%           157  tokei    tokei             [.] _RNvMs_NtCsi3ZE4KuTDSt_6ignore3dirNtB4_6Ignore17matched_dir_entry
+     0.13%           155  tokei    tokei             [.] __aarch64_cas4_acq
+     0.13%           154  tokei    libc.so.6         [.] cfree
+     0.12%           142  tokei    [unknown]         [k] 0xffffae20f9455a44
+     0.11%           141  tokei    [unknown]         [k] 0xffffae20f82b94d0
+     0.11%           136  tokei    [unknown]         [k] 0xffffae20f82b7260
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

@@ -112,12 +112,22 @@ Numbered scripts run in order — each stage depends on the previous:
   the `lto-pgo-bolt` input then consumes via `-Cprofile-use`. Training
   workload = benchmark workload (train = test), so reported gains are
   best-case, not generalization.
+- Study timing/sampling JSONs must never land in `results/raw/` —
+  `61-unified-tables.py` Gate 1 expects exactly 33 files there. New studies
+  write under `results/raw-perf/<study-dir>/` via explicit `OUTDIR`.
+- `82-perf-record.sh` (and new `83-study-timing.sh`) on a new study:
+  `OUTDIR` is mandatory and must point at the study dir. The default
+  `OUTDIR` (`results/raw-perf/`) holds the committed hotspots/annotate
+  artifacts backing the lto-pgo record — a default-path re-record that
+  would touch existing artifacts refuses with exit 3 unless `FORCE=1`;
+  the OUTDIR rule stays.
 
 ## Measurement discipline
 
 - The host is the instrument: run timings on a quiet machine, keep benchmarks
   pinned per `scenarios.sh`, and rerun any measurement whose `cv_pct` exceeds
   5 in `results/results.csv` (tokei sits near ~5% legitimately).
+- Quiet-gate loadavg criteria are waived on this host by coordinator ruling (2026-12-03): loadavg sits at a ~1.1–1.5 baseline from sibling tooling; the binding quietness check is now a pair-sum of non-idle /proc/stat ticks (user+system+irq+softirq+steal, cpus 6,7) ≤800 ticks/5 s plus a 2-minute stability recheck within 2× (coordinator ruling #2, 2026-12-03) — the original pinned-pair IRQ gate (≤100 ticks/5 s on the bench pair) is unattainable while agent infrastructure runs on the host. (Non-idle pair readings during the tokei pgo-bolt study ran 0–12 ticks/5 s — `results/raw-perf/tokei-pgo-bolt/irq-log.txt`.)
 - When a published number turns out wrong, correct README in place with a
   note; keep attempt history — including refuted theories — in `results/*.md`
   (e.g. `segv-investigation.md` records the disproven memory-pressure theory

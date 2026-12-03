@@ -73,7 +73,7 @@ binaries.
 - Wall time model: system-wide `-C` mode omits the duration row; the runtime
   column is counter-enabled time summed over both pinned CPUs, so
   wall ≈ runtime-col/2.
-- Profiles: `DIFFPAIR="pgo lto-pgo" REPS=3 scripts/82-perf-record.sh tokei pgo
+- Profiles: `DIFFPAIRS="pgo lto-pgo" REPS=3 scripts/82-perf-record.sh tokei pgo
   lto-pgo` — `perf record -e cycles -c 100000`, 3 reps per cell, diff computed
   inside one container. Samples: 477,275 (`pgo`) / 528,562 (`lto-pgo`).
   Flat profiles are authoritative for symbol shares. Kernel rows are separate
@@ -285,7 +285,7 @@ table/notes. Left to the reviewer/commit task.
 
 ```
 VARIANTS="pgo lto-pgo" RUNS=10 scripts/80-perf-stat.sh tokei
-DIFFPAIR="pgo lto-pgo" REPS=3 scripts/82-perf-record.sh tokei pgo lto-pgo
+DIFFPAIRS="pgo lto-pgo" REPS=3 scripts/82-perf-record.sh tokei pgo lto-pgo
 # assembly, on the aarch64 host (or via scripts/docker-run.sh ...):
 nm -S artifacts/tokei/{pgo,lto-pgo}/tokei
 objdump -d artifacts/tokei/{pgo,lto-pgo}/tokei

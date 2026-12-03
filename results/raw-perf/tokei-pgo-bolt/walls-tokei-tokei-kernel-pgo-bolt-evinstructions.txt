@@ -1,0 +1,5 @@
+run=1 seconds=3.564
+run=2 seconds=3.662
+run=3 seconds=3.549
+run=4 seconds=3.569
+run=5 seconds=3.549

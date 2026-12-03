@@ -1,0 +1,989 @@
+Samples: 72K of event 'cycles', 100000 Hz, Event count (approx.): 7297300000, [percent: local period]
+_RINvNtCs3WJF85z4nod_12aho_corasick9automaton12try_find_fwdRNtNtB4_3dfa3DFAEB4_() /work/artifacts/tokei/pgo/tokei
+Percent        
+               
+               
+             Disassembly of section .text:
+               
+             0000000000187564 <aho_corasick::automaton::try_find_fwd::<&aho_corasick::dfa::DFA>>:
+             aho_corasick::automaton::try_find_fwd::<&aho_corasick::dfa::DFA>:
+  0.22         sub   sp, sp, #0xa0
+  0.20         stp   x29, x30, [sp, #64]
+  0.21         stp   x28, x27, [sp, #80]
+  0.21         stp   x26, x25, [sp, #96]
+  0.18         stp   x24, x23, [sp, #112]
+  0.22         stp   x22, x21, [sp, #128]
+  0.18         stp   x20, x19, [sp, #144]
+  0.19         add   x29, sp, #0x40
+  0.20         ldp   x19, x20, [x1]
+  0.21         cmp   x20, x19 
+             ↓ b.cc  71c      
+  0.20         ldr   x25, [x0]
+  2.73         ldrb  w9, [x25, #416]
+  3.96       ↓ cbz   w9, 924  
+  1.13         ldrb  w9, [x1, #32]
+  0.19         ldrb  w11, [x1, #33]
+  3.34       ↓ tbnz  w9, #0, 938
+  0.18         ldr   x9, [x25, #80]
+  0.43       ↓ cbz   x9, 4d0  
+  0.48       ↓ tbz   w11, #0, 664
+  0.44   50:   ldr   w27, [x25, #408]
+  0.20       ↓ cbz   w27, 9bc 
+  0.38         ldr   w10, [x25, #404]
+  0.23         sub   w11, w27, #0x1
+  0.18         cmp   w11, w10 
+             ↓ b.cc  9d4      
+  0.38         ldr   x10, [x25, #88]
+               adrp  x15, anon.2d94c09ce4bdfaec55e85ac5277fc8a5.96.llvm.4205033683264693259+0x9a8
+  0.23         ldr   x11, [x10, #16]
+  1.83         ldr   x26, [x10, #32]
+  0.37         ldr   x15, [x15, #3552]
+  0.17         ldp   x22, x21, [x1, #16]
+  0.18         sub   x11, x11, #0x1
+  0.02         cmp   x26, x15 
+  0.13         and   x10, x11, #0xfffffffffffffff0
+  0.03         add   x28, x9, x10
+  0.15         add   x23, x28, #0x10
+  0.03       ↓ b.ne  5b8      
+  1.36         cmp   x20, x21 
+  0.00       ↓ b.hi  a30      
+  0.31         subs  x11, x20, x19
+  0.10       ↓ b.eq  190      
+  0.15         ldrb  w12, [x28, #272]
+  4.72         ldrb  w13, [x28, #273]
+  0.38         cmp   x11, #0xf
+  1.04         add   x9, x22, x19
+  0.15         add   x10, x22, x20
+  0.16       ↓ b.ls  1bc      
+  0.11         dup   v0.16b, w12
+  0.11         dup   v1.16b, w13
+  0.11         ldr   q2, [x9] 
+  0.06         cmeq  v3.16b, v0.16b, v2.16b
+  0.10         cmeq  v2.16b, v1.16b, v2.16b
+  0.08         orr   v2.16b, v3.16b, v2.16b
+  0.02         shrn  v2.8b, v2.8h, #4
+  0.11         fmov  x12, d2  
+               ands  x12, x12, #0x8888888888888888
+  0.13       ↓ b.ne  21c      
+ 11.28         and   x12, x9, #0xfffffffffffffff0
+  0.04         cmp   x11, #0x20
+  0.24         add   x11, x12, #0x10
+  0.03       ↓ b.cc  15c      
+  0.17         sub   x12, x10, #0x20
+  0.10         cmp   x11, x12 
+             ↓ b.hi  15c      
+  0.10         and   x11, x9, #0xf
+  0.04         sub   x11, x19, x11
+  0.04         add   x11, x11, x22
+  0.04         add   x11, x11, #0x20
+  0.08  114:   mov   x13, x11 
+  0.10         ldr   q3, [x11]
+  0.17         ldr   q2, [x13, #-16]!
+  0.12         cmeq  v5.16b, v0.16b, v3.16b
+  0.02         cmeq  v6.16b, v1.16b, v3.16b
+  0.08         cmeq  v4.16b, v0.16b, v2.16b
+  0.04         cmeq  v2.16b, v1.16b, v2.16b
+  0.09         orr   v3.16b, v4.16b, v2.16b
+  0.04         orr   v2.16b, v5.16b, v6.16b
+  0.09         orr   v4.16b, v2.16b, v3.16b
+  0.11         umaxp v4.16b, v4.16b, v4.16b
+  0.06         fmov  x14, d4  
+  0.06       ↓ cbnz  x14, 564 
+  1.63         add   x13, x13, #0x20
+  0.02         add   x11, x11, #0x20
+  0.15         cmp   x13, x12 
+             ↑ b.ls  114      
+  0.14         sub   x11, x11, #0x10
+  0.21  15c:   sub   x12, x10, #0x10
+  0.15         cmp   x11, x12 
+             ↓ b.ls  1ec      
+  0.22  168:   cmp   x11, x10 
+             ↓ b.cs  190      
+  0.15         ldr   q2, [x10, #-16]!
+  0.15         cmeq  v0.16b, v0.16b, v2.16b
+  0.00         cmeq  v1.16b, v1.16b, v2.16b
+  0.12         orr   v0.16b, v0.16b, v1.16b
+  0.04         shrn  v0.8b, v0.8h, #4
+  0.08         fmov  x11, d0  
+  0.04         ands  x11, x11, #0x8888888888888888
+  0.07       ↓ b.ne  590      
+  1.10  190:   mov   x9, xzr  
+  0.03       ↓ cbnz  xzr, 25c 
+  0.29  198:   str   x9, [x8] 
+  0.25  19c:   ldp   x20, x19, [sp, #144]
+  0.59         ldp   x22, x21, [sp, #128]
+  0.44         ldp   x24, x23, [sp, #112]
+  0.29         ldp   x26, x25, [sp, #96]
+  0.25         ldp   x28, x27, [sp, #80]
+  0.24         ldp   x29, x30, [sp, #64]
+  0.24         add   sp, sp, #0xa0
+             ← ret            
+  0.03  1bc:   cmp   x20, x19 
+             ↑ b.ls  190      
+  0.04         mov   x11, x9  
+  0.40  1c8:   ldrb  w14, [x11]
+  0.50         cmp   w14, w12 
+             ↓ b.eq  228      
+  0.63         cmp   w14, w13 
+             ↓ b.eq  228      
+  0.45         add   x11, x11, #0x1
+  0.27         cmp   x11, x10 
+             ↑ b.cc  1c8      
+  0.05       ↑ b     190      
+  0.11  1ec:   ldr   q2, [x11]
+  0.02         cmeq  v3.16b, v0.16b, v2.16b
+  0.14         cmeq  v2.16b, v1.16b, v2.16b
+  0.02         orr   v2.16b, v3.16b, v2.16b
+  0.07         shrn  v2.8b, v2.8h, #4
+  0.04         fmov  x13, d2  
+  0.02         ands  x13, x13, #0x8888888888888888
+  0.05       ↓ b.ne  5b0      
+  0.46         add   x11, x11, #0x10
+  0.08         cmp   x11, x12 
+             ↑ b.hi  168      
+             ↑ b     1ec      
+  1.27  21c:   rbit  x10, x12 
+  0.01         clz   x10, x10 
+  0.38         add   x11, x9, x10, lsr #2
+  0.34  228:   sub   x9, x11, x9
+  0.01         add   x0, x9, x19
+  0.09         cmp   x0, x21  
+             ↓ b.cs  b74      
+  1.54         ldrb  w9, [x22, x0]
+  0.72         ldrb  w9, [x23, x9]
+  0.03         subs  x9, x0, x9
+  0.88         csel  x9, xzr, x9, cc // cc = lo, ul, last
+  0.01         cmp   x9, x19  
+  0.02         csel  x9, x9, x19, hi // hi = pmore
+  0.02         str   x9, [sp, #40]
+  0.04         mov   w9, #0x2                        // #2
+  0.00       ↑ cbz   x9, 198  
+  0.02  25c:   cmp   x9, #0x2 
+             ↓ b.ne  7c8      
+  0.05         ldr   x24, [sp, #40]
+  1.96         cmp   x24, x20 
+             ↓ b.cs  558      
+  0.32         add   x16, x25, #0x80
+  0.00         add   x17, x22, #0x20
+  0.18  278:   cmp   x24, x21 
+  0.03       ↓ b.cs  f20      
+  0.25         add   x9, x22, x24
+  0.09         ldr   x1, [x25, #16]
+  0.12         ldrb  w10, [x9]
+  0.96         ldrb  w10, [x16, x10]
+  0.18         add   w0, w27, w10
+  1.03         cmp   x1, x0   
+             ↓ b.ls  f34      
+  0.61         ldr   x10, [x25, #8]
+  0.07         ldr   w27, [x10, x0, lsl #2]
+  1.20         ldr   w10, [x25, #400]
+  0.07         cmp   w27, w10 
+             ↓ b.hi  428      
+  0.24       ↓ cbz   w27, 558 
+  0.18         ldr   w10, [x25, #404]
+  0.00         sub   w11, w27, #0x1
+  0.11         cmp   w11, w10 
+             ↓ b.cc  468      
+  0.15         cmp   x26, x15 
+             ↓ b.ne  6e4      
+  0.13         cmp   x20, x21 
+             ↓ b.hi  b8c      
+  0.06         subs  x10, x20, x24
+  0.01       ↓ b.cc  b8c      
+  0.10       ↓ b.eq  71c      
+  0.04         ldrb  w11, [x28, #272]
+  0.06         ldrb  w12, [x28, #273]
+  0.06         cmp   x10, #0xf
+             ↓ b.ls  3c4      
+  0.02         dup   v0.16b, w11
+  0.02         dup   v1.16b, w12
+  0.02         ldr   q2, [x9] 
+  0.04         cmeq  v3.16b, v0.16b, v2.16b
+  0.01         cmeq  v2.16b, v1.16b, v2.16b
+  0.02         orr   v2.16b, v3.16b, v2.16b
+  0.01         shrn  v2.8b, v2.8h, #4
+  0.01         fmov  x11, d2  
+  0.02         ands  x11, x11, #0x8888888888888888
+  0.02       ↓ b.ne  5a0      
+  0.01         and   x11, x9, #0xfffffffffffffff0
+  0.01         cmp   x10, #0x20
+  0.00         add   x10, x22, x20
+  0.00         add   x11, x11, #0x10
+  0.00       ↓ b.cc  38c      
+  0.00         sub   x12, x10, #0x20
+  0.00         cmp   x11, x12 
+             ↓ b.hi  38c      
+  0.00         and   x11, x9, #0xf
+  0.01         sub   x11, x24, x11
+               add   x11, x17, x11
+        344:   mov   x13, x11 
+               ldr   q3, [x11]
+  0.01         ldr   q2, [x13, #-16]!
+               cmeq  v5.16b, v0.16b, v3.16b
+               cmeq  v6.16b, v1.16b, v3.16b
+  0.00         cmeq  v4.16b, v0.16b, v2.16b
+  0.00         cmeq  v2.16b, v1.16b, v2.16b
+               orr   v3.16b, v4.16b, v2.16b
+  0.00         orr   v2.16b, v5.16b, v6.16b
+               orr   v4.16b, v2.16b, v3.16b
+               umaxp v4.16b, v4.16b, v4.16b
+               fmov  x14, d4  
+             ↓ cbnz  x14, 604 
+  0.03         add   x13, x13, #0x20
+  0.00         add   x11, x11, #0x20
+               cmp   x13, x12 
+             ↑ b.ls  344      
+  0.00         sub   x11, x11, #0x10
+  0.01  38c:   sub   x12, x10, #0x10
+  0.01         cmp   x11, x12 
+             ↓ b.ls  438      
+  0.01  398:   cmp   x11, x10 
+             ↓ b.cs  71c      
+  0.02         ldr   q2, [x10, #-16]!
+  0.02         cmeq  v0.16b, v0.16b, v2.16b
+  0.00         cmeq  v1.16b, v1.16b, v2.16b
+  0.00         orr   v0.16b, v0.16b, v1.16b
+  0.00         shrn  v0.8b, v0.8h, #4
+  0.01         fmov  x11, d0  
+  0.00         ands  x11, x11, #0x8888888888888888
+  0.00       ↓ b.eq  71c      
+  0.01       ↓ b     630      
+  0.02  3c4:   add   x13, x22, x20
+  0.01         mov   x10, x9  
+  0.11  3cc:   ldrb  w14, [x10]
+  0.30         cmp   w14, w11 
+             ↓ b.eq  3f0      
+  0.12         cmp   w14, w12 
+  0.02       ↓ b.eq  3f0      
+  0.16         add   x10, x10, #0x1
+  0.07         cmp   x10, x13 
+             ↑ b.cc  3cc      
+  0.01       ↓ b     71c      
+  0.07  3f0:   sub   x9, x10, x9
+  0.01         add   x0, x9, x24
+  0.04         cmp   x0, x21  
+  0.01       ↓ b.cs  b74      
+  0.34         ldrb  w9, [x22, x0]
+  0.24         ldrb  w9, [x23, x9]
+  0.06         subs  x9, x0, x9
+  0.34         csel  x9, xzr, x9, cc // cc = lo, ul, last
+  0.01         cmp   x9, x24  
+  0.02         csel  x9, x9, x24, hi // hi = pmore
+  0.03         str   x9, [sp, #40]
+  0.04  41c:   ldr   x9, [sp, #40]
+  1.11         cmp   x9, x24  
+             ↓ b.hi  640      
+  0.21  428:   add   x24, x24, #0x1
+  0.15  42c:   cmp   x24, x20 
+             ↑ b.cc  278      
+             ↓ b     558      
+  0.01  438:   ldr   q2, [x11]
+  0.02         cmeq  v3.16b, v0.16b, v2.16b
+               cmeq  v2.16b, v1.16b, v2.16b
+  0.00         orr   v2.16b, v3.16b, v2.16b
+  0.00         shrn  v2.8b, v2.8h, #4
+  0.00         fmov  x13, d2  
+               ands  x13, x13, #0x8888888888888888
+  0.00       ↓ b.ne  648      
+  0.06         add   x11, x11, #0x10
+  0.01         cmp   x11, x12 
+             ↑ b.hi  398      
+             ↑ b     438      
+  0.10  468:   ldr   x9, [x25, #120]
+  0.17         ldr   x1, [x25, #40]
+  0.00         lsr   x9, x27, x9
+  0.02         sub   x0, x9, #0x2
+  0.02         cmp   x0, x1   
+  0.00       ↓ b.cs  d1c      
+  0.24         mov   w9, #0x18                       // #24
+  0.02         ldr   x10, [x25, #32]
+  0.02         madd  x9, x0, x9, x10
+  0.02         ldr   x10, [x9, #16]
+  0.68       ↓ cbz   x10, d28 
+  0.14         ldr   x9, [x9, #8]
+  0.05         ldr   x1, [x25, #64]
+  0.02         ldr   w0, [x9] 
+  0.49         cmp   x1, x0   
+             ↓ b.ls  bb0      
+  0.13         ldr   x9, [x25, #56]
+  0.03         ldr   w10, [x9, x0, lsl #2]
+  0.04         add   x9, x24, #0x1
+  0.38         subs  x10, x9, x10
+  0.01       ↓ b.cc  d3c      
+  0.27         mov   w11, #0x1                       // #1
+  0.02         str   x9, [x8, #16]
+  0.03         stp   x11, x10, [x8]
+  0.01         str   w0, [x8, #24]
+  0.01       ↑ b     19c      
+  0.02  4d0: ↓ tbz   w11, #0, 724
+  0.02  4d4:   ldr   w10, [x25, #408]
+  0.01       ↓ cbz   w10, 9bc 
+  0.02         ldr   w12, [x25, #404]
+  0.01         sub   w9, w10, #0x1
+  0.01         cmp   w9, w12  
+             ↓ b.cc  be0      
+  0.01         cmp   x20, x19 
+             ↓ b.ls  558      
+  0.01         ldp   x13, x9, [x1, #16]
+  0.00         add   x14, x25, #0x80
+  0.01         mov   x11, #0xffffffffffffffff        // #-1
+               cmp   x9, x19  
+  0.00         csel  x0, x9, x19, hi // hi = pmore
+               mov   x15, x0  
+  0.29  50c:   cmp   x19, x15 
+             ↓ b.eq  88c      
+  0.31         ldrb  w16, [x13, x19]
+  0.26         ldr   x1, [x25, #16]
+  0.31         ldrb  w16, [x14, x16]
+  0.06         add   w10, w10, w16
+  0.32         cmp   x1, x10  
+             ↓ b.ls  b40      
+  0.41         ldr   x16, [x25, #8]
+  0.32         ldr   w10, [x16, x10, lsl #2]
+  6.31         ldr   w16, [x25, #400]
+  0.30         cmp   w10, w16 
+             ↓ b.ls  89c      
+  2.05  540:   sub   x20, x20, #0x1
+  0.06         sub   x11, x11, #0x1
+  0.25         add   x13, x13, #0x1
+  0.13         cmp   x19, x20 
+  0.19         sub   x15, x15, #0x1
+  0.19       ↑ b.ne  50c      
+  0.01  558:   str   xzr, [x8]
+  0.02         str   x19, [x8, #16]
+  0.01       ↑ b     19c      
+  0.09  564:   shrn  v0.8b, v3.8h, #4
+  0.01         fmov  x10, d0  
+  0.12         ands  x10, x10, #0x8888888888888888
+  0.00       ↓ b.ne  5f0      
+  0.21         shrn  v0.8b, v2.8h, #4
+               fmov  x10, d0  
+  0.03         and   x10, x10, #0x8888888888888888
+  0.00         rbit  x10, x10 
+  0.18  584:   clz   x10, x10 
+  0.00         add   x11, x11, x10, lsr #2
+  0.01       ↑ b     228      
+  0.07  590:   rbit  x11, x11 
+               clz   x11, x11 
+  0.08         add   x11, x10, x11, lsr #2
+  0.01       ↑ b     228      
+  0.26  5a0:   rbit  x10, x11 
+  0.01         clz   x10, x10 
+  0.02         add   x10, x9, x10, lsr #2
+  0.00       ↑ b     3f0      
+  0.05  5b0:   rbit  x10, x13 
+  0.00       ↑ b     584      
+  0.03  5b8:   mov   x24, x8  
+  0.00         add   x8, sp, #0x20
+               mov   x0, x23  
+  0.01         mov   x1, x22  
+  0.00         mov   x2, x21  
+  0.00         mov   x3, x19  
+  0.00         mov   x4, x20  
+             → blr   x26      
+  0.00         adrp  x15, anon.2d94c09ce4bdfaec55e85ac5277fc8a5.96.llvm.4205033683264693259+0x9a8
+  0.00         mov   x8, x24  
+  0.00         ldr   x15, [x15, #3552]
+  0.02         ldr   x9, [sp, #32]
+             ↑ cbz   x9, 198  
+  0.00       ↑ b     25c      
+  0.15  5f0:   rbit  x10, x10 
+               clz   x10, x10 
+  0.07         add   x10, x11, x10, lsr #2
+               sub   x11, x10, #0x10
+             ↑ b     228      
+  0.02  604:   shrn  v0.8b, v3.8h, #4
+               fmov  x10, d0  
+  0.00         ands  x10, x10, #0x8888888888888888
+             ↓ b.ne  650      
+  0.01         shrn  v0.8b, v2.8h, #4
+               fmov  x10, d0  
+  0.00         and   x10, x10, #0x8888888888888888
+               rbit  x10, x10 
+  0.02  624:   clz   x10, x10 
+               add   x10, x11, x10, lsr #2
+             ↑ b     3f0      
+  0.02  630:   rbit  x11, x11 
+               clz   x11, x11 
+               add   x10, x10, x11, lsr #2
+             ↑ b     3f0      
+  0.02  640:   mov   x24, x9  
+             ↑ b     42c      
+  0.02  648:   rbit  x10, x13 
+             ↑ b     624      
+  0.00  650:   rbit  x10, x10 
+               clz   x10, x10 
+  0.00         add   x10, x11, x10, lsr #2
+               sub   x10, x10, #0x10
+             ↑ b     3f0      
+        664:   ldr   w26, [x25, #408]
+  0.01       ↓ cbz   w26, 9bc 
+  0.00         ldr   w10, [x25, #404]
+               sub   w11, w26, #0x1
+               mov   x24, x8  
+  0.00         cmp   w11, w10 
+             ↓ b.cc  bf8      
+               mov   x27, xzr 
+        684:   ldr   x8, [x25, #88]
+               ldp   x22, x21, [x1, #16]
+               mov   x3, x19  
+  0.00         mov   x4, x20  
+               ldr   x10, [x8, #16]
+  0.03         ldr   x11, [x8, #32]
+  0.00         add   x8, sp, #0x20
+  0.00         mov   x1, x22  
+               mov   x2, x21  
+               sub   x10, x10, #0x1
+               and   x10, x10, #0xfffffffffffffff0
+               add   x9, x9, x10
+               add   x0, x9, #0x10
+               stp   x9, x11, [sp, #8]
+             → blr   x11      
+  0.00         ldr   x8, [sp, #32]
+  0.01         cmp   x8, #0x2 
+             ↓ b.ne  7bc      
+  0.00         ldr   x9, [sp, #40]
+               ldr   x11, [sp, #24]
+               add   x28, x25, #0x80
+               mov   w12, #0x18                      // #24
+               mov   x8, x24  
+             ↓ b     d58      
+  0.00  6e4:   stp   x16, x8, [sp, #16]
+               add   x8, sp, #0x20
+               mov   x0, x23  
+               mov   x1, x22  
+               mov   x2, x21  
+               mov   x3, x24  
+               mov   x4, x20  
+  0.00         str   x17, [sp, #8]
+             → blr   x26      
+               adrp  x15, anon.2d94c09ce4bdfaec55e85ac5277fc8a5.96.llvm.4205033683264693259+0x9a8
+               ldp   x17, x16, [sp, #8]
+               ldr   x15, [x15, #3552]
+               ldp   x8, x9, [sp, #24]
+             ↑ cbnz  x9, 41c  
+  0.21  71c:   str   xzr, [x8]
+  0.13       ↑ b     19c      
+  0.01  724:   ldr   w11, [x25, #408]
+  0.00       ↓ cbz   w11, 9bc 
+               ldr   w12, [x25, #404]
+               sub   w9, w11, #0x1
+               cmp   w9, w12  
+             ↓ b.cc  c58      
+               mov   x15, xzr 
+        740:   subs  x14, x20, x19
+             ↓ b.ls  7ac      
+               ldp   x17, x9, [x1, #16]
+               add   x16, x25, #0x80
+               add   x18, x19, #0x1
+               cmp   x9, x19  
+               add   x17, x17, x19
+  0.01         csel  x10, x9, x19, hi        // hi = pmore
+               neg   x2, x10  
+  0.32  764:   add   x1, x2, x18
+  0.34         cmp   x1, #0x1 
+             ↓ b.eq  868      
+  0.32         ldrb  w1, [x17]
+  0.35         ldrb  w3, [x16, x1]
+  0.34         ldr   x1, [x25, #16]
+  0.33         add   w11, w11, w3
+  0.34         cmp   x1, x11  
+             ↓ b.ls  87c      
+  0.64         ldr   x1, [x25, #8]
+  0.35         ldr   w11, [x1, x11, lsl #2]
+  6.79         ldr   w1, [x25, #400]
+  0.29         cmp   w11, w1  
+             ↓ b.ls  7f0      
+  2.17  79c:   subs  x14, x14, #0x1
+  0.09         add   x17, x17, #0x1
+  0.18         add   x18, x18, #0x1
+  0.15       ↑ b.ne  764      
+        7ac:   stp   x15, x13, [x8]
+        7b0:   str   x19, [x8, #16]
+               str   w0, [x8, #24]
+             ↑ b     19c      
+        7bc: ↓ cbnz  x8, 7dc  
+        7c0:   str   x8, [x24]
+             ↑ b     19c      
+        7c8:   ldur  q0, [sp, #40]
+               ldr   x10, [sp, #56]
+               stur  q0, [x8, #8]
+               str   x10, [x8, #24]
+             ↑ b     198      
+        7dc:   ldur  q0, [sp, #40]
+               ldr   x9, [sp, #56]
+               stur  q0, [x24, #8]
+               str   x9, [x24, #24]
+             ↑ b     7c0      
+        7f0:   mov   x3, x8   
+             ↓ cbz   w11, bbc 
+               sub   w8, w11, #0x1
+               cmp   w8, w12  
+               mov   x8, x3   
+             ↑ b.cs  79c      
+               ldr   x8, [x25, #120]
+               ldr   x1, [x25, #40]
+               lsr   x8, x11, x8
+               sub   x0, x8, #0x2
+               cmp   x0, x1   
+             ↓ b.cs  d1c      
+               mov   w8, #0x18                       // #24
+               ldr   x13, [x25, #32]
+               madd  x8, x0, x8, x13
+               ldr   x13, [x8, #16]
+             ↓ cbz   x13, d28 
+               ldr   x8, [x8, #8]
+               ldr   x1, [x25, #64]
+               ldr   w0, [x8] 
+               cmp   x1, x0   
+             ↓ b.ls  bb0      
+               ldr   x8, [x25, #56]
+               ldr   w8, [x8, x0, lsl #2]
+               subs  x13, x18, x8
+             ↓ b.cc  d3c      
+               mov   w15, #0x1                       // #1
+               mov   x19, x18 
+               mov   x8, x3   
+             ↑ b     79c      
+        868:   adrp  x2, anon.9fc12d5267391c81da1d8f2cdb71b248.11.llvm.33096930457133802+0x4a0
+               add   x2, x2, #0x458
+               mov   x0, x10  
+               mov   x1, x9   
+             → bl    core::panicking::panic_bounds_check
+        87c:   adrp  x2, anon.9fc12d5267391c81da1d8f2cdb71b248.11.llvm.33096930457133802+0x4a0
+               add   x2, x2, #0x578
+               mov   x0, x11  
+             → bl    core::panicking::panic_bounds_check
+        88c:   adrp  x2, anon.9fc12d5267391c81da1d8f2cdb71b248.11.llvm.33096930457133802+0x4a0
+               add   x2, x2, #0x458
+               mov   x1, x9   
+             → bl    core::panicking::panic_bounds_check
+        89c:   mov   x16, x8  
+             ↓ cbz   w10, bec 
+               sub   w8, w10, #0x1
+               cmp   w8, w12  
+               mov   x8, x16  
+             ↑ b.cs  540      
+               ldr   x8, [x25, #120]
+               ldr   x1, [x25, #40]
+               lsr   x8, x10, x8
+               sub   x0, x8, #0x2
+               cmp   x0, x1   
+             ↓ b.cs  d1c      
+               mov   w8, #0x18                       // #24
+               ldr   x9, [x25, #32]
+               madd  x8, x0, x8, x9
+               ldr   x9, [x8, #16]
+             ↓ cbz   x9, d28  
+               ldr   x8, [x8, #8]
+               ldr   x1, [x25, #64]
+               ldr   w0, [x8] 
+               cmp   x1, x0   
+             ↓ b.ls  bb0      
+               ldr   x8, [x25, #56]
+               ldr   w9, [x8, x0, lsl #2]
+               sub   x8, x19, x11
+               cmp   x8, x9   
+             ↓ b.cc  d3c      
+               sub   x9, x19, x9
+               mov   w10, #0x1                       // #1
+               str   x8, [x16, #16]
+               sub   x8, x9, x11
+               str   w0, [x16, #24]
+               stp   x10, x8, [x16]
+             ↑ b     19c      
+        924:   mov   x21, x8  
+               ldrb  w8, [x1, #32]
+             ↓ tbz   w8, #0, b64
+               mov   w11, #0x1                       // #1
+             ↓ b     93c      
+        938:   mov   x21, x8  
+        93c:   ldr   w5, [x25, #412]
+             ↓ cbz   w5, b9c  
+               ldr   w12, [x25, #404]
+               sub   w8, w5, #0x1
+               cmp   w8, w12  
+             ↓ b.cs  a48      
+               ldr   x8, [x25, #120]
+               lsr   x9, x5, x8
+               ldr   x8, [x25, #40]
+               sub   x0, x9, #0x2
+               cmp   x0, x8   
+             ↓ b.cs  cfc      
+               mov   w8, #0x18                       // #24
+               ldr   x9, [x25, #32]
+               madd  x8, x0, x8, x9
+               ldr   x9, [x8, #16]
+             ↓ cbz   x9, d28  
+               ldr   x8, [x8, #8]
+               ldr   w0, [x8] 
+               ldr   x8, [x25, #64]
+               cmp   x8, x0   
+             ↓ b.ls  d0c      
+               ldr   x8, [x25, #56]
+               ldr   w8, [x8, x0, lsl #2]
+               subs  x13, x19, x8
+             ↓ b.cc  d3c      
+             ↓ tbz   w11, #0, b84
+               mov   w8, #0x1                        // #1
+               str   x19, [x21, #16]
+               stp   x8, x13, [x21]
+               str   w0, [x21, #24]
+             ↑ b     19c      
+        9bc:   mov   w0, #0x1                        // #1
+               mov   x19, x8  
+             → bl    _RNvMs1_NtNtCs3WJF85z4nod_12aho_corasick4util5errorNtB5_10MatchError3new
+               mov   w8, #0x2                        // #2
+               stp   x8, x0, [x19]
+             ↑ b     19c      
+        9d4:   ldr   x9, [x25, #120]
+               lsr   x9, x27, x9
+        9dc:   ldr   x1, [x25, #40]
+               sub   x0, x9, #0x2
+               cmp   x0, x1   
+             ↓ b.cs  d1c      
+               mov   w9, #0x18                       // #24
+               ldr   x10, [x25, #32]
+               madd  x9, x0, x9, x10
+               ldr   x10, [x9, #16]
+             ↓ cbz   x10, d28 
+               ldr   x9, [x9, #8]
+               ldr   x1, [x25, #64]
+               ldr   w0, [x9] 
+               cmp   x1, x0   
+             ↓ b.ls  bb0      
+               ldr   x9, [x25, #56]
+               ldr   w9, [x9, x0, lsl #2]
+               subs  x9, x19, x9
+             ↓ b.cc  d3c      
+               mov   w10, #0x1                       // #1
+               stp   x10, x9, [x8]
+             ↑ b     7b0      
+        a30:   adrp  x3, anon.9fc12d5267391c81da1d8f2cdb71b248.11.llvm.33096930457133802+0x4a0
+               add   x3, x3, #0xaa0
+               mov   x0, x19  
+        a3c:   mov   x1, x20  
+               mov   x2, x21  
+             → bl    core::slice::index::slice_index_fail
+        a48:   mov   x14, xzr 
+        a4c:   subs  x15, x20, x19
+             ↓ b.ls  b50      
+               ldp   x10, x8, [x1, #16]
+               add   x16, x25, #0x80
+               add   x17, x19, #0x1
+               mov   w3, #0x18                       // #24
+               mov   x4, x19  
+               cmp   x8, x19  
+               add   x18, x10, x19
+               csel  x9, x8, x19, hi // hi = pmore
+               neg   x2, x9   
+        a78:   add   x10, x2, x17
+               cmp   x10, #0x1
+             ↓ b.eq  cb8      
+               ldrb  w10, [x18]
+               ldr   x1, [x25, #16]
+               ldrb  w10, [x16, x10]
+               add   w10, w5, w10
+               cmp   x1, x10  
+             ↓ b.ls  b40      
+               ldr   x1, [x25, #8]
+               ldr   w5, [x1, x10, lsl #2]
+               ldr   w10, [x25, #400]
+               cmp   w5, w10  
+             ↓ b.ls  ac4      
+        ab0:   subs  x15, x15, #0x1
+               add   x18, x18, #0x1
+               add   x17, x17, #0x1
+             ↓ b.eq  b54      
+             ↑ b     a78      
+        ac4: ↓ cbz   w5, b54  
+               sub   w10, w5, #0x1
+               cmp   w10, w12 
+             ↑ b.cs  ab0      
+               ldr   x10, [x25, #120]
+               ldr   x1, [x25, #40]
+               lsr   x10, x5, x10
+               sub   x10, x10, #0x2
+               cmp   x10, x1  
+             ↓ b.cs  ccc      
+               ldr   x1, [x25, #32]
+               madd  x10, x10, x3, x1
+               ldr   x1, [x10, #16]
+             ↓ cbz   x1, cdc  
+               ldr   x10, [x10, #8]
+               ldr   x1, [x25, #64]
+               ldr   w10, [x10]
+               cmp   x1, x10  
+             ↓ b.ls  cec      
+               ldr   x1, [x25, #56]
+               ldr   w1, [x1, x10, lsl #2]
+               subs  x1, x17, x1
+             ↓ b.cc  d3c      
+               cmp   x1, x19  
+             ↑ b.hi  ab0      
+             ↓ cbnz  w11, bcc 
+               mov   x13, x1  
+               mov   x4, x17  
+               mov   w0, w10  
+               mov   w14, #0x1                       // #1
+             ↑ b     ab0      
+        b40:   adrp  x2, anon.9fc12d5267391c81da1d8f2cdb71b248.11.llvm.33096930457133802+0x4a0
+               add   x2, x2, #0x578
+               mov   x0, x10  
+             → bl    core::panicking::panic_bounds_check
+        b50:   mov   x4, x19  
+        b54:   stp   x14, x13, [x21]
+               str   x4, [x21, #16]
+               str   w0, [x21, #24]
+             ↑ b     19c      
+        b64:   ldr   x9, [x25, #80]
+               mov   x8, x21  
+             ↑ cbnz  x9, 50   
+             ↑ b     4d4      
+        b74:   adrp  x2, anon.9fc12d5267391c81da1d8f2cdb71b248.11.llvm.33096930457133802+0x4a0
+               add   x2, x2, #0x7b8
+               mov   x1, x21  
+             → bl    core::panicking::panic_bounds_check
+        b84:   mov   w14, #0x1                       // #1
+             ↑ b     a4c      
+        b8c:   adrp  x3, anon.9fc12d5267391c81da1d8f2cdb71b248.11.llvm.33096930457133802+0x4a0
+               add   x3, x3, #0xaa0
+               mov   x0, x24  
+             ↑ b     a3c      
+        b9c:   mov   w0, wzr  
+             → bl    _RNvMs1_NtNtCs3WJF85z4nod_12aho_corasick4util5errorNtB5_10MatchError3new
+               mov   w8, #0x2                        // #2
+               stp   x8, x0, [x21]
+             ↑ b     19c      
+        bb0:   adrp  x2, anon.9fc12d5267391c81da1d8f2cdb71b248.11.llvm.33096930457133802+0x4a0
+               add   x2, x2, #0x590
+             → bl    core::panicking::panic_bounds_check
+        bbc:   stp   x15, x13, [x3]
+               str   x19, [x3, #16]
+               str   w0, [x3, #24]
+             ↑ b     19c      
+        bcc:   mov   w8, #0x1                        // #1
+               str   x17, [x21, #16]
+               stp   x8, x1, [x21]
+               str   w10, [x21, #24]
+             ↑ b     19c      
+        be0:   ldr   x9, [x25, #120]
+               lsr   x9, x10, x9
+             ↑ b     9dc      
+        bec:   str   xzr, [x16]
+               str   x19, [x16, #16]
+             ↑ b     19c      
+        bf8:   ldr   x8, [x25, #120]
+               lsr   x10, x26, x8
+               ldr   x8, [x25, #40]
+               sub   x0, x10, #0x2
+               cmp   x0, x8   
+             ↓ b.cs  cfc      
+               mov   w8, #0x18                       // #24
+               ldr   x10, [x25, #32]
+               madd  x8, x0, x8, x10
+               ldr   x10, [x8, #16]
+             ↓ cbz   x10, d28 
+               ldr   x8, [x8, #8]
+               ldr   w0, [x8] 
+               ldr   x8, [x25, #64]
+               cmp   x8, x0   
+             ↓ b.ls  d0c      
+               ldr   x8, [x25, #56]
+               ldr   w8, [x8, x0, lsl #2]
+               subs  x8, x19, x8
+               str   x8, [sp, #24]
+             ↓ b.cc  d3c      
+               mov   w27, #0x1                       // #1
+               mov   w23, w0  
+             ↑ b     684      
+        c58:   mov   x9, x8   
+               ldr   x8, [x25, #120]
+               lsr   x10, x11, x8
+               ldr   x8, [x25, #40]
+               sub   x0, x10, #0x2
+               cmp   x0, x8   
+             ↓ b.cs  cfc      
+               mov   w8, #0x18                       // #24
+               ldr   x10, [x25, #32]
+               madd  x8, x0, x8, x10
+               ldr   x10, [x8, #16]
+             ↓ cbz   x10, d28 
+               ldr   x8, [x8, #8]
+               ldr   w0, [x8] 
+               ldr   x8, [x25, #64]
+               cmp   x8, x0   
+             ↓ b.ls  d0c      
+               ldr   x8, [x25, #56]
+               ldr   w8, [x8, x0, lsl #2]
+               subs  x13, x19, x8
+             ↓ b.cc  d3c      
+               mov   w15, #0x1                       // #1
+               mov   x8, x9   
+             ↑ b     740      
+        cb8:   adrp  x2, anon.9fc12d5267391c81da1d8f2cdb71b248.11.llvm.33096930457133802+0x4a0
+               add   x2, x2, #0x458
+               mov   x0, x9   
+               mov   x1, x8   
+             → bl    core::panicking::panic_bounds_check
+        ccc:   adrp  x2, anon.9fc12d5267391c81da1d8f2cdb71b248.11.llvm.33096930457133802+0x4a0
+               add   x2, x2, #0x5a8
+               mov   x0, x10  
+             → bl    core::panicking::panic_bounds_check
+        cdc:   adrp  x2, anon.9fc12d5267391c81da1d8f2cdb71b248.11.llvm.33096930457133802+0x4a0
+               add   x2, x2, #0x5c0
+               mov   x0, xzr  
+             → bl    core::panicking::panic_bounds_check
+        cec:   adrp  x2, anon.9fc12d5267391c81da1d8f2cdb71b248.11.llvm.33096930457133802+0x4a0
+               add   x2, x2, #0x590
+               mov   x0, x10  
+             → bl    core::panicking::panic_bounds_check
+        cfc:   adrp  x2, anon.9fc12d5267391c81da1d8f2cdb71b248.11.llvm.33096930457133802+0x4a0
+               add   x2, x2, #0x5a8
+               mov   x1, x8   
+             → bl    core::panicking::panic_bounds_check
+        d0c:   adrp  x2, anon.9fc12d5267391c81da1d8f2cdb71b248.11.llvm.33096930457133802+0x4a0
+               add   x2, x2, #0x590
+               mov   x1, x8   
+             → bl    core::panicking::panic_bounds_check
+        d1c:   adrp  x2, anon.9fc12d5267391c81da1d8f2cdb71b248.11.llvm.33096930457133802+0x4a0
+               add   x2, x2, #0x5a8
+             → bl    core::panicking::panic_bounds_check
+        d28:   adrp  x2, anon.9fc12d5267391c81da1d8f2cdb71b248.11.llvm.33096930457133802+0x4a0
+               add   x2, x2, #0x5c0
+               mov   x0, xzr  
+               mov   x1, xzr  
+             → bl    core::panicking::panic_bounds_check
+        d3c:   adrp  x0, anon.1777031fa48ba94d62e55045b5060d71.17.llvm.10590512453329798713+0x18c8
+               add   x0, x0, #0xffc
+               adrp  x2, anon.9fc12d5267391c81da1d8f2cdb71b248.11.llvm.33096930457133802+0x4a0
+               add   x2, x2, #0x440
+               mov   w1, #0x25                       // #37
+             → bl    core::panicking::panic_fmt
+  0.00  d54:   add   x9, x24, #0x1
+  0.00  d58:   cmp   x20, x21 
+  0.00       ↓ b.ls  db8      
+        d60:   cmp   x9, x20  
+             ↓ b.cs  e60      
+               mov   x24, x9  
+               cmp   x9, x21  
+             ↓ b.cs  f20      
+               ldrb  w9, [x22, x24]
+               ldr   x1, [x25, #16]
+               ldrb  w9, [x28, x9]
+               add   w0, w26, w9
+               cmp   x1, x0   
+             ↓ b.ls  f34      
+               ldr   x9, [x25, #8]
+               ldr   w26, [x9, x0, lsl #2]
+               ldr   w9, [x25, #400]
+               cmp   w26, w9  
+             ↑ b.hi  d54      
+             ↓ cbz   w26, e60 
+               ldr   w9, [x25, #404]
+               sub   w10, w26, #0x1
+               cmp   w10, w9  
+             ↓ b.cc  e04      
+             ↓ b     ec4      
+  0.01  db8:   cmp   x9, x20  
+  0.00       ↓ b.cs  e60      
+  0.00         mov   x24, x9  
+  0.00         ldrb  w9, [x22, x9]
+  0.01         ldr   x1, [x25, #16]
+  0.00         ldrb  w9, [x28, x9]
+  0.01         add   w0, w26, w9
+  0.02         cmp   x1, x0   
+             ↓ b.ls  f34      
+  0.00         ldr   x9, [x25, #8]
+               ldr   w26, [x9, x0, lsl #2]
+  0.10         ldr   w9, [x25, #400]
+  0.00         cmp   w26, w9  
+             ↑ b.hi  d54      
+  0.00       ↓ cbz   w26, e60 
+  0.00         ldr   w9, [x25, #404]
+               sub   w10, w26, #0x1
+               cmp   w10, w9  
+             ↓ b.cs  e70      
+  0.00  e04:   ldr   x9, [x25, #120]
+               mov   w10, w26 
+               ldr   x1, [x25, #40]
+               lsr   x9, x10, x9
+  0.00         sub   x0, x9, #0x2
+               cmp   x0, x1   
+             ↑ b.cs  d1c      
+  0.01         ldr   x9, [x25, #32]
+  0.00         madd  x9, x0, x12, x9
+  0.00         ldr   x10, [x9, #16]
+  0.06       ↑ cbz   x10, d28 
+  0.00         ldr   x9, [x9, #8]
+  0.01         ldr   x1, [x25, #64]
+  0.00         ldr   w23, [x9]
+  0.10         cmp   x1, x23  
+             ↓ b.ls  f40      
+  0.00         ldr   x9, [x25, #56]
+               add   x19, x24, #0x1
+               ldr   w9, [x9, x23, lsl #2]
+  0.00         subs  x11, x19, x9
+  0.08       ↑ b.cc  d3c      
+  0.01         mov   w27, #0x1                       // #1
+             ↑ b     d54      
+        e60:   stp   x27, x11, [x8]
+  0.00         str   x19, [x8, #16]
+  0.00         str   w23, [x8, #24]
+             ↑ b     19c      
+        e70:   ldp   x10, x9, [sp, #8]
+               mov   x1, x22  
+               str   x27, [sp]
+               mov   x27, x8  
+               add   x8, sp, #0x20
+               mov   x2, x21  
+               mov   x3, x24  
+               mov   x4, x20  
+               add   x0, x10, #0x10
+               str   x11, [sp, #24]
+             → blr   x9       
+               ldr   x8, [sp, #32]
+  0.00       ↓ cbz   x8, f18  
+               ldr   x9, [sp, #40]
+               mov   x8, x27  
+               ldr   x11, [sp, #24]
+               ldr   x27, [sp]
+               mov   w12, #0x18                      // #24
+               cmp   x9, x24  
+             ↑ b.ls  d54      
+             ↑ b     db8      
+        ec4:   ldp   x10, x9, [sp, #8]
+               mov   x1, x22  
+               str   x27, [sp]
+               mov   x27, x8  
+               add   x8, sp, #0x20
+               mov   x2, x21  
+               mov   x3, x24  
+               mov   x4, x20  
+               add   x0, x10, #0x10
+               str   x11, [sp, #24]
+             → blr   x9       
+               ldr   x8, [sp, #32]
+             ↓ cbz   x8, f18  
+               ldr   x9, [sp, #40]
+               mov   x8, x27  
+               ldr   x11, [sp, #24]
+               ldr   x27, [sp]
+               mov   w12, #0x18                      // #24
+               cmp   x9, x24  
+             ↑ b.ls  d54      
+             ↑ b     d60      
+        f18:   str   xzr, [x27]
+             ↑ b     19c      
+        f20:   adrp  x2, anon.9fc12d5267391c81da1d8f2cdb71b248.11.llvm.33096930457133802+0x4a0
+               add   x2, x2, #0x458
+               mov   x0, x24  
+               mov   x1, x21  
+             → bl    core::panicking::panic_bounds_check
+        f34:   adrp  x2, anon.9fc12d5267391c81da1d8f2cdb71b248.11.llvm.33096930457133802+0x4a0
+               add   x2, x2, #0x578
+             → bl    core::panicking::panic_bounds_check
+        f40:   adrp  x2, anon.9fc12d5267391c81da1d8f2cdb71b248.11.llvm.33096930457133802+0x4a0
+               add   x2, x2, #0x590
+               mov   x0, x23  
+             → bl    core::panicking::panic_bounds_check

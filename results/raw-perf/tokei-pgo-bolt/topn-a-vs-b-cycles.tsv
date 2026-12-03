@@ -1,0 +1,58 @@
+# 84-perf-topn.py --tsv output
+# columns: variant, rank, kind, name, share_pct, samples, copies
+# rank:    1-based position; top-50 named rows first, then all R4 buckets
+# kind:    'named' or 'bucket:<name>' (R4 buckets are always emitted)
+# name:    normalized name (R1-R3) or the bucket label
+# share_pct: merged printed-overhead share in points
+# samples: merged sample count from the perf -n column
+# copies:  R5 secondary table -- ';'-joined 'share@raw-symbol' per
+#          in-binary copy of the merged name; empty when single copy.
+pgo	1	named	tokei::language::syntax::SyntaxCounter::perform_multi_line_analysis	41.40	203378	41.40@_RNvMs0_NtNtCs6YDVrnr93K7_5tokei8language6syntaxNtB5_13SyntaxCounter27perform_multi_line_analysis
+pgo	2	named	tokei::language::language_type::LanguageType::parse_lines	15.38	75567	9.74@_RNvMs_NtNtCs6YDVrnr93K7_5tokei8language13language_typeNtB4_12LanguageType11parse_lines;5.64@_RNvMs_NtNtCs6YDVrnr93K7_5tokei8language13language_typeNtB4_12LanguageType11parse_lines
+pgo	3	named	aho_corasick::automaton::try_find_fwd	14.86	72973	14.86@_RINvNtCs3WJF85z4nod_12aho_corasick9automaton12try_find_fwdRNtNtB4_3dfa3DFAEB4_
+pgo	4	named	realloc	0.50	2480	0.50@realloc
+pgo	5	named	__aarch64_cas4_acq	0.26	1298	0.26@__aarch64_cas4_acq
+pgo	6	named	globset::GlobSet::matches_candidate_into	0.24	1195	0.24@_RNvMs3_Csfn5b8CNmQwY_7globsetNtB5_7GlobSet22matches_candidate_into
+pgo	7	named	globset::LiteralStrategy::matches_into	0.19	913	0.19@_RNvMs9_Csfn5b8CNmQwY_7globsetNtB5_15LiteralStrategy12matches_into
+pgo	8	named	tokei::utils::fs::get_filename	0.18	887	0.18@_RNvNtNtCs6YDVrnr93K7_5tokei5utils2fs12get_filename
+pgo	9	named	<rayon::iter::for_each::ForEachConsumer<tokei::utils::fs::get_all_files<&str>::{closure#6}> as rayon::iter::plumbing::Folder<(ignore::walk::DirEntry, tokei::language::language_type::LanguageType)>>::consume	0.18	875	0.18@_RNvXs_NtNtCskOn67XHqnVR_5rayon4iter8for_eachINtB4_15ForEachConsumerNCINvNtNtCs6YDVrnr93K7_5tokei5utils2fs13get_all_filesReEs5_0EINtNtB6_8plumbing6FolderTNtNtCsi3ZE4KuTDSt_6ignore4walk8DirEntryNtNtNtB1c_8language13language_type12LanguageTypeEE7consumeCs7Z4aQeXRLjJ_5tokei
+pgo	10	named	regex_automata::hybrid::search::find_overlapping_fwd	0.18	868	0.18@_RNvNtNtCs5JVAKUG84SK_14regex_automata6hybrid6search20find_overlapping_fwd
+pgo	11	named	cfree	0.18	863	0.18@cfree
+pgo	12	named	malloc	0.15	755	0.15@malloc
+pgo	13	named	tokei::language::embedding::RegexCache::build	0.15	752	0.15@_RNvMs2_NtNtCs6YDVrnr93K7_5tokei8language9embeddingNtB5_10RegexCache5build
+pgo	14	named	globset::BasenameLiteralStrategy::matches_into	0.15	733	0.15@_RNvMsa_Csfn5b8CNmQwY_7globsetNtB5_23BasenameLiteralStrategy12matches_into
+pgo	15	named	ignore::dir::Ignore::matched_dir_entry	0.13	634	0.13@_RNvMs_NtCsi3ZE4KuTDSt_6ignore3dirNtB4_6Ignore17matched_dir_entry
+pgo	16	named	ignore::walk::Worker::run	0.12	594	0.12@_RNvMsg_NtCsi3ZE4KuTDSt_6ignore4walkNtB5_6Worker3run
+pgo	17	named	<&rayon::iter::par_bridge::IterParallelProducer<grep_searcher::lines::LineIter> as rayon::iter::plumbing::UnindexedProducer>::fold_with	0.11	541	0.11@_RINvXs0_NtNtCskOn67XHqnVR_5rayon4iter10par_bridgeRINtB6_20IterParallelProducerNtNtCs9XgtxAPE59a_13grep_searcher5lines8LineIterENtNtB8_8plumbing17UnindexedProducer9fold_withINtNtB8_3map9MapFolderINtNtB8_6reduce12ReduceFolderNCNCINvMs_NtNtCs6YDVrnr93K7_5tokei8language13language_typeNtB3J_12LanguageType16parse_from_sliceINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEs0_0s0_0TjjjEENCB3B_0EEB3N_
+pgo	18	named	std::io::default_read_to_end	0.11	537	0.11@_RINvNtCsiJQpryS4dMO_3std2io19default_read_to_endINtCsdo1XKYWQwmF_14encoding_rs_io17DecodeReaderBytesNtNtB4_2fs4FileINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECs6YDVrnr93K7_5tokei
+pgo	19	named	<core::iter::adapters::rev::Rev<std::path::Components> as core::iter::traits::iterator::Iterator>::eq_by	0.11	518	0.11@_RINvYINtNtNtNtCs1PSvWdNe04r_4core4iter8adapters3rev3RevNtNtCsiJQpryS4dMO_3std4path10ComponentsENtNtNtBa_6traits8iterator8Iterator5eq_byB3_NCINvYB3_B1v_2eqB3_E0ECsi3ZE4KuTDSt_6ignore
+pgo	20	named	__aarch64_cas8_acq	0.10	509	0.10@__aarch64_cas8_acq
+pgo	21	bucket:unshown	unshown	11.90	58442	
+pgo	22	bucket:kernel	kernel	10.70	52575	
+pgo	23	bucket:other-binary	other-binary	2.72	13364	
+pgo	24	bucket:plt	plt	0.00	0	
+pgo	25	bucket:unknown	unknown	0.00	0	
+pgo	26	bucket:vdso	vdso	0.00	0	
+pgo-bolt-src	1	named	tokei::language::syntax::SyntaxCounter::perform_multi_line_analysis	43.92	218451	43.92@_RNvMs0_NtNtCsf67V95n9PEl_5tokei8language6syntaxNtB5_13SyntaxCounter27perform_multi_line_analysis
+pgo-bolt-src	2	named	aho_corasick::automaton::try_find_fwd	14.85	73864	14.85@_RINvNtCsjCCPXjlZggH_12aho_corasick9automaton12try_find_fwdRNtNtB4_3dfa3DFAEB4_
+pgo-bolt-src	3	named	tokei::language::language_type::LanguageType::parse_lines	14.84	73791	9.43@_RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines;5.41@_RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines
+pgo-bolt-src	4	named	realloc	0.37	1863	0.37@realloc
+pgo-bolt-src	5	named	globset::GlobSet::matches_candidate_into	0.24	1214	0.24@_RNvMs3_Cs503vukdv9fB_7globsetNtB5_7GlobSet22matches_candidate_into
+pgo-bolt-src	6	named	__aarch64_cas4_acq	0.24	1193	0.24@__aarch64_cas4_acq
+pgo-bolt-src	7	named	globset::LiteralStrategy::matches_into	0.19	921	0.19@_RNvMs9_Cs503vukdv9fB_7globsetNtB5_15LiteralStrategy12matches_into
+pgo-bolt-src	8	named	regex_automata::hybrid::search::find_overlapping_fwd	0.18	917	0.18@_RNvNtNtCs4MMXEedVAtq_14regex_automata6hybrid6search20find_overlapping_fwd
+pgo-bolt-src	9	named	cfree	0.18	871	0.18@cfree
+pgo-bolt-src	10	named	<rayon::iter::for_each::ForEachConsumer<tokei::utils::fs::get_all_files<&str>::{closure#6}> as rayon::iter::plumbing::Folder<(ignore::walk::DirEntry, tokei::language::language_type::LanguageType)>>::consume	0.16	805	0.16@_RNvXs_NtNtCs6zurwb5iyfg_5rayon4iter8for_eachINtB4_15ForEachConsumerNCINvNtNtCsf67V95n9PEl_5tokei5utils2fs13get_all_filesReEs5_0EINtNtB6_8plumbing6FolderTNtNtCs5VPy2gDIw9D_6ignore4walk8DirEntryNtNtNtB1c_8language13language_type12LanguageTypeEE7consumeCs7BnR2UFf9Os_5tokei
+pgo-bolt-src	11	named	globset::BasenameLiteralStrategy::matches_into	0.16	801	0.16@_RNvMsa_Cs503vukdv9fB_7globsetNtB5_23BasenameLiteralStrategy12matches_into
+pgo-bolt-src	12	named	tokei::utils::fs::get_filename	0.15	728	0.15@_RNvNtNtCsf67V95n9PEl_5tokei5utils2fs12get_filename
+pgo-bolt-src	13	named	malloc	0.15	724	0.15@malloc
+pgo-bolt-src	14	named	ignore::dir::Ignore::matched_dir_entry	0.13	624	0.13@_RNvMs_NtCs5VPy2gDIw9D_6ignore3dirNtB4_6Ignore17matched_dir_entry
+pgo-bolt-src	15	named	<&rayon::iter::par_bridge::IterParallelProducer<grep_searcher::lines::LineIter> as rayon::iter::plumbing::UnindexedProducer>::fold_with	0.11	547	0.11@_RINvXs0_NtNtCs6zurwb5iyfg_5rayon4iter10par_bridgeRINtB6_20IterParallelProducerNtNtCsasJMnK1s4Xg_13grep_searcher5lines8LineIterENtNtB8_8plumbing17UnindexedProducer9fold_withINtNtB8_3map9MapFolderINtNtB8_6reduce12ReduceFolderNCNCINvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB3J_12LanguageType16parse_from_sliceINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEs0_0s0_0TjjjEENCB3B_0EEB3N_
+pgo-bolt-src	16	named	std::io::default_read_to_end	0.10	515	0.10@_RINvNtCsiJQpryS4dMO_3std2io19default_read_to_endINtCsfDnIkqGNjit_14encoding_rs_io17DecodeReaderBytesNtNtB4_2fs4FileINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECsf67V95n9PEl_5tokei
+pgo-bolt-src	17	named	ignore::walk::Worker::run	0.10	510	0.10@_RNvMsg_NtCs5VPy2gDIw9D_6ignore4walkNtB5_6Worker3run
+pgo-bolt-src	18	bucket:unshown	unshown	11.33	56368	
+pgo-bolt-src	19	bucket:kernel	kernel	10.06	50035	
+pgo-bolt-src	20	bucket:other-binary	other-binary	2.53	12642	
+pgo-bolt-src	21	bucket:plt	plt	0.00	0	
+pgo-bolt-src	22	bucket:unknown	unknown	0.00	0	
+pgo-bolt-src	23	bucket:vdso	vdso	0.00	0	

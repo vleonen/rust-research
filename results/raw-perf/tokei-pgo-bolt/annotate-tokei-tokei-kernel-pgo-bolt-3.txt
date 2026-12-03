@@ -1,0 +1,1330 @@
+Samples: 72K of event 'cycles', 100000 Hz, Event count (approx.): 7202700000, [percent: local period]
+_RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines() /work/artifacts/tokei/pgo-bolt/tokei
+Percent        
+               
+               
+             Disassembly of section .text:
+               
+             0000000000600200 <<tokei::language::language_type::LanguageType>::parse_lines>:
+             <tokei::language::language_type::LanguageType>::parse_lines:
+  0.00         sub   sp, sp, #0x1b0
+               stp   x29, x30, [sp, #336]
+               stp   x28, x27, [sp, #352]
+               stp   x26, x25, [sp, #368]
+               stp   x24, x23, [sp, #384]
+  0.00         stp   x22, x21, [sp, #400]
+               stp   x20, x19, [sp, #416]
+  0.00         add   x29, sp, #0x150
+               ldrb  w8, [x1, #53]
+               add   x9, x4, #0x8
+  0.00         stp   x0, x4, [sp, #64]
+               adrp  x22, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+               mov   x24, #0x3e00                    // #15872
+               mov   x19, x5  
+               str   w8, [sp, #92]
+  0.00         add   x8, x4, #0x10
+               mov   x20, x3  
+  0.00         stp   x8, x1, [sp, #96]
+               add   x8, x2, x3
+               mov   x27, xzr 
+               str   x8, [sp, #56]
+  0.00         sub   x8, x8, #0x40
+               mov   w23, #0x1                       // #1
+               stp   x8, x9, [sp, #128]
+  0.03         add   x8, x2, #0x20
+               movk  x24, #0x1, lsl #32
+  0.00         str   x8, [sp, #120]
+  0.01         sub   x8, x2, #0x1
+               ldr   x22, [x22, #3960]
+  0.00         stp   x8, x2, [sp, #144]
+  0.01         str   x3, [sp, #80]
+  0.00       ↓ b     328      
+         80:   cmp   x20, x27 
+               mov   x8, x26  
+  0.00       ↓ b.ls  7cc      
+  0.01   8c:   ldrb  w9, [x8] 
+  0.01         cmp   w9, #0xa 
+             ↓ b.eq  fc       
+  0.01         ldr   x9, [sp, #56]
+               add   x8, x8, #0x1
+  0.01         cmp   x8, x9   
+             ↑ b.cc  8c       
+             ↓ b     7cc      
+  0.38   ac:   shrn  v0.8b, v0.8h, #4
+               fmov  x9, d0   
+  0.33         and   x9, x9, #0x8888888888888888
+  0.00         rbit  x9, x9   
+  0.01         clz   x9, x9   
+  0.02         add   x8, x8, x9, lsr #2
+               add   x8, x8, #0x20
+  0.06       ↓ b     fc       
+  0.02   cc:   rbit  x9, x9   
+  0.00         clz   x9, x9   
+  0.45         add   x8, x8, x9, lsr #2
+  0.01         sub   x8, x8, #0x10
+  0.02       ↓ b     fc       
+  0.48   e0:   rbit  x9, x9   
+  0.01   e4:   clz   x9, x9   
+  0.44         add   x8, x8, x9, lsr #2
+  0.01       ↓ b     fc       
+  2.71   f0:   rbit  x8, x9   
+  0.02         clz   x8, x8   
+  0.86         add   x8, x26, x8, lsr #2
+  2.39   fc:   sub   x8, x8, x26
+  0.21         add   x8, x27, x8
+  0.03         add   x25, x8, #0x1
+  0.14  108:   subs  x28, x25, x27
+  0.18       → b.cc  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+ 11.64         cmp   x25, x20 
+             → b.hi  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.26         ldur  x8, [x19, #24]
+  0.21         ldrb  w8, [x8, #171]
+  0.78       ↓ tbnz  w8, #0, 1d8
+  0.65       ↓ cbz   x28, 1d8 
+  0.35         mov   x0, xzr  
+  1.35  12c:   ldrb  w8, [x26, x0]
+  0.09         lsl   x9, x23, x8
+  1.59         cmp   w8, #0x20
+  0.11         and   x8, x9, x24
+  0.29         ccmp  x8, #0x0, #0x4, ls      // ls = plast
+  0.49       ↓ b.eq  15c      
+  1.65         add   x0, x0, #0x1
+  0.74         cmp   x28, x0  
+             ↑ b.ne  12c      
+  0.05         mov   x28, xzr 
+               mov   w26, #0x1                       // #1
+  0.24       ↓ b     1d8      
+  1.14  15c:   ldr   x10, [sp, #144]
+  2.09         mvn   x8, x27  
+  0.03         sub   x9, x27, x25
+  0.18         add   x8, x8, x25
+  0.05         add   x9, x9, #0x1
+  0.13         mov   x11, x28 
+  0.09         add   x10, x10, x25
+  0.45  178:   ldrb  w12, [x10], #-1
+  2.77         lsl   x13, x23, x12
+  0.32         cmp   w12, #0x20
+  0.10         and   x12, x13, x24
+  0.23         ccmp  x12, #0x0, #0x4, ls     // ls = plast
+  0.14       ↓ b.eq  1c8      
+  4.87         add   x9, x9, #0x1
+  0.01         sub   x8, x8, #0x1
+  0.18         sub   x11, x11, #0x1
+  0.14         cmp   x9, #0x1 
+  0.04       ↑ b.ne  178      
+             → b     _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.04  1a8:   ldr   x9, [sp, #72]
+  0.06         ldr   x8, [x9] 
+  0.02         add   x8, x8, #0x1
+  0.33         str   x8, [x9] 
+  0.02         ldr   x8, [x22]
+  0.02         cmp   x8, #0x4 
+             ↓ b.ls  31c      
+             → b     _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  1.51  1c8:   cmp   x0, x8   
+  0.05         add   x26, x26, x0
+  0.14         csel  x8, x0, x8, cc  // cc = lo, ul, last
+  0.07         sub   x28, x11, x8
+  0.57  1d8:   ldr   x8, [x22]
+  0.04         cmp   x8, #0x4 
+  0.53       → b.hi  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.43         ldr   x9, [x19, #32]
+  0.20         ldr   x8, [x19, #16]
+  0.20       ↓ cbnz  x9, 444  
+  0.21       ↓ cbnz  x8, 434  
+  0.19       ↑ cbz   x28, 1a8 
+  0.18         mov   x0, xzr  
+  0.16         ldrb  w8, [x26, x0]
+  0.20         lsl   x9, x23, x8
+  0.02         cmp   w8, #0x20
+  0.11         and   x8, x9, x24
+  0.05         ccmp  x8, #0x0, #0x4, ls      // ls = plast
+  0.11       → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.43         sub   x8, x28, #0x1
+  0.14         ldrb  w9, [x26, x8]
+  0.46         lsl   x10, x23, x9
+  1.09         cmp   w9, #0x20
+  0.02         and   x9, x10, x24
+  0.13         ccmp  x9, #0x0, #0x4, ls      // ls = plast
+  0.02       → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  3.97         ldur  x21, [x19, #24]
+  0.03         mov   w8, #0x100                      // #256
+  0.18         stp   x26, x28, [sp, #176]
+  0.15         strh  w8, [sp, #192]
+  0.14         ldp   x10, x8, [x21, #16]
+  0.51         stp   xzr, x28, [sp, #160]
+  0.17         ldr   x9, [x8, #16]
+               sub   x11, x9, #0x1
+  1.26         ldr   x9, [x8, #144]
+  0.07         and   x8, x11, #0xfffffffffffffff0
+  0.65         add   x8, x10, x8
+  0.04         adrp  x10, <aho_corasick::util::prefilter::StartBytesTwo as aho_corasick::util::prefilter::PrefilterI
+  0.22         add   x10, x10, #0xc8c
+  0.05         cmp   x9, x10  
+  0.14         add   x0, x8, #0x10
+  0.13       → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  1.14         stur  x0, [x29, #-24]
+  0.18         sub   x8, x29, #0x40
+  0.05         sub   x0, x29, #0x18
+  0.12         add   x1, sp, #0xa0
+  0.14       → bl    aho_corasick::automaton::try_find_fwd::<&aho_corasick::dfa::DFA
+  0.23         ldur  x8, [x29, #-64]
+  0.15         cmp   x8, #0x2 
+  0.88       → b.eq  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.93       ↓ cbnz  x8, 440  
+  0.18         ldr   x8, [x22]
+  0.09         cmp   x8, #0x4 
+  0.11       → b.hi  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.23         ldrb  w8, [x21, #172]
+  0.21       ↓ tbnz  w8, #0, 830
+  0.17         ldr   x8, [x21, #80]
+  0.17       ↓ cbz   x8, 2f8  
+  0.17         ldr   x21, [x21, #72]
+  0.04         add   x22, x21, x8, lsl #4
+  0.17  2b8:   ldr   x2, [x21, #8]
+  0.32         cmp   x28, x2  
+  0.16       ↓ b.cc  2ec      
+  0.58         ldr   x0, [x21]
+  0.13         cmp   x2, #0x1 
+  0.00       ↓ b.le  420      
+  0.16         cmp   x2, #0x2 
+             → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.25         ldrh  w8, [x0] 
+  0.63         ldrh  w9, [x26]
+  0.14         cmp   w8, w9   
+               cset  w0, ne  // ne = any
+  0.14  2e8: ↓ cbz   w0, 830  
+  0.86  2ec:   add   x21, x21, #0x10
+  0.20         cmp   x21, x22 
+             ↑ b.ne  2b8      
+  0.17  2f8:   ldr   x9, [sp, #136]
+  0.02         adrp  x22, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+  0.20         ldr   x8, [x9] 
+               add   x8, x8, #0x1
+  0.19         str   x8, [x9] 
+  0.15         ldr   x22, [x22, #3960]
+  0.16         ldr   x8, [x22]
+  0.05         cmp   x8, #0x5 
+  0.09       → b.cs  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.35  31c:   mov   x27, x25 
+  0.23  320:   cmp   x27, x20 
+             → b.hi  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.23  328:   ldr   x9, [sp, #152]
+  0.09         subs  x8, x20, x27
+  0.20         add   x26, x9, x27
+  0.14       ↓ b.eq  7cc      
+  0.21         cmp   x8, #0xf 
+             ↑ b.ls  80       
+  0.27         movi  v1.16b, #0xa
+  0.22         ldr   q0, [x26]
+  0.16         cmeq  v0.16b, v0.16b, v1.16b
+  0.79         shrn  v0.8b, v0.8h, #4
+  0.03         fmov  x9, d0   
+  0.16         ands  x9, x9, #0x8888888888888888
+  0.14       ↑ b.ne  f0       
+  4.58         and   x9, x26, #0xfffffffffffffff0
+  0.79         cmp   x8, #0x40
+  0.02         add   x8, x9, #0x10
+  0.15       ↓ b.cc  764      
+  1.15         ldr   x9, [sp, #128]
+  0.51         cmp   x8, x9   
+             ↓ b.hi  764      
+  0.31         and   x8, x26, #0xf
+  0.17         ldr   x9, [sp, #120]
+  0.17         sub   x8, x27, x8
+  0.05         add   x8, x9, x8
+  0.17  388:   movi  v6.16b, #0xa
+  0.07         mov   x9, x8   
+  0.18         ldr   q5, [x8, #32]
+  1.17         ldp   q1, q4, [x8]
+  0.22         ldr   q0, [x9, #-16]!
+  0.38         cmeq  v3.16b, v0.16b, v6.16b
+  0.16         cmeq  v2.16b, v1.16b, v6.16b
+  0.02         cmeq  v1.16b, v4.16b, v6.16b
+  0.13         cmeq  v0.16b, v5.16b, v6.16b
+  0.04         orr   v4.16b, v2.16b, v3.16b
+  0.12         orr   v5.16b, v1.16b, v0.16b
+  0.09         orr   v4.16b, v4.16b, v5.16b
+  0.09         umaxp v4.16b, v4.16b, v4.16b
+  0.09         fmov  x10, d4  
+  0.16       ↓ cbz   x10, 408 
+  6.18         shrn  v3.8b, v3.8h, #4
+  0.03         fmov  x9, d3   
+  0.14         ands  x9, x9, #0x8888888888888888
+  0.04       ↑ b.ne  cc       
+  0.17         shrn  v2.8b, v2.8h, #4
+  0.02         fmov  x9, d2   
+  0.25         ands  x9, x9, #0x8888888888888888
+  0.09       ↑ b.ne  e0       
+  0.25         shrn  v1.8b, v1.8h, #4
+  0.00         fmov  x9, d1   
+  0.36         ands  x9, x9, #0x8888888888888888
+  0.01       ↑ b.eq  ac       
+  0.94         rbit  x9, x9   
+  0.00         clz   x9, x9   
+  0.26         add   x8, x8, x9, lsr #2
+  0.03         add   x8, x8, #0x10
+  0.01       ↑ b     fc       
+  0.37  408:   ldr   x10, [sp, #128]
+               add   x9, x9, #0x40
+  0.43         add   x8, x8, #0x40
+  0.00         cmp   x9, x10  
+             ↑ b.ls  388      
+             ↓ b     760      
+  0.01  420: → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.02         ldrb  w8, [x0] 
+  0.01         ldrb  w9, [x26]
+               sub   w0, w8, w9
+  0.00       ↑ b     2e8      
+  0.03  434:   mov   w8, #0x1                        // #1
+  0.02         str   w8, [sp, #116]
+  0.04       ↓ b     454      
+  0.03  440:   ldr   x8, [x19, #16]
+  0.03  444: ↑ cbnz  x8, 434  
+  0.01         ldr   w8, [sp, #92]
+  0.02         str   wzr, [sp, #116]
+  0.02       ↓ tbnz  w8, #0, a88
+  0.04  454:   ldr   x1, [sp, #152]
+  0.07         ldr   x5, [sp, #104]
+  0.00         add   x8, sp, #0xa0
+  0.04         mov   x0, x19  
+  0.04         mov   x2, x20  
+  0.04         mov   x3, x27  
+  0.03         mov   x4, x25  
+  0.03       → bl    <tokei::language::syntax::SyntaxCounter
+  0.12         ldrh  w8, [sp, #216]
+  0.08         cmp   x8, #0x151
+             ↓ b.ne  91c      
+  0.11         ldr   x8, [x22]
+  0.09         cmp   x8, #0x4 
+  0.17       → b.hi  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.45         ldur  x27, [x19, #24]
+  0.04         ldrb  w8, [x27, #172]
+  0.43       ↓ tbnz  w8, #0, 618
+  0.20       ↓ cbz   x28, 858 
+  0.03         mov   x0, xzr  
+  0.04         ldrb  w8, [x26, x0]
+               lsl   x9, x23, x8
+  0.04         cmp   w8, #0x20
+  0.01         and   x8, x9, x24
+  0.02         ccmp  x8, #0x0, #0x4, ls      // ls = plast
+  0.02       → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.20         sub   x8, x28, #0x1
+  0.02         mov   x9, x28  
+  0.04         ldrb  w10, [x26, x8]
+               lsl   x11, x23, x10
+  0.03         cmp   w10, #0x20
+               and   x10, x11, x24
+  0.05         ccmp  x10, #0x0, #0x4, ls     // ls = plast
+  0.01       → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.32         cmp   x0, x8   
+  0.01         add   x15, x26, x0
+  0.03         csel  x8, x0, x8, cc  // cc = lo, ul, last
+  0.01         sub   x14, x9, x8
+  0.04  4e8:   ldr   x8, [x19, #32]
+  0.04       ↓ cbnz  x8, 5d4  
+  0.03         ldr   x8, [x27, #48]
+  0.03       ↓ cbnz  x8, 6fc  
+  0.05  4f8:   ldr   x8, [x27, #80]
+  0.04       ↓ cbz   x8, 548  
+  0.04         ldr   x21, [x27, #72]
+  0.01         add   x22, x21, x8, lsl #4
+  0.04  508:   ldr   x2, [x21, #8]
+  0.21         cmp   x14, x2  
+             ↓ b.cc  53c      
+  0.22         ldr   x0, [x21]
+  0.05         cmp   x2, #0x1 
+             ↓ b.le  64c      
+  0.06         cmp   x2, #0x2 
+             → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.15         ldrh  w8, [x0] 
+  0.50         ldrh  w9, [x15]
+  0.04         cmp   w8, w9   
+               cset  w0, ne  // ne = any
+  0.04  538: ↓ cbz   w0, 618  
+  0.41  53c:   add   x21, x21, #0x10
+  0.04         cmp   x21, x22 
+             ↑ b.ne  508      
+  0.05  548:   ldp   x27, x22, [x27, #88]
+  0.04       ↓ cbz   x22, 59c 
+  0.03         add   x26, x27, x22, lsl #5
+               add   x28, x27, #0x10
+  0.04  558:   mov   x21, x28 
+  0.03         ldp   x0, x2, [x21, #-16]!
+  0.13         cmp   x14, x2  
+             ↓ b.cc  58c      
+  0.07         cmp   x2, #0x1 
+  0.01       → b.le  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.09         cmp   x2, #0x2 
+             ↓ b.ne  864      
+  0.03         ldrh  w8, [x0] 
+  0.36         ldrh  w9, [x15]
+  0.04  580:   cmp   w8, w9   
+               cset  w0, ne  // ne = any
+  0.04       ↓ cbz   w0, 5e4  
+  0.32  58c:   add   x8, x21, #0x20
+               add   x28, x28, #0x20
+  0.04         cmp   x8, x26  
+             ↑ b.ne  558      
+  0.08  59c:   ldr   w8, [sp, #116]
+  0.06       ↓ tbnz  w8, #0, 618
+  0.02         ldr   x8, [x19, #16]
+  0.02       ↓ cbnz  x8, 660  
+  0.01  5ac:   ldr   x9, [sp, #136]
+               adrp  x22, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+  0.02         ldr   x8, [x9] 
+  0.00         add   x8, x8, #0x1
+  0.03         str   x8, [x9] 
+  0.02         ldr   x22, [x22, #3960]
+  0.02         ldr   x8, [x22]
+  0.01         cmp   x8, #0x5 
+             ↑ b.cc  31c      
+             → b     _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+        5d4:   ldrb  w8, [x19, #50]
+               cmp   w8, #0x1 
+             ↑ b.ne  5ac      
+             ↓ b     880      
+  0.04  5e4:   ldr   x2, [x28, #8]
+               subs  x8, x14, x2
+  0.10       ↑ b.cc  58c      
+  0.03         ldr   x0, [x28]
+  0.00         add   x1, x15, x8
+  0.01         mov   x20, x14 
+  0.01         mov   x23, x15 
+  0.01       → bl    bcmp@plt 
+  0.00         mov   x14, x20 
+  0.00         ldr   x20, [sp, #80]
+               mov   x15, x23 
+  0.04         mov   w23, #0x1                       // #1
+             ↑ cbnz  w0, 58c  
+  0.04  618:   ldr   x9, [sp, #96]
+               adrp  x22, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+  0.04         ldr   x8, [x9] 
+               add   x8, x8, #0x1
+  0.07         str   x8, [x9] 
+  0.02         ldr   x22, [x22, #3960]
+  0.02         ldr   x8, [x22]
+  0.04         cmp   x8, #0x4 
+  0.05       → b.hi  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.07         ldr   x8, [x22]
+  0.02         cmp   x8, #0x4 
+             ↑ b.ls  31c      
+             → b     _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.00  64c: → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.00         ldrb  w8, [x0] 
+               ldrb  w9, [x15]
+               sub   w0, w8, w9
+             ↑ b     538      
+  0.01  660: ↑ cbz   x22, 5ac 
+               ldr   x9, [x19, #8]
+               lsl   x12, x22, #5
+  0.00         add   x27, x27, #0x10
+  0.00         add   x8, x9, x8, lsl #4
+  0.00         ldur  x26, [x8, #-8]
+  0.01         str   x8, [sp, #48]
+        67c:   ldr   x8, [x27, #8]
+  0.01         cmp   x8, x26  
+             ↓ b.ne  90c      
+  0.01         ldr   x8, [sp, #48]
+  0.01         ldr   x0, [x27]
+  0.00         mov   x2, x26  
+  0.00         mov   x21, x14 
+  0.00         mov   x22, x15 
+  0.00         mov   x28, x12 
+  0.00         ldur  x1, [x8, #-16]
+  0.03       → bl    bcmp@plt 
+  0.01         mov   x12, x28 
+  0.00         mov   x15, x22 
+  0.00         mov   x14, x21 
+             ↓ cbnz  w0, 90c  
+               ldur  x2, [x27, #-8]
+  0.01         cmp   x14, x2  
+  0.01       ↓ b.cc  90c      
+               ldur  x0, [x27, #-16]
+               cmp   x2, #0x1 
+  0.01       → b.le  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.01         cmp   x2, #0x2 
+             → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+               ldrh  w8, [x0] 
+  0.00         ldrh  w9, [x15]
+  0.00         cmp   w8, w9   
+             ↑ b.eq  618      
+             ↓ b     90c      
+        6ec:   add   x21, x21, #0x20
+  0.00         cmp   x21, x16 
+             ↑ b.eq  4f8      
+  0.01       ↓ b     704      
+        6fc:   ldr   x21, [x27, #40]
+               add   x16, x21, x8, lsl #5
+  0.00  704:   ldr   x9, [x21, #24]
+  0.00         sub   x8, x9, #0x1
+  0.00         cmp   x8, x28  
+             ↑ b.cs  6ec      
+  0.00         ldr   x22, [x21, #16]
+               cmp   x9, x28  
+             ↓ b.eq  88c      
+               cmp   x9, #0x3 
+             → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.00         mov   x8, x28  
+               mov   x9, x26  
+  0.13  730:   cmp   x8, #0x3 
+             ↑ b.cc  6ec      
+  0.01         ldrh  w10, [x22]
+  0.02         ldrh  w11, [x9]
+  0.02         sub   x8, x8, #0x1
+  0.01         ldrb  w12, [x22, #2]
+  0.03         ldrb  w13, [x9, #2]
+               add   x9, x9, #0x1
+  0.02         cmp   w10, w11 
+               ccmp  w12, w13, #0x0, eq      // eq = none
+  0.01       ↑ b.ne  730      
+             ↓ b     8b0      
+  0.00  760:   sub   x8, x8, #0x10
+  0.01  764:   ldr   x9, [sp, #56]
+               sub   x9, x9, #0x10
+  0.03  76c:   cmp   x8, x9   
+             ↓ b.hi  7a0      
+  0.01         movi  v1.16b, #0xa
+  0.01         ldr   q0, [x8] 
+               cmeq  v0.16b, v0.16b, v1.16b
+  0.02         shrn  v0.8b, v0.8h, #4
+               fmov  x10, d0  
+  0.00         ands  x10, x10, #0x8888888888888888
+             ↓ b.ne  798      
+  0.02         add   x8, x8, #0x10
+             ↑ b     76c      
+  0.01  798:   rbit  x9, x10  
+             ↑ b     e4       
+        7a0:   ldr   x9, [sp, #56]
+  0.01         cmp   x8, x9   
+             ↓ b.cs  7cc      
+               ldr   x8, [sp, #56]
+               movi  v1.16b, #0xa
+               ldr   q0, [x8, #-16]!
+  0.00         cmeq  v0.16b, v0.16b, v1.16b
+               shrn  v0.8b, v0.8h, #4
+               fmov  x9, d0   
+               ands  x9, x9, #0x8888888888888888
+             ↑ b.ne  e0       
+        7cc:   cmp   x20, x27 
+               mov   x25, x20 
+  0.00       ↑ b.hi  108      
+  0.00         ldp   x8, x9, [sp, #64]
+               mov   x0, #0xffffffffffffffff         // #-1
+  0.00         ldur  x1, [x19, #24]
+  0.00         ldp   q0, q1, [x9]
+  0.02         ldr   q2, [x9, #32]
+  0.00         str   q2, [x8, #32]
+               stp   q0, q1, [x8]
+             → bl    __aarch64_ldadd8_rel
+               cmp   x0, #0x1 
+             → b.eq  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.39         ldr   x8, [x19]
+             ↓ cbz   x8, 810  
+               ldr   x0, [x19, #8]
+             → bl    free@plt 
+        810:   ldp   x20, x19, [sp, #416]
+               ldp   x22, x21, [sp, #400]
+               ldp   x24, x23, [sp, #384]
+               ldp   x26, x25, [sp, #368]
+               ldp   x28, x27, [sp, #352]
+               ldp   x29, x30, [sp, #336]
+               add   sp, sp, #0x1b0
+             ← ret            
+        830:   ldr   x9, [sp, #96]
+               adrp  x22, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+  0.01         ldr   x8, [x9] 
+               add   x8, x8, #0x1
+  0.01         str   x8, [x9] 
+               ldr   x22, [x22, #3960]
+               ldr   x8, [x22]
+  0.00         cmp   x8, #0x4 
+             ↑ b.ls  31c      
+             → b     _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+        858:   mov   x14, xzr 
+               mov   x15, x26 
+             ↑ b     4e8      
+        864:   cmp   x2, #0x3 
+             → b.eq  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+               cmp   x2, #0x4 
+             → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+               ldr   w8, [x0] 
+               ldr   w9, [x15]
+             ↑ b     580      
+        880:   ldr   w8, [sp, #92]
+             ↑ tbz   w8, #0, 5ac
+             ↑ b     618      
+        88c:   mov   x0, x26  
+               mov   x1, x22  
+               mov   x2, x28  
+               stp   x14, x16, [sp, #40]
+               mov   x22, x15 
+             → bl    bcmp@plt 
+               ldp   x14, x16, [sp, #40]
+               mov   x15, x22 
+             ↑ cbnz  w0, 6ec  
+        8b0:   ldr   w8, [sp, #116]
+             ↑ tbnz  w8, #0, 618
+  0.00         ldr   x8, [x27, #80]
+             ↓ cbz   x8, 900  
+               ldr   x21, [x27, #72]
+               add   x22, x21, x8, lsl #4
+        8c8:   ldr   x2, [x21, #8]
+               cmp   x14, x2  
+             ↓ b.cc  8f4      
+               ldr   x0, [x21]
+               cmp   x2, #0x1 
+             → b.gt  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+             → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+               ldrb  w8, [x0] 
+               ldrb  w9, [x15]
+               sub   w0, w8, w9
+             ↑ cbz   w0, 618  
+        8f4:   add   x21, x21, #0x10
+               cmp   x21, x22 
+             ↑ b.ne  8c8      
+        900:   ldr   x22, [x27, #96]
+             ↑ cbz   x22, 5ac 
+             → b     _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.01  90c:   subs  x12, x12, #0x20
+               add   x27, x27, #0x20
+             ↑ b.ne  67c      
+             ↑ b     5ac      
+        91c:   sub   w9, w8, #0x14d
+               cmp   w8, #0x14c
+               mov   w10, #0x2                       // #2
+               ldp   q0, q1, [sp, #160]
+               csel  w9, w9, w10, hi // hi = pmore
+               ldr   x10, [sp, #72]
+               ldrh  w1, [sp, #218]
+               ldr   q2, [sp, #192]
+               ldr   x27, [sp, #208]
+               cmp   w9, #0x3 
+               add   x0, x10, #0x18
+               stp   q0, q1, [x29, #-112]
+               stur  q2, [x29, #-80]
+             ↓ b.ne  a04      
+               ldr   x8, [x0] 
+             ↓ cbz   x8, 9d8  
+               ldr   x9, [sp, #72]
+               mov   w10, #0xb3                      // #179
+               ldr   x9, [x9, #32]
+               ldrh  w11, [x8, #538]
+               mov   w12, #0x10e                     // #270
+               lsl   x13, x11, #1
+             → cbz   _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+               ldrh  w14, [x8, x12, lsl #1]
+               add   x12, x12, #0x1
+               cmp   x10, x14 
+               cset  w14, gt  
+               csinv w14, w14, wzr, ge       // ge = tcont
+               ands  w14, w14, #0xff
+             → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+               stp   x8, x9, [x29, #-64]
+               sub   x8, x12, #0x10f
+               stp   x8, x0, [x29, #-48]
+               mov   w8, #0x14d                      // #333
+        9a4:   sturh w8, [x29, #-32]
+        9a8:   sub   x0, x29, #0x40
+             → bl    _RNvMs5_NtNtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3map5entryINtB5_5EntryNtNtNtCsf67V95n9PEl_5tokei8language13language_type12LanguageTypeNtNtB1i_5stats9CodeStatsE10or_defaultB1i_
+               add   x1, sp, #0xa0
+               sub   x21, x29, #0x70
+             → bl    <tokei::stats::CodeStats as core::ops::arith::AddAssign<&tokei::stats::CodeStats
+               add   x0, x21, #0x18
+             → bl    <alloc::collections::btree::map::BTreeMap<tokei::language::language_type::LanguageType, tokei::stats::CodeStats
+               adrp  x22, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+               mov   w23, #0x1                       // #1
+               ldr   x22, [x22, #3960]
+               ldr   x20, [sp, #80]
+             ↑ b     320      
+        9d8:   stp   x0, xzr, [x29, #-64]
+               mov   w8, #0xb3                       // #179
+             ↑ b     9a4      
+        9e4:   sub   x8, x12, #0x10f
+               stp   x9, x10, [x29, #-64]
+               stp   x8, x0, [x29, #-48]
+               mov   w8, #0x14d                      // #333
+        9f4:   sturh w8, [x29, #-32]
+             ↑ b     9a8      
+        9fc:   stp   x0, xzr, [x29, #-64]
+             ↑ b     9f4      
+        a04:   and   w9, w9, #0xffff
+               cmp   w9, #0x2 
+             → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+               ldr   x12, [sp, #96]
+               tst   w1, #0x1 
+               mov   w9, #0x1                        // #1
+               cinc  x11, x9, ne     // ne = any
+               ldr   x9, [x0] 
+               ldr   x10, [x12]
+               add   x10, x10, x11
+               str   x10, [x12]
+             ↑ cbz   x9, 9fc  
+               ldr   x10, [sp, #72]
+               ldr   x10, [x10, #32]
+               ldrh  w11, [x9, #538]
+               mov   w12, #0x10e                     // #270
+               lsl   x13, x11, #1
+        a48: ↓ cbz   x13, a78 
+               ldrh  w14, [x9, x12, lsl #1]
+               add   x12, x12, #0x1
+               cmp   x8, x14  
+               cset  w14, gt  
+               csinv w14, w14, wzr, ge       // ge = tcont
+               ands  w14, w14, #0xff
+             ↑ b.eq  9e4      
+               cmp   w14, #0x1
+               sub   x13, x13, #0x2
+             ↑ b.eq  a48      
+             → b     _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+        a78: → cbnz  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+               stp   xzr, x11, [x29, #-48]
+               stp   x0, x9, [x29, #-64]
+             ↑ b     9f4      
+        a88: → b     _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+Samples: 72K of event 'cycles', 100000 Hz, Event count (approx.): 7202700000, [percent: local period]
+_RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines() /work/artifacts/tokei/pgo-bolt/tokei
+Percent        
+               
+               
+             Disassembly of section .text:
+               
+             00000000006015c8 <<tokei::language::language_type::LanguageType>::parse_lines>:
+             <tokei::language::language_type::LanguageType>::parse_lines:
+  0.02         sub   sp, sp, #0x1b0
+               stp   x29, x30, [sp, #336]
+               stp   x28, x27, [sp, #352]
+               stp   x26, x25, [sp, #368]
+  0.00         stp   x24, x23, [sp, #384]
+               stp   x22, x21, [sp, #400]
+  0.00         stp   x20, x19, [sp, #416]
+  0.00         add   x29, sp, #0x150
+               ldrb  w8, [x1, #53]
+  0.00         add   x9, x4, #0x8
+  0.00         stp   x0, x4, [sp, #64]
+               adrp  x22, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+               mov   x24, #0x3e00                    // #15872
+               mov   x19, x5  
+               str   w8, [sp, #92]
+               add   x8, x4, #0x10
+               mov   x20, x3  
+  0.00         stp   x8, x1, [sp, #96]
+               add   x8, x2, x3
+               mov   x27, xzr 
+               str   x8, [sp, #56]
+               sub   x8, x8, #0x40
+  0.00         mov   w23, #0x1                       // #1
+               stp   x8, x9, [sp, #128]
+               add   x8, x2, #0x20
+               movk  x24, #0x1, lsl #32
+               str   x8, [sp, #120]
+               sub   x8, x2, #0x1
+               ldr   x22, [x22, #3960]
+  0.00         stp   x8, x2, [sp, #144]
+  0.01         str   x3, [sp, #80]
+             ↓ b     328      
+  0.00   80:   cmp   x20, x27 
+               mov   x8, x26  
+             ↓ b.ls  78c      
+  0.03   8c:   ldrb  w9, [x8] 
+  0.02         cmp   w9, #0xa 
+             ↓ b.eq  fc       
+  0.02         ldr   x9, [sp, #56]
+               add   x8, x8, #0x1
+  0.00         cmp   x8, x9   
+             ↑ b.cc  8c       
+             ↓ b     78c      
+  0.28   ac:   shrn  v0.8b, v0.8h, #4
+               fmov  x9, d0   
+  0.49         and   x9, x9, #0x8888888888888888
+  0.04         rbit  x9, x9   
+  0.00         clz   x9, x9   
+  0.04         add   x8, x8, x9, lsr #2
+  0.01         add   x8, x8, #0x20
+  0.09       ↓ b     fc       
+  0.06   cc:   rbit  x9, x9   
+  0.01         clz   x9, x9   
+  0.29         add   x8, x8, x9, lsr #2
+  0.02         sub   x8, x8, #0x10
+             ↓ b     fc       
+  0.47   e0:   rbit  x9, x9   
+  0.02   e4:   clz   x9, x9   
+  0.39         add   x8, x8, x9, lsr #2
+  0.00       ↓ b     fc       
+  1.48   f0:   rbit  x8, x9   
+  0.01         clz   x8, x8   
+  0.63         add   x8, x26, x8, lsr #2
+  2.69   fc:   sub   x8, x8, x26
+  0.06         add   x8, x27, x8
+  0.21         add   x25, x8, #0x1
+  0.07  108:   subs  x28, x25, x27
+  0.23       → b.cc  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+ 12.45         cmp   x25, x20 
+             → b.hi  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.33         ldur  x8, [x19, #24]
+  0.23         ldrb  w8, [x8, #171]
+  0.76       ↓ tbnz  w8, #0, 1d8
+  0.60       ↓ cbz   x28, 1d8 
+  0.44         mov   x0, xzr  
+  0.85  12c:   ldrb  w8, [x26, x0]
+  0.07         lsl   x9, x23, x8
+  0.93         cmp   w8, #0x20
+  0.50         and   x8, x9, x24
+  0.11         ccmp  x8, #0x0, #0x4, ls      // ls = plast
+  0.39       ↓ b.eq  15c      
+  1.41         add   x0, x0, #0x1
+  0.61         cmp   x28, x0  
+             ↑ b.ne  12c      
+  0.08         mov   x28, xzr 
+               mov   w26, #0x1                       // #1
+  0.09       ↓ b     1d8      
+  0.88  15c:   ldr   x10, [sp, #144]
+  0.02         mvn   x8, x27  
+  1.49         sub   x9, x27, x25
+  0.07         add   x8, x8, x25
+  0.14         add   x9, x9, #0x1
+  0.14         mov   x11, x28 
+  0.05         add   x10, x10, x25
+  0.44  178:   ldrb  w12, [x10], #-1
+  3.46         lsl   x13, x23, x12
+  0.04         cmp   w12, #0x20
+  0.40         and   x12, x13, x24
+  0.07         ccmp  x12, #0x0, #0x4, ls     // ls = plast
+  0.34       ↓ b.eq  1c8      
+  5.76         add   x9, x9, #0x1
+  0.02         sub   x8, x8, #0x1
+  0.25         sub   x11, x11, #0x1
+  0.19         cmp   x9, #0x1 
+             ↑ b.ne  178      
+             → b     _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.02  1a8:   ldr   x9, [sp, #72]
+  0.03         ldr   x8, [x9] 
+  0.03         add   x8, x8, #0x1
+  0.17         str   x8, [x9] 
+  0.02         ldr   x8, [x22]
+  0.02         cmp   x8, #0x4 
+  0.02       → b.hi  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.03       ↓ b     31c      
+  1.30  1c8:   cmp   x0, x8   
+  0.03         add   x26, x26, x0
+  0.15         csel  x8, x0, x8, cc  // cc = lo, ul, last
+  0.06         sub   x28, x11, x8
+  0.42  1d8:   ldr   x8, [x22]
+  0.09         cmp   x8, #0x4 
+  0.34       → b.hi  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.33         ldr   x9, [x19, #32]
+  0.25         ldr   x8, [x19, #16]
+  0.19       ↓ cbnz  x9, 460  
+  0.19       ↓ cbnz  x8, 474  
+  0.19       ↑ cbz   x28, 1a8 
+  0.24         mov   x0, xzr  
+  0.20         ldrb  w8, [x26, x0]
+  0.02         lsl   x9, x23, x8
+  0.17         cmp   w8, #0x20
+  0.05         and   x8, x9, x24
+  0.14         ccmp  x8, #0x0, #0x4, ls      // ls = plast
+  0.06       → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.60         sub   x8, x28, #0x1
+  0.17         ldrb  w9, [x26, x8]
+  0.25         lsl   x10, x23, x9
+  1.57         cmp   w9, #0x20
+  0.03         and   x9, x10, x24
+  0.15         ccmp  x9, #0x0, #0x4, ls      // ls = plast
+  0.08       → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  4.25         ldur  x21, [x19, #24]
+  0.06         mov   w8, #0x100                      // #256
+  0.22         stp   x26, x28, [sp, #176]
+  0.26         strh  w8, [sp, #192]
+  0.21         ldp   x10, x8, [x21, #16]
+  0.38         stp   xzr, x28, [sp, #160]
+  0.21         ldr   x9, [x8, #16]
+               sub   x11, x9, #0x1
+  0.96         ldr   x9, [x8, #144]
+  0.22         and   x8, x11, #0xfffffffffffffff0
+  0.51         add   x8, x10, x8
+  0.02         adrp  x10, <aho_corasick::util::prefilter::StartBytesTwo as aho_corasick::util::prefilter::PrefilterI
+  0.21         add   x10, x10, #0xc8c
+  0.07         cmp   x9, x10  
+  0.18         add   x0, x8, #0x10
+  0.12       → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.86         stur  x0, [x29, #-24]
+  0.24         sub   x8, x29, #0x40
+  0.25         sub   x0, x29, #0x18
+  0.06         add   x1, sp, #0xa0
+  0.19       → bl    aho_corasick::automaton::try_find_fwd::<&aho_corasick::dfa::DFA
+  0.29         ldur  x8, [x29, #-64]
+  0.25         cmp   x8, #0x2 
+  0.62       → b.eq  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.80       ↓ cbnz  x8, 45c  
+  0.20         ldr   x8, [x22]
+  0.16         cmp   x8, #0x4 
+  0.02       → b.hi  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.22         ldrb  w8, [x21, #172]
+  0.18       ↓ tbnz  w8, #0, 420
+  0.20         ldr   x8, [x21, #80]
+  0.21       ↓ cbz   x8, 2f8  
+  0.22         ldr   x21, [x21, #72]
+  0.03         add   x22, x21, x8, lsl #4
+  0.17  2b8:   ldr   x2, [x21, #8]
+  0.45         cmp   x28, x2  
+  0.01       ↓ b.cc  2ec      
+  0.34         ldr   x0, [x21]
+  0.20         cmp   x2, #0x1 
+  0.00       ↓ b.le  448      
+  0.21         cmp   x2, #0x2 
+             ↓ b.ne  89c      
+  0.20         ldrh  w8, [x0] 
+  0.56         ldrh  w9, [x26]
+  0.16         cmp   w8, w9   
+        2e4:   cset  w0, ne  // ne = any
+  0.20  2e8: ↓ cbz   w0, 420  
+  0.57  2ec:   add   x21, x21, #0x10
+  0.19         cmp   x21, x22 
+  0.01       ↑ b.ne  2b8      
+  0.23  2f8:   ldr   x9, [sp, #136]
+  0.08         adrp  x22, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+  0.20         ldr   x8, [x9] 
+  0.03         add   x8, x8, #0x1
+  0.18         str   x8, [x9] 
+  0.16         ldr   x22, [x22, #3960]
+  0.20         ldr   x8, [x22]
+  0.02         cmp   x8, #0x5 
+  0.20       → b.cs  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.41  31c:   mov   x27, x25 
+  0.29  320:   cmp   x27, x20 
+             → b.hi  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.29  328:   ldr   x9, [sp, #152]
+  0.02         subs  x8, x20, x27
+  0.21         add   x26, x9, x27
+  0.08       ↓ b.eq  78c      
+  0.26         cmp   x8, #0xf 
+             ↑ b.ls  80       
+  0.24         movi  v1.16b, #0xa
+  0.31         ldr   q0, [x26]
+  0.14         cmeq  v0.16b, v0.16b, v1.16b
+  0.72         shrn  v0.8b, v0.8h, #4
+  0.08         fmov  x9, d0   
+  0.17         ands  x9, x9, #0x8888888888888888
+  0.24       ↑ b.ne  f0       
+  3.78         and   x9, x26, #0xfffffffffffffff0
+  0.07         cmp   x8, #0x40
+  0.53         add   x8, x9, #0x10
+  0.12       ↓ b.cc  724      
+  0.77         ldr   x9, [sp, #128]
+  0.39         cmp   x8, x9   
+             ↓ b.hi  724      
+  0.31         and   x8, x26, #0xf
+  0.22         ldr   x9, [sp, #120]
+  0.10         sub   x8, x27, x8
+  0.19         add   x8, x9, x8
+  0.32  388:   movi  v6.16b, #0xa
+  0.11         mov   x9, x8   
+  0.27         ldr   q5, [x8, #32]
+  1.12         ldp   q1, q4, [x8]
+  0.38         ldr   q0, [x9, #-16]!
+  0.42         cmeq  v3.16b, v0.16b, v6.16b
+  0.09         cmeq  v2.16b, v1.16b, v6.16b
+  0.16         cmeq  v1.16b, v4.16b, v6.16b
+  0.22         cmeq  v0.16b, v5.16b, v6.16b
+  0.08         orr   v4.16b, v2.16b, v3.16b
+  0.23         orr   v5.16b, v1.16b, v0.16b
+  0.09         orr   v4.16b, v4.16b, v5.16b
+  0.27         umaxp v4.16b, v4.16b, v4.16b
+  0.12         fmov  x10, d4  
+  0.13       ↓ cbz   x10, 408 
+  6.30         shrn  v3.8b, v3.8h, #4
+  0.05         fmov  x9, d3   
+  0.33         ands  x9, x9, #0x8888888888888888
+  0.04       ↑ b.ne  cc       
+  0.64         shrn  v2.8b, v2.8h, #4
+  0.23         fmov  x9, d2   
+  0.03         ands  x9, x9, #0x8888888888888888
+  0.12       ↑ b.ne  e0       
+  0.31         shrn  v1.8b, v1.8h, #4
+  0.01         fmov  x9, d1   
+  0.32         ands  x9, x9, #0x8888888888888888
+  0.02       ↑ b.eq  ac       
+  0.83         rbit  x9, x9   
+  0.33         clz   x9, x9   
+  0.01         add   x8, x8, x9, lsr #2
+  0.06         add   x8, x8, #0x10
+  0.01       ↑ b     fc       
+  1.12  408:   ldr   x10, [sp, #128]
+  0.03         add   x9, x9, #0x40
+  0.85         add   x8, x8, #0x40
+  0.05         cmp   x9, x10  
+  0.02       ↑ b.ls  388      
+             ↓ b     720      
+  0.01  420:   ldr   x9, [sp, #96]
+               adrp  x22, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+  0.03         ldr   x8, [x9] 
+  0.00         add   x8, x8, #0x1
+  0.02         str   x8, [x9] 
+  0.02         ldr   x22, [x22, #3960]
+  0.01         ldr   x8, [x22]
+  0.01         cmp   x8, #0x4 
+             ↑ b.ls  31c      
+             → b     _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+        448: → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.00         ldrb  w8, [x0] 
+  0.02         ldrb  w9, [x26]
+               sub   w0, w8, w9
+             ↑ b     2e8      
+  0.03  45c:   ldr   x8, [x19, #16]
+  0.03  460: ↓ cbnz  x8, 474  
+  0.01         ldr   w8, [sp, #92]
+  0.01         str   wzr, [sp, #116]
+  0.02       ↓ tbz   w8, #0, 47c
+             → b     _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.02  474:   mov   w8, #0x1                        // #1
+  0.04         str   w8, [sp, #116]
+  0.09  47c:   ldr   x1, [sp, #152]
+  0.05         ldr   x5, [sp, #104]
+               add   x8, sp, #0xa0
+  0.00         mov   x0, x19  
+  0.05         mov   x2, x20  
+  0.03         mov   x3, x27  
+  0.01         mov   x4, x25  
+  0.02       → bl    <tokei::language::syntax::SyntaxCounter
+  0.14         ldrh  w1, [sp, #216]
+  0.07         cmp   w1, #0x151
+             ↓ b.ne  970      
+  0.11         ldr   x8, [x22]
+  0.08         cmp   x8, #0x4 
+  0.15       → b.hi  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.37         ldur  x27, [x19, #24]
+  0.06         ldrb  w8, [x27, #172]
+  0.37       ↓ tbnz  w8, #0, 5cc
+  0.28       ↓ cbz   x28, 7f0 
+  0.02         mov   x0, xzr  
+  0.02         ldrb  w8, [x26, x0]
+               lsl   x9, x23, x8
+  0.06         cmp   w8, #0x20
+  0.02         and   x8, x9, x24
+  0.02         ccmp  x8, #0x0, #0x4, ls      // ls = plast
+  0.02       → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.16         sub   x8, x28, #0x1
+  0.00         mov   x9, x28  
+  0.04         ldrb  w10, [x26, x8]
+               lsl   x11, x23, x10
+  0.05         cmp   w10, #0x20
+               and   x10, x11, x24
+  0.05         ccmp  x10, #0x0, #0x4, ls     // ls = plast
+  0.00       → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.33         cmp   x0, x8   
+  0.02         add   x15, x26, x0
+  0.02         csel  x8, x0, x8, cc  // cc = lo, ul, last
+  0.03         sub   x14, x9, x8
+  0.04  510:   ldr   x8, [x19, #32]
+  0.03       ↓ cbnz  x8, 7fc  
+  0.05         ldr   x8, [x27, #48]
+  0.03       ↓ cbnz  x8, 814  
+  0.04  520:   ldr   x8, [x27, #80]
+  0.05       ↓ cbz   x8, 570  
+  0.03         ldr   x21, [x27, #72]
+               add   x22, x21, x8, lsl #4
+  0.04  530:   ldr   x2, [x21, #8]
+  0.20         cmp   x14, x2  
+  0.01       ↓ b.cc  564      
+  0.14         ldr   x0, [x21]
+  0.04         cmp   x2, #0x1 
+             ↓ b.le  888      
+  0.05         cmp   x2, #0x2 
+  0.01       → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.10         ldrh  w8, [x0] 
+  0.51         ldrh  w9, [x15]
+  0.03         cmp   w8, w9   
+               cset  w0, ne  // ne = any
+  0.05  560: ↓ cbz   w0, 5cc  
+  0.43  564:   add   x21, x21, #0x10
+  0.02         cmp   x21, x22 
+             ↑ b.ne  530      
+  0.05  570:   ldp   x27, x22, [x27, #88]
+  0.03       ↓ cbz   x22, 5c4 
+  0.05         add   x26, x27, x22, lsl #5
+  0.01         add   x28, x27, #0x10
+  0.03  580:   mov   x21, x28 
+  0.02         ldp   x0, x2, [x21, #-16]!
+  0.15         cmp   x14, x2  
+             ↓ b.cc  5b4      
+  0.06         cmp   x2, #0x1 
+  0.01       → b.le  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.13         cmp   x2, #0x2 
+             ↓ b.ne  668      
+  0.03         ldrh  w8, [x0] 
+  0.30         ldrh  w9, [x15]
+  0.02  5a8:   cmp   w8, w9   
+               cset  w0, ne  // ne = any
+  0.03  5b0: ↓ cbz   w0, 600  
+  0.30  5b4:   add   x8, x21, #0x20
+  0.08         add   x28, x28, #0x20
+  0.02         cmp   x8, x26  
+             ↑ b.ne  580      
+  0.04  5c4:   ldr   w8, [sp, #116]
+  0.05       ↓ tbz   w8, #0, 638
+  0.02  5cc:   ldr   x9, [sp, #96]
+               adrp  x22, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+  0.08         ldr   x8, [x9] 
+  0.08         add   x8, x8, #0x1
+  0.03         str   x8, [x9] 
+  0.03         ldr   x22, [x22, #3960]
+  0.02         ldr   x8, [x22]
+  0.00         cmp   x8, #0x4 
+  0.07       → b.hi  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.06         ldr   x8, [x22]
+  0.02         cmp   x8, #0x4 
+  0.02       ↑ b.ls  31c      
+             → b     _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.05  600:   ldr   x2, [x28, #8]
+               subs  x8, x14, x2
+  0.19       ↑ b.cc  5b4      
+  0.03         ldr   x0, [x28]
+               add   x1, x15, x8
+               mov   x20, x14 
+  0.00         mov   x23, x15 
+  0.00       → bl    bcmp@plt 
+  0.01         mov   x14, x20 
+  0.01         ldr   x20, [sp, #80]
+               mov   x15, x23 
+  0.03         mov   w23, #0x1                       // #1
+  0.00       ↑ cbz   w0, 5cc  
+  0.03       ↑ b     5b4      
+  0.03  638:   ldr   x8, [x19, #16]
+  0.04       ↓ cbnz  x8, 684  
+  0.01  640:   ldr   x9, [sp, #136]
+  0.00         adrp  x22, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+  0.01         ldr   x8, [x9] 
+               add   x8, x8, #0x1
+  0.01         str   x8, [x9] 
+  0.01         ldr   x22, [x22, #3960]
+  0.02         ldr   x8, [x22]
+  0.02         cmp   x8, #0x5 
+             ↑ b.cc  31c      
+             → b     _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+        668:   cmp   x2, #0x3 
+             → b.eq  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+               cmp   x2, #0x4 
+             ↓ b.ne  95c      
+               ldr   w8, [x0] 
+  0.01         ldr   w9, [x15]
+  0.00       ↑ b     5a8      
+  0.01  684: ↑ cbz   x22, 640 
+  0.00         ldr   x9, [x19, #8]
+               lsl   x12, x22, #5
+  0.03         add   x27, x27, #0x10
+  0.00         add   x8, x9, x8, lsl #4
+  0.01         ldur  x26, [x8, #-8]
+  0.02         str   x8, [sp, #48]
+        6a0:   ldr   x8, [x27, #8]
+               cmp   x8, x26  
+             ↓ b.ne  710      
+  0.02         ldr   x8, [sp, #48]
+  0.02         ldr   x0, [x27]
+               mov   x2, x26  
+  0.00         mov   x21, x14 
+  0.00         mov   x22, x15 
+               mov   x28, x12 
+  0.01         ldur  x1, [x8, #-16]
+  0.04       → bl    bcmp@plt 
+  0.00         mov   x12, x28 
+  0.00         mov   x15, x22 
+               mov   x14, x21 
+             ↓ cbnz  w0, 710  
+               ldur  x2, [x27, #-8]
+  0.00         cmp   x14, x2  
+             ↓ b.cc  710      
+  0.00         ldur  x0, [x27, #-16]
+               cmp   x2, #0x1 
+  0.00       → b.le  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+               cmp   x2, #0x2 
+             ↓ b.ne  8c0      
+               ldrh  w8, [x0] 
+  0.01         ldrh  w9, [x15]
+        704:   cmp   w8, w9   
+               cset  w0, ne  // ne = any
+             ↑ cbz   w0, 5cc  
+        710:   subs  x12, x12, #0x20
+               add   x27, x27, #0x20
+             ↑ b.eq  640      
+             ↑ b     6a0      
+        720:   sub   x8, x8, #0x10
+  0.01  724:   ldr   x9, [sp, #56]
+               sub   x9, x9, #0x10
+  0.04  72c:   cmp   x8, x9   
+             ↓ b.hi  760      
+  0.00         movi  v1.16b, #0xa
+  0.01         ldr   q0, [x8] 
+               cmeq  v0.16b, v0.16b, v1.16b
+  0.01         shrn  v0.8b, v0.8h, #4
+               fmov  x10, d0  
+               ands  x10, x10, #0x8888888888888888
+             ↓ b.ne  758      
+  0.03         add   x8, x8, #0x10
+             ↑ b     72c      
+  0.01  758:   rbit  x9, x10  
+             ↑ b     e4       
+        760:   ldr   x9, [sp, #56]
+  0.02         cmp   x8, x9   
+             ↓ b.cs  78c      
+               ldr   x8, [sp, #56]
+               movi  v1.16b, #0xa
+               ldr   q0, [x8, #-16]!
+  0.02         cmeq  v0.16b, v0.16b, v1.16b
+               shrn  v0.8b, v0.8h, #4
+               fmov  x9, d0   
+               ands  x9, x9, #0x8888888888888888
+             ↑ b.ne  e0       
+  0.00  78c:   cmp   x20, x27 
+               mov   x25, x20 
+             ↑ b.hi  108      
+  0.02         ldp   x8, x9, [sp, #64]
+  0.00         mov   x0, #0xffffffffffffffff         // #-1
+  0.00         ldur  x1, [x19, #24]
+  0.00         ldp   q0, q1, [x9]
+  0.02         ldr   q2, [x9, #32]
+  0.01         str   q2, [x8, #32]
+               stp   q0, q1, [x8]
+             → bl    __aarch64_ldadd8_rel
+  0.01         cmp   x0, #0x1 
+             → b.eq  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+  0.29         ldr   x8, [x19]
+             ↓ cbz   x8, 7d0  
+               ldr   x0, [x19, #8]
+             → bl    free@plt 
+  0.00  7d0:   ldp   x20, x19, [sp, #416]
+               ldp   x22, x21, [sp, #400]
+               ldp   x24, x23, [sp, #384]
+  0.00         ldp   x26, x25, [sp, #368]
+               ldp   x28, x27, [sp, #352]
+               ldp   x29, x30, [sp, #336]
+               add   sp, sp, #0x1b0
+             ← ret            
+        7f0:   mov   x14, xzr 
+               mov   x15, x26 
+             ↑ b     510      
+  0.00  7fc:   ldrb  w8, [x19, #50]
+               cmp   w8, #0x1 
+             ↑ b.ne  640      
+               ldr   w8, [sp, #92]
+             ↑ tbnz  w8, #0, 5cc
+             ↑ b     640      
+        814:   ldr   x21, [x27, #40]
+               add   x16, x21, x8, lsl #5
+        81c:   ldr   x9, [x21, #24]
+               sub   x8, x9, #0x1
+               cmp   x8, x28  
+             ↓ b.cs  878      
+               ldr   x22, [x21, #16]
+               cmp   x9, x28  
+             ↓ b.eq  8dc      
+               cmp   x9, #0x3 
+             → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+               mov   x8, x28  
+               mov   x9, x26  
+        848:   cmp   x8, #0x3 
+             ↓ b.cc  878      
+               ldrh  w10, [x22]
+  0.00         ldrh  w11, [x9]
+               sub   x8, x8, #0x1
+               ldrb  w12, [x22, #2]
+               ldrb  w13, [x9, #2]
+               add   x9, x9, #0x1
+               cmp   w10, w11 
+               ccmp  w12, w13, #0x0, eq      // eq = none
+             ↓ b.eq  900      
+             ↑ b     848      
+        878:   add   x21, x21, #0x20
+               cmp   x21, x16 
+             ↑ b.ne  81c      
+             ↑ b     520      
+        888: → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+               ldrb  w8, [x0] 
+               ldrb  w9, [x15]
+               sub   w0, w8, w9
+             ↑ b     560      
+        89c:   cmp   x2, #0x3 
+             → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+               ldrh  w8, [x0] 
+               ldrh  w9, [x26]
+               ldrb  w10, [x0, #2]
+               ldrb  w11, [x26, #2]
+               cmp   w8, w9   
+               ccmp  w10, w11, #0x0, eq      // eq = none
+             ↑ b     2e4      
+        8c0:   cmp   x2, #0x3 
+             → b.eq  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+               cmp   x2, #0x4 
+             → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+               ldr   w8, [x0] 
+               ldr   w9, [x15]
+             ↑ b     704      
+        8dc:   mov   x0, x26  
+               mov   x1, x22  
+               mov   x2, x28  
+               stp   x14, x16, [sp, #40]
+               mov   x22, x15 
+             → bl    bcmp@plt 
+               ldp   x14, x16, [sp, #40]
+               mov   x15, x22 
+             ↑ cbnz  w0, 878  
+        900:   ldr   w8, [sp, #116]
+             ↑ tbnz  w8, #0, 5cc
+               ldr   x8, [x27, #80]
+             ↓ cbz   x8, 950  
+               ldr   x21, [x27, #72]
+               add   x22, x21, x8, lsl #4
+        918:   ldr   x2, [x21, #8]
+               cmp   x14, x2  
+             ↓ b.cc  944      
+               ldr   x0, [x21]
+               cmp   x2, #0x1 
+             → b.gt  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+             → b.ne  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+               ldrb  w8, [x0] 
+               ldrb  w9, [x15]
+               sub   w0, w8, w9
+             ↑ cbz   w0, 5cc  
+        944:   add   x21, x21, #0x10
+               cmp   x21, x22 
+             ↑ b.ne  918      
+        950:   ldr   x22, [x27, #96]
+             ↑ cbz   x22, 640 
+             → b     _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+        95c:   mov   x1, x15  
+               stp   x15, x14, [sp, #32]
+             → bl    bcmp@plt 
+               ldp   x15, x14, [sp, #32]
+             ↑ b     5b0      
+        970:   sub   w9, w1, #0x14d
+               cmp   w1, #0x14c
+               mov   w10, #0x2                       // #2
+               ldp   q0, q1, [sp, #160]
+               csel  w9, w9, w10, hi // hi = pmore
+               ldr   x10, [sp, #72]
+               ldrh  w8, [sp, #218]
+               ldr   q2, [sp, #192]
+               ldr   x27, [sp, #208]
+               add   x0, x10, #0x18
+               stp   q0, q1, [x29, #-112]
+               stur  q2, [x29, #-80]
+             → cbnz  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+               ldr   x11, [sp, #136]
+               ldr   x9, [x0] 
+               ldr   x10, [x11]
+               add   x10, x10, #0x1
+               str   x10, [x11]
+             → cbnz  _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines.cold.0
+               stp   x0, xzr, [x29, #-64]
+               sturh w8, [x29, #-32]
+               sub   x0, x29, #0x40
+             → bl    _RNvMs5_NtNtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3map5entryINtB5_5EntryNtNtNtCsf67V95n9PEl_5tokei8language13language_type12LanguageTypeNtNtB1i_5stats9CodeStatsE10or_defaultB1i_
+               add   x1, sp, #0xa0
+               sub   x21, x29, #0x70
+             → bl    <tokei::stats::CodeStats as core::ops::arith::AddAssign<&tokei::stats::CodeStats
+               add   x0, x21, #0x18
+             → bl    <alloc::collections::btree::map::BTreeMap<tokei::language::language_type::LanguageType, tokei::stats::CodeStats
+               adrp  x22, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+               mov   w23, #0x1                       // #1
+               ldr   x22, [x22, #3960]
+               ldr   x20, [sp, #80]
+             ↑ b     320      

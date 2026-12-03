@@ -370,7 +370,12 @@ A perf-stat counter study (`results/perf-stat-analysis.md`, raw CSVs in
 inputs executed plain-LTO instruction counts — tokei 68.06 G vs 58.37 G for
 real lto-pgo — while BOLT's layout gains were real: icache-miss/1K −19%,
 iTLB-miss/1K −59%); the rebuilt tokei/typst cells remove that deficit
-(58.16 G / 17.76 G).
+(58.16 G / 17.76 G). The tokei case study predates the pgo-bolt cells; the
+pgo-lineage regression mechanism is now analyzed in
+`results/perf-tokei-pgo-vs-bolt.md`, whose wall anchors were re-measured
+in a later same-day session (A-cell drift +1.46% vs the committed matrix —
+instruction counts reproduce to 0.04%, so the mechanism rows are
+era-stable even where wall deltas are not).
 
 Matrix state: 35 presented cells — 33 measured from raw + 1 ‡ archived (csv row, source "archived (a8e27ad)") + 1 † blocked.
 
@@ -479,7 +484,10 @@ the coordinator.
 Recipe: the BOLT input is the app's PGO build with the primer
 generate→use binding flow (`PGO_BOLT_BINDING=primer`, the default), then
 the standard BOLT pipeline. A `PGO_BOLT_BINDING=single-shot` knob consumes
-the `pgo` cell's `app.profdata` in one pass. Non-LTO generate→use binding
+the `pgo` cell's `app.profdata` in one pass. (Provenance: the `single-shot`
+knob exists only in the bz-vl `build-variant.sh` lineage; opi6's
+`build-variant.sh` implements the primer generate→use binding directly —
+no knob.) Non-LTO generate→use binding
 is proven at app scale: the bz-vl `pgo` cells use exactly that sequence,
 and every cell's binding is gated by instruction counts. What remains open
 is only whether single-shot `-Cprofile-use` binds in non-LTO builds (opi6
@@ -492,6 +500,14 @@ ruff (−1.05%); losses on tokei (+3.44%) and ripgrep (+2.54% literal /
 +1.18% regex). All five opi6 cells sit within ±3.5% at cv ≤ 0.62%. bz-vl
 agrees: `pgo-bolt` never loses to its `pgo` parent beyond noise (ripgrep
 −0.5/+0.2%, ruff −0.1%, typst −1.1%) and wins outright on tokei (−8.4%).
+On opi6/tokei the loss is localized: the `pgo-bolt` recipe's pre-BOLT
+intermediate is a fresh primer-profile recompilation (different crate
+lineage), and the dominant loop
+`SyntaxCounter::perform_multi_line_analysis` regenerates with spill/bounds
+scaffolding — +9.0% dynamic instructions per iteration in that one
+function, 104.5% of the measured +2.48 G/run instruction excess — while
+BOLT itself is runtime-neutral (every function within 2σ of zero, C/B
+wall ×0.9962 in the study's own re-measurement). Mechanism record: `results/perf-tokei-pgo-vs-bolt.md`.
 
 Decomposition (ii) — does LTO help or hurt the stack (`pgo-bolt` vs
 `lto-pgo-bolt`)? Not uniformly. `pgo-bolt` beats the full triple on tokei
@@ -693,6 +709,9 @@ fingerprint (all `.text*` + `.bolt.org.text`) of every artifact, plus
    51.81 G vs 49.29 G; ruff 83.27 G vs 83.30 G). tokei's +5.1% instruction
    delta shows the profile bound but not bit-identical: the primer profile is
    the cell's own instrumented build, not the `pgo` cell's `app.profdata`.
+   (Consequence quantified in `results/perf-tokei-pgo-vs-bolt.md`: the
+   rebuild's excess concentrates in one hot function — +9.0% dynamic
+   instructions per iteration — and BOLT applied on top is runtime-neutral.)
 
 6. **`pgo-bolt` inputs vs `pgo` artifacts (bz-vl container era,
    2026-12-03, container flow)** — all four inputs bind pgo-class code. The

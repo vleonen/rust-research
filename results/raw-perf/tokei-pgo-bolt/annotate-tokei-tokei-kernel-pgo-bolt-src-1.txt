@@ -1,0 +1,2905 @@
+Samples: 218K of event 'cycles', 100000 Hz, Event count (approx.): 21845100000, [percent: local period]
+_RNvMs0_NtNtCsf67V95n9PEl_5tokei8language6syntaxNtB5_13SyntaxCounter27perform_multi_line_analysis() /work/artifacts/tokei/pgo-bolt-src/tokei
+Percent        
+               
+               
+              Disassembly of section .text:
+               
+              0000000000195318 <<tokei::language::syntax::SyntaxCounter>::perform_multi_line_analysis>:
+              <tokei::language::syntax::SyntaxCounter>::perform_multi_line_analysis:
+  0.02          stp   x29, x30, [sp, #-96]!
+  0.02          stp   x28, x27, [sp, #16]
+  0.01          stp   x26, x25, [sp, #32]
+  0.01          stp   x24, x23, [sp, #48]
+  0.02          stp   x22, x21, [sp, #64]
+  0.01          stp   x20, x19, [sp, #80]
+  0.01          mov   x29, sp   
+                sub   sp, sp, #0x2d0
+  0.01          ldr   x9, [x0, #24]
+                mov   w11, #0x4                       // #4
+  0.04          ldrh  w9, [x9, #168]
+  0.08          cmp   w9, #0xfd 
+              ↓ b.le  4c        
+  0.00          cmp   w9, #0x114
+              ↓ b.gt  100       
+                cmp   w9, #0xfe 
+              ↓ b.ne  118       
+                mov   w11, #0x3                       // #3
+          48: ↓ b     118       
+  0.03    4c:   cmp   w9, #0xb2 
+              ↓ b.le  64        
+                cmp   w9, #0xb3 
+              ↓ b.eq  164       
+  0.00          cmp   w9, #0xfd 
+              ↓ b     114       
+  0.01    64:   cmp   w9, #0x86 
+  0.00        ↓ b.eq  1e8       
+  0.03          sub   w10, w9, #0x6c
+  0.01          cmp   w10, #0x2 
+              ↓ b.cc  1e8       
+  0.02          cmp   w9, #0xa6 
+              ↓ b.ne  118       
+                mov   x25, x8   
+                adrp  x8, __dso_handle
+                add   x8, x8, #0xb78
+                ldar  x8, [x8]  
+                mov   x22, x4   
+                mov   x24, x0   
+                mov   x20, x3   
+                mov   x21, x1   
+                mov   x19, x2   
+                mov   x23, x5   
+                cmp   x8, #0x2  
+              ↓ b.ne  380       
+          b0:   adrp  x0, __dso_handle
+                add   x0, x0, #0xb58
+                mov   x1, x21   
+                mov   x2, x19   
+                mov   x3, x20   
+                mov   x4, x22   
+              → bl    _RNvNtNtCsf67V95n9PEl_5tokei8language9embedding13save_captures.llvm.6937268822827904213
+                mov   w8, #0x4                        // #4
+                cmp   x0, #0x0  
+                mov   x4, x22   
+                mov   x3, x20   
+                mov   x2, x19   
+                mov   x16, x0   
+                mov   x17, x1   
+                mov   x1, x21   
+                csinc x11, x8, xzr, eq        // eq = none
+                mov   x8, x25   
+                mov   x5, x23   
+                mov   x0, x24   
+              ↓ b     118       
+         100:   cmp   w9, #0x13e
+              ↓ b.eq  1e8       
+  0.00          cmp   w9, #0x12a
+              ↓ b.eq  164       
+  0.00          cmp   w9, #0x115
+         114: ↓ b.eq  1e8       
+  0.02   118:   str   x11, [sp, #168]
+  0.01          cmp   x3, x4    
+  0.01          stp   x11, x16, [sp, #216]
+  0.01          mov   w11, wzr  
+  0.01          stp   x17, x18, [sp, #232]
+  0.01          stp   x7, x6, [sp, #248]
+  0.02          str   x30, [sp, #264]
+  0.01        ↓ b.cs  41c       
+  0.01          mov   x23, #0x3e00                    // #15872
+  0.00          mov   x10, xzr  
+  0.01          neg   x26, x3   
+  0.01          mvn   x15, x3   
+  0.01          add   x19, x3, #0x1
+  0.00          add   x27, x1, x3
+  0.01          sub   x24, x1, #0x1
+  0.01          sub   x28, x2, x3
+  0.00          mov   w25, #0x1                       // #1
+  0.01          movk  x23, #0x1, lsl #32
+  0.01        ↓ b     63c       
+         164:   mov   x25, x8   
+                adrp  x8, __dso_handle
+                add   x8, x8, #0xba8
+                ldar  x8, [x8]  
+                mov   x22, x4   
+                mov   x23, x0   
+                mov   x20, x3   
+                mov   x21, x1   
+                mov   x19, x2   
+                mov   x24, x5   
+                cmp   x8, #0x2  
+              ↓ b.ne  2f8       
+         194:   adrp  x0, __dso_handle
+                add   x0, x0, #0xb88
+                mov   x1, x21   
+                mov   x2, x19   
+                mov   x3, x20   
+                mov   x4, x22   
+              → bl    _RNvNtNtCsf67V95n9PEl_5tokei8language9embedding13save_captures.llvm.6937268822827904213
+                mov   w8, #0x2                        // #2
+                cmp   x0, #0x0  
+                mov   w9, #0x4                        // #4
+                mov   x4, x22   
+                mov   x3, x20   
+                mov   x2, x19   
+                mov   x16, x0   
+                mov   x17, x1   
+                mov   x1, x21   
+                csel  x11, x9, x8, eq // eq = none
+                mov   x8, x25   
+                mov   x5, x24   
+                mov   x0, x23   
+              ↑ b     118       
+         1e8:   str   x1, [sp, #160]
+                mov   x21, x8   
+                adrp  x8, __dso_handle
+                add   x8, x8, #0xb18
+                mov   x26, x4   
+                mov   x19, x0   
+                ldar  x8, [x8]  
+                mov   x27, x3   
+                mov   x25, x2   
+                mov   x20, x5   
+                cmp   x8, #0x2  
+              ↓ b.ne  30c       
+         218:   ldr   x1, [sp, #160]
+                adrp  x0, __dso_handle
+                add   x0, x0, #0xaf8
+                mov   x2, x25   
+                mov   x3, x27   
+                mov   x4, x26   
+              → bl    _RNvNtNtCsf67V95n9PEl_5tokei8language9embedding13save_captures.llvm.6937268822827904213
+                adrp  x8, __dso_handle
+                add   x8, x8, #0xae8
+                mov   x22, x0   
+                ldar  x8, [x8]  
+                mov   x23, x1   
+                cmp   x8, #0x2  
+              ↓ b.ne  320       
+         250:   ldr   x1, [sp, #160]
+                adrp  x0, __dso_handle
+                add   x0, x0, #0xac8
+                mov   x2, x25   
+                mov   x3, x27   
+                mov   x4, x26   
+              → bl    _RNvNtNtCsf67V95n9PEl_5tokei8language9embedding13save_captures.llvm.6937268822827904213
+                adrp  x8, __dso_handle
+                add   x8, x8, #0xb48
+                mov   x24, x0   
+                ldar  x8, [x8]  
+                mov   x28, x1   
+                cmp   x8, #0x2  
+              ↓ b.ne  334       
+         288:   ldr   x1, [sp, #160]
+                adrp  x0, __dso_handle
+                add   x0, x0, #0xb28
+                mov   x2, x25   
+                mov   x3, x27   
+                mov   x4, x26   
+              → bl    _RNvNtNtCsf67V95n9PEl_5tokei8language9embedding13save_captures.llvm.6937268822827904213
+                mov   x9, x0    
+                mov   x10, x1   
+                mov   x11, xzr  
+              ↓ cbnz  x22, 348  
+              ↓ cbnz  x24, 348  
+                ldr   x1, [sp, #160]
+                mov   x8, x21   
+                mov   x5, x20   
+                mov   x2, x25   
+                mov   x3, x27   
+                mov   x0, x19   
+                mov   x4, x26   
+                mov   x16, x22  
+                mov   x17, x23  
+                mov   x18, x24  
+                mov   x6, x9    
+                mov   x7, x28   
+                mov   x30, x10  
+              ↑ cbnz  x9, 118   
+                mov   w11, #0x4                       // #4
+              ↑ b     48        
+         2f8:   adrp  x0, __dso_handle
+                add   x0, x0, #0xb88
+                mov   x1, x0    
+              → bl    <once_cell::imp::OnceCell<regex::regex::bytes::Regex
+              ↑ b     194       
+         30c:   adrp  x0, __dso_handle
+                add   x0, x0, #0xaf8
+                mov   x1, x0    
+              → bl    <once_cell::imp::OnceCell<regex::regex::bytes::Regex
+              ↑ b     218       
+         320:   adrp  x0, __dso_handle
+                add   x0, x0, #0xac8
+                mov   x1, x0    
+              → bl    <once_cell::imp::OnceCell<regex::regex::bytes::Regex
+              ↑ b     250       
+         334:   adrp  x0, __dso_handle
+                add   x0, x0, #0xb28
+                mov   x1, x0    
+              → bl    <once_cell::imp::OnceCell<regex::regex::bytes::Regex
+              ↑ b     288       
+         348:   ldr   x1, [sp, #160]
+                mov   x8, x21   
+                mov   x5, x20   
+                mov   x2, x25   
+                mov   x3, x27   
+                mov   x0, x19   
+                mov   x4, x26   
+                mov   x16, x22  
+                mov   x17, x23  
+                mov   x18, x24  
+                mov   x6, x9    
+                mov   x7, x28   
+                mov   x30, x10  
+              ↑ b     118       
+         380:   adrp  x0, __dso_handle
+                add   x0, x0, #0xb58
+                mov   x1, x0    
+              → bl    <once_cell::imp::OnceCell<regex::regex::bytes::Regex
+              ↑ b     b0        
+         394:   add   x9, sp, #0x160
+                adrp  x10, <dashmap::DashMap<tokei::language::language_type::LanguageType, alloc::sync::Arc<tokei::language::syntax::SharedMatchers
+                add   x10, x10, #0x94
+                stp   x9, x10, [sp, #440]
+                adrp  x9, anon.a5e93ca1578736938ff05783c35ee6b8.1526.llvm.2006798978864942286+0xa56
+                add   x9, x9, #0xfbf
+                mov   w10, #0x17                      // #23
+                adrp  x0, anon.911f434c83ebe60b4bdf7642a941716e.1.llvm.15530447235307262575+0x12f
+                add   x0, x0, #0xfe9
+                stp   x9, x10, [x29, #-200]
+                add   x1, sp, #0x1b8
+                sub   x3, x29, #0xc8
+                stp   x9, x10, [x29, #-184]
+                adrp  x9, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x9, x9, #0x728
+                mov   w2, #0x5                        // #5
+                mov   x4, xzr   
+                stur  x9, [x29, #-168]
+                mov   x19, x8   
+                mov   x20, x16  
+                mov   x21, x17  
+                mov   x22, x18  
+                mov   x23, x6   
+                mov   x24, x7   
+                mov   x25, x30  
+              → bl    _RNvNtCskiTmKhBkQVQ_3log13___private_api8log_impl
+                mov   x30, x25  
+                mov   x7, x24   
+                mov   x6, x23   
+                mov   x18, x22  
+                mov   x17, x21  
+                mov   x16, x20  
+                mov   x8, x19   
+         418:   mov   w11, #0x1                       // #1
+  0.02   41c:   and   w9, w11, #0x1
+  0.01          ldr   x11, [sp, #168]
+  0.04          strb  w9, [x8]  
+  0.02          mov   w9, #0x151                      // #337
+  0.00          sub   x10, x11, #0x3
+  0.01          strh  w9, [x8, #56]
+  0.01          cmp   x10, #0x2 
+              ↓ b.cs  45c       
+  0.02   43c:   add   sp, sp, #0x2d0
+  0.01          ldp   x20, x19, [sp, #80]
+  0.09          ldp   x22, x21, [sp, #64]
+  0.10          ldp   x24, x23, [sp, #48]
+  0.06          ldp   x26, x25, [sp, #32]
+  0.05          ldp   x28, x27, [sp, #16]
+  0.04          ldp   x29, x30, [sp], #96
+  0.05        ← ret             
+         45c:   cmp   x11, #0x2 
+              ↓ b.ne  478       
+         464: ↑ cbz   x16, 43c  
+                mov   x0, x16   
+              ↑ cbz   x17, 43c  
+         470: → bl    free@plt  
+              ↑ b     43c       
+         478:   ldr   x8, [sp, #168]
+              ↑ cbnz  x8, 464   
+                mov   x22, x30  
+                mov   x21, x7   
+                mov   x20, x6   
+                mov   x19, x18  
+              ↓ cbz   x16, 4a0  
+              ↓ cbz   x17, 4a0  
+                mov   x0, x16   
+              → bl    free@plt  
+         4a0: ↓ cbnz  x19, 4b4  
+         4a4: ↑ cbz   x20, 43c  
+                mov   x0, x20   
+              ↑ cbnz  x22, 470  
+              ↑ b     43c       
+         4b4: ↑ cbz   x21, 4a4  
+                mov   x0, x19   
+              → bl    free@plt  
+              ↑ b     4a4       
+  0.11   4c4:   ldr   x10, [x19, #8]
+  0.12          cmp   x9, x10   
+              ↓ b.cc  4f8       
+  0.11          ldr   x11, [x19]
+  0.10          cmp   x10, #0x1 
+              ↓ b.le  510       
+  0.11          cmp   x10, #0x2 
+              ↓ b.ne  aa0       
+  0.13          ldrh  w10, [x11]
+  0.33          ldrh  w11, [x12]
+  0.09   4ec:   cmp   w10, w11  
+  0.00   4f0:   cset  w10, ne // ne = any
+  0.11   4f4: ↓ cbz   w10, cac  
+  0.62   4f8:   mov   x10, xzr  
+  0.02          mov   w11, wzr  
+  0.08          subs  x23, x23, #0x10
+  0.06          add   x19, x19, #0x10
+  0.10        ↓ b.eq  610       
+              ↑ b     4c4       
+  0.00   510: ↓ b.ne  f58       
+  0.01          ldrb  w10, [x11]
+  0.01          ldrb  w11, [x12]
+  0.00          sub   w10, w10, w11
+  0.00        ↑ b     4f4       
+  4.37   524:   cmp   x20, #0x0 
+  0.77          add   x10, x20, #0x20
+  0.35          ccmp  x20, x23, #0x4, ne      // ne = any
+  0.43          csel  x11, xzr, x10, eq       // eq = none
+  0.40        ↓ b.eq  578       
+  0.67          mov   x24, x20  
+  0.34   53c:   ldp   x25, x10, [x24]
+  0.94          mov   x20, x11  
+  0.03          cmp   x9, x10   
+  0.38          stp   x25, x10, [sp, #352]
+  0.35        ↑ b.cc  524       
+  1.83          cmp   x10, #0x1 
+              ↓ b.le  590       
+  0.37          cmp   x10, #0x2 
+              ↓ b.ne  a04       
+  0.37          ldrh  w11, [x25]
+  2.79          ldrh  w13, [x12]
+  0.36   568:   cmp   w11, w13  
+         56c:   cset  w11, ne // ne = any
+  0.38   570: ↑ cbnz  w11, 524  
+  0.02        ↓ b     5a4       
+  0.43   578:   add   x10, x28, x19, lsl #5
+  0.03          cmp   x22, x10  
+  0.40          mov   w10, #0x20                      // #32
+  0.04          csel  x10, xzr, x10, eq       // eq = none
+  0.41        ↓ b.eq  5f4       
+              ↓ b     1978      
+         590: ↓ b.ne  d40       
+                ldrb  w11, [x25]
+                ldrb  w13, [x12]
+                sub   w11, w11, w13
+              ↑ cbnz  w11, 524  
+  0.06   5a4:   ldp   x11, x12, [x24, #16]
+  0.05        ↓ cbnz  x26, 1068 
+  0.00   5ac:   ldr   x9, [x0]  
+  0.01          cmp   x26, x9   
+              ↓ b.eq  1c10      
+  0.01   5b8:   ldr   x9, [x0, #8]
+  0.00          add   x9, x9, x26, lsl #4
+  0.00          stp   x11, x12, [x9]
+  0.01          add   x11, x26, #0x1
+  0.00          str   x11, [x0, #16]
+  0.00          adrp  x11, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+  0.00          ldr   x11, [x11, #3960]
+  0.00          ldr   x9, [x11] 
+  0.02          cmp   x9, #0x4  
+              ↓ b.hi  1c80      
+  0.01   5e0:   ldr   x9, [x11] 
+  0.01          cmp   x9, #0x4  
+  0.00        ↓ b.hi  1dac      
+  0.01   5ec:   mov   x24, x21  
+              ↓ b     824       
+  0.45   5f4:   mov   x24, x21  
+  0.04          mov   w25, #0x1                       // #1
+  0.39        ↓ cbz   x26, 83c  
+  0.31          ldp   x27, x26, [sp, #184]
+  0.32          mov   x10, xzr  
+  0.30          ldr   x28, [sp, #176]
+  0.02   60c:   mov   w11, wzr  
+  0.50   610:   ldr   x19, [sp, #208]
+  0.04          add   x3, x3, #0x1
+  0.46          mov   x23, #0x3e00                    // #15872
+  0.09          sub   x26, x26, #0x1
+  0.41          sub   x15, x15, #0x1
+  0.44          cmp   x3, x4    
+  0.50          add   x19, x19, #0x1
+  0.04          add   x27, x27, #0x1
+  0.43          sub   x28, x28, #0x1
+  0.06          movk  x23, #0x1, lsl #32
+  0.40        ↑ b.eq  41c       
+  0.47   63c:   str   x19, [sp, #208]
+  0.49        ↓ cbnz  x10, 834  
+  0.47          subs  x9, x2, x3
+  0.46        ↓ b.cc  1960      
+  0.49        ↑ b.eq  41c       
+  0.52          mov   x10, xzr  
+  0.03          add   x12, x1, x3
+  0.41          add   x13, x2, x26
+  0.48          str   x15, [sp, #200]
+  3.18   660:   ldrb  w14, [x27, x10]
+  0.10          lsl   x15, x25, x14
+  2.26          cmp   w14, #0x20
+  0.07          and   x14, x15, x23
+  0.57          ccmp  x14, #0x0, #0x4, ls     // ls = plast
+  0.43        ↓ b.eq  688       
+  2.00          add   x10, x10, #0x1
+  1.61          cmp   x13, x10  
+              ↑ b.ne  660       
+              ↑ b     41c       
+  5.22   688:   ldr   x15, [sp, #200]
+  0.04          mov   x11, x2   
+  1.89   690:   ldrb  w13, [x24, x11]
+  0.12          lsl   x14, x25, x13
+  1.27          cmp   w13, #0x20
+  0.19          and   x13, x14, x23
+  0.72          ccmp  x13, #0x0, #0x4, ls     // ls = plast
+  0.28        ↓ b.eq  6b8       
+  5.95          sub   x11, x11, #0x1
+  0.47          cmp   x3, x11   
+              ↑ b.ne  690       
+              ↓ b     ac4       
+  4.91   6b8:   ldr   x25, [x0, #32]
+  0.04          mov   w21, #0x1                       // #1
+  0.44          stp   x27, x26, [sp, #184]
+  0.43          str   x28, [sp, #176]
+  0.45        ↓ cbnz  x25, 8a0  
+  0.64   6cc:   ldrb  w10, [x0, #51]
+  0.54        ↓ tbnz  w10, #0, 6f8
+  0.51          subs  x19, x9, #0x1
+  0.25        ↓ b.eq  6ec       
+  0.44          ldrh  w10, [x12]
+  0.06          mov   w11, #0x5c5c                    // #23644
+  0.50          cmp   w10, w11  
+  0.01        ↓ b.eq  9ec       
+  0.97   6ec:   ldrb  w10, [x12]
+  0.50          cmp   w10, #0x5c
+              ↓ b.eq  980       
+  0.55   6f8:   ldr   x19, [x0, #16]
+  0.44        ↓ cbz   x19, 744  
+  0.33          ldr   x10, [x0, #8]
+  0.24          add   x10, x10, x19, lsl #4
+  0.28          sub   x11, x10, #0x10
+  0.02        ↓ cbz   x11, 744  
+  0.43          ldur  x26, [x10, #-8]
+  2.06          cmp   x9, x26   
+              ↓ b.cc  744       
+  1.37          ldur  x27, [x10, #-16]
+  0.53          cmp   x26, #0x1 
+              ↓ b.le  858       
+  0.37          cmp   x26, #0x2 
+  0.00        ↓ b.ne  a2c       
+  1.01          ldrh  w10, [x27]
+  5.28          ldrh  w11, [x12]
+  0.27   738:   cmp   w10, w11  
+  0.01   73c:   cset  w10, ne // ne = any
+  0.27   740: ↓ cbz   w10, 86c  
+  3.99   744: ↓ cbnz  x25, 8f0  
+  0.41        ↓ cbnz  x19, 758  
+  0.14          ldr   x10, [sp, #168]
+  0.10          cmp   x10, #0x4 
+  0.00        ↓ b.ne  bc4       
+  0.42   758:   ldr   x26, [x0, #16]
+  0.40        ↓ cbz   x26, 784  
+  0.38   760:   ldr   x10, [x0, #32]
+  0.36        ↓ cbnz  x10, 8f0  
+  0.37          ldr   x27, [x0, #24]
+  0.02          mov   x21, x24  
+  0.36          ldp   x20, x10, [x27, #104]
+  0.40          ldp   x28, x19, [x27, #120]
+  0.38          add   x23, x20, x10, lsl #5
+  0.06          mov   x22, x28  
+  0.33        ↑ b     524       
+  0.15   784:   ldr   x27, [x0, #24]
+  0.09          ldr   x10, [x27, #48]
+  0.36        ↓ cbnz  x10, 920  
+  0.29   790:   ldr   x10, [x27, #160]
+  0.10        ↓ cbnz  x10, b3c  
+  0.14   798:   ldr   x10, [x27, #144]
+  0.11        ↑ cbz   x10, 760  
+  0.28          ldr   x27, [x27, #136]
+  0.04          lsl   x19, x10, #5
+  0.13   7a8:   ldr   x10, [x27, #8]
+  1.65          cmp   x9, x10   
+  0.01        ↓ b.cc  7dc       
+  0.76          ldr   x11, [x27]
+  0.24          cmp   x10, #0x1 
+  0.00        ↓ b.le  7ec       
+                cmp   x10, #0x2 
+              ↓ b.ne  a64       
+                ldrh  w11, [x11]
+                ldrh  w13, [x12]
+         7d0:   cmp   w11, w13  
+         7d4:   cset  w11, ne // ne = any
+         7d8: ↓ cbz   w11, 800  
+  1.43   7dc:   subs  x19, x19, #0x20
+  0.01          add   x27, x27, #0x20
+  0.11        ↑ b.eq  760       
+  0.01        ↑ b     7a8       
+  0.18   7ec: ↓ b.ne  ed0       
+  1.31          ldrb  w11, [x11]
+  1.88          ldrb  w13, [x12]
+  0.01          sub   w11, w11, w13
+  0.10        ↑ cbnz  w11, 7dc  
+  0.03   800:   str   x27, [sp, #352]
+  0.12          adrp  x9, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+  0.00          ldr   x9, [x9, #3960]
+  0.03          ldr   x9, [x9]  
+  0.06          cmp   x9, #0x4  
+              ↓ b.hi  1b4c      
+  0.02   818:   ldp   x9, x11, [x27, #16]
+  0.01          strh  wzr, [x0, #50]
+  0.00          stp   x9, x11, [x0, #32]
+  0.01   824:   ldp   x27, x26, [sp, #184]
+  0.01   828:   ldr   x28, [sp, #176]
+  0.00          mov   w25, #0x1                       // #1
+  0.00          mov   w11, wzr  
+  0.01   834:   sub   x10, x10, #0x1
+  0.01        ↑ b     610       
+  0.11   83c:   ldr   x10, [x27, #80]
+  0.11          ldr   x28, [sp, #176]
+  0.11        ↓ cbz   x10, 16e8 
+  0.10          ldr   x19, [x27, #72]
+  0.11          ldp   x27, x26, [sp, #184]
+  0.11          lsl   x23, x10, #4
+  0.02        ↑ b     4c4       
+         858: ↓ b.ne  dcc       
+                ldrb  w10, [x27]
+                ldrb  w11, [x12]
+                sub   w10, w10, w11
+              ↑ cbnz  w10, 744  
+  0.02   86c:   sub   x28, x19, #0x1
+  0.08          stp   x27, x26, [sp, #352]
+  0.10          adrp  x9, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+  0.00          str   x28, [x0, #16]
+  0.01          mov   x21, x24  
+  0.00          ldr   x9, [x9, #3960]
+  0.05          ldr   x9, [x9]  
+  0.08          cmp   x9, #0x5  
+              ↓ b.cs  1f3c      
+  0.02   890:   ldp   x28, x27, [sp, #176]
+  0.00          mov   x24, x21  
+  0.01          ldr   x26, [sp, #360]
+  0.00        ↓ b     9f0       
+  0.07   8a0:   ldr   x26, [x0, #40]
+  0.05          cmp   x9, x26   
+  0.02        ↑ b.cc  6cc       
+  0.15          cmp   x26, #0x1 
+              ↓ b.le  908       
+                cmp   x26, #0x2 
+              ↓ b.ne  adc       
+                ldrh  w10, [x25]
+                ldrh  w11, [x12]
+         8c4:   cmp   w10, w11  
+  0.00   8c8:   cset  w10, ne // ne = any
+  0.00   8cc: ↑ cbnz  w10, 6cc  
+  0.15   8d0:   str   xzr, [x0, #32]
+  0.05          adrp  x9, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+  0.00          stp   x25, x26, [sp, #352]
+  0.00          ldr   x9, [x9, #3960]
+  0.05          ldr   x9, [x9]  
+  0.08          cmp   x9, #0x5  
+  0.00        ↓ b.cc  9f0       
+              ↓ b     1e6c      
+  0.09   8f0:   ldp   x27, x26, [sp, #184]
+  0.07          mov   x10, xzr  
+  0.05          ldr   x28, [sp, #176]
+  0.00          mov   w11, wzr  
+  0.06          mov   w25, #0x1                       // #1
+  0.02        ↑ b     610       
+  0.07   908: ↓ b.ne  fe0       
+  0.14          ldrb  w10, [x25]
+  0.11          ldrb  w11, [x12]
+  0.01          sub   w10, w10, w11
+  0.06        ↑ cbnz  w10, 6cc  
+  0.01        ↑ b     8d0       
+  0.00   920:   ldr   x25, [x27, #40]
+                lsl   x19, x10, #5
+  0.00   928:   ldr   x10, [x25, #8]
+  0.00          cmp   x9, x10   
+  0.02        ↓ b.cc  95c       
+  0.01          ldr   x11, [x25]
+  0.00          cmp   x10, #0x1 
+  0.00        ↓ b.le  96c       
+  0.00          cmp   x10, #0x2 
+  0.00        ↓ b.ne  b9c       
+                ldrh  w11, [x11]
+                ldrh  w13, [x12]
+         950:   cmp   w11, w13  
+  0.00   954:   cset  w11, ne // ne = any
+         958: ↓ cbz   w11, d14  
+  0.03   95c:   subs  x19, x19, #0x20
+  0.00          add   x25, x25, #0x20
+  0.00        ↑ b.eq  790       
+  0.00        ↑ b     928       
+         96c: ↓ b.ne  15d4      
+                ldrb  w11, [x11]
+                ldrb  w13, [x12]
+                sub   w11, w11, w13
+              ↑ b     958       
+  0.00   980:   ldr   x11, [x0, #24]
+  0.05          ldr   x10, [x11, #144]
+  0.03        ↑ cbz   x10, 6f8  
+  0.01          ldr   x20, [x11, #136]
+  0.00          add   x22, x20, x10, lsl #5
+  0.00   994:   ldr   x11, [x20, #8]
+  0.02          cmp   x19, x11  
+              ↓ b.cc  9c8       
+  0.01          ldr   x10, [x20]
+  0.00          cmp   x11, #0x1 
+  0.00        ↓ b.le  9d8       
+                cmp   x11, #0x2 
+              ↓ b.ne  cc8       
+                ldrh  w10, [x10]
+                ldurh w11, [x12, #1]
+         9bc:   cmp   w10, w11  
+         9c0:   cset  w10, ne // ne = any
+  0.00   9c4: ↓ cbz   w10, 9ec  
+  0.02   9c8:   add   x20, x20, #0x20
+  0.00          cmp   x20, x22  
+              ↑ b.eq  6f8       
+              ↑ b     994       
+  0.01   9d8: ↓ b.ne  1654      
+  0.00          ldrb  w10, [x10]
+  0.02          ldurb w11, [x12, #1]
+                sub   w10, w10, w11
+  0.00        ↑ b     9c4       
+  0.00   9ec:   mov   w26, #0x2                       // #2
+  0.03   9f0:   sub   x10, x26, #0x1
+  0.01          ldr   x26, [sp, #192]
+  0.00          mov   w25, #0x1                       // #1
+  0.01          mov   w11, #0x1                       // #1
+              ↑ b     610       
+  0.00   a04:   cmp   x10, #0x3 
+  0.00        ↓ b.ne  a50       
+                ldrh  w11, [x25]
+                ldrh  w13, [x12]
+                ldrb  w14, [x25, #2]
+                ldrb  w15, [x12, #2]
+                cmp   w11, w13  
+                ccmp  w14, w15, #0x0, eq      // eq = none
+                ldr   x15, [sp, #200]
+              ↑ b     56c       
+  0.00   a2c:   cmp   x26, #0x3 
+              ↓ b.ne  a8c       
+                ldrh  w10, [x27]
+  0.00          ldrh  w11, [x12]
+                ldrb  w13, [x27, #2]
+  0.00          ldrb  w14, [x12, #2]
+                cmp   w10, w11  
+  0.00          ccmp  w13, w14, #0x0, eq      // eq = none
+              ↑ b     73c       
+  0.01   a50:   cmp   x10, #0x4 
+              ↓ b.ne  d40       
+  0.01          ldr   w11, [x25]
+  0.01          ldr   w13, [x12]
+  0.00        ↑ b     568       
+         a64:   cmp   x10, #0x3 
+              ↓ b.ne  b00       
+                ldrh  w13, [x11]
+                ldrh  w14, [x12]
+                ldrb  w11, [x11, #2]
+                ldrb  w15, [x12, #2]
+                cmp   w13, w14  
+                ccmp  w11, w15, #0x0, eq      // eq = none
+                ldr   x15, [sp, #200]
+              ↑ b     7d4       
+         a8c:   cmp   x26, #0x4 
+              ↓ b.ne  dcc       
+                ldr   w10, [x27]
+                ldr   w11, [x12]
+              ↑ b     738       
+         aa0:   cmp   x10, #0x3 
+              ↓ b.ne  b14       
+                ldrh  w10, [x11]
+                ldrh  w13, [x12]
+                ldrb  w11, [x11, #2]
+                ldrb  w14, [x12, #2]
+                cmp   w10, w13  
+                ccmp  w11, w14, #0x0, eq      // eq = none
+              ↑ b     4f0       
+         ac4:   adrp  x3, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x3, x3, #0xc60
+                mov   x0, x10   
+                mov   x1, x9    
+                mov   x2, x9    
+              → bl    core::slice::index::slice_index_fail
+         adc:   cmp   x26, #0x3 
+              ↓ b.ne  b28       
+  0.00          ldrh  w10, [x25]
+  0.00          ldrh  w11, [x12]
+  0.00          ldrb  w13, [x25, #2]
+  0.00          ldrb  w14, [x12, #2]
+                cmp   w10, w11  
+  0.00          ccmp  w13, w14, #0x0, eq      // eq = none
+              ↑ b     8c8       
+         b00:   cmp   x10, #0x4 
+              ↓ b.ne  ed0       
+                ldr   w11, [x11]
+                ldr   w13, [x12]
+              ↑ b     7d0       
+         b14:   cmp   x10, #0x4 
+              ↓ b.ne  f58       
+                ldr   w10, [x11]
+                ldr   w11, [x12]
+              ↑ b     4ec       
+         b28:   cmp   x26, #0x4 
+              ↓ b.ne  fe0       
+                ldr   w10, [x25]
+                ldr   w11, [x12]
+              ↑ b     8c4       
+         b3c:   ldr   x25, [x27, #152]
+                lsl   x19, x10, #5
+         b44:   ldr   x10, [x25, #8]
+  0.00          cmp   x9, x10   
+              ↓ b.cc  b78       
+                ldr   x11, [x25]
+                cmp   x10, #0x1 
+              ↓ b.le  b88       
+                cmp   x10, #0x2 
+              ↓ b.ne  d9c       
+                ldrh  w11, [x11]
+                ldrh  w13, [x12]
+         b6c:   cmp   w11, w13  
+         b70:   cset  w11, ne // ne = any
+         b74: ↓ cbz   w11, 139c 
+  0.00   b78:   subs  x19, x19, #0x20
+                add   x25, x25, #0x20
+              ↑ b.eq  798       
+              ↑ b     b44       
+         b88: ↓ b.ne  1a58      
+                ldrb  w11, [x11]
+                ldrb  w13, [x12]
+                sub   w11, w11, w13
+              ↑ b     b74       
+  0.00   b9c:   cmp   x10, #0x3 
+              ↓ b.ne  cec       
+  0.00          ldrh  w13, [x11]
+  0.02          ldrh  w14, [x12]
+  0.00          ldrb  w11, [x11, #2]
+  0.01          ldrb  w15, [x12, #2]
+  0.00          cmp   w13, w14  
+  0.00          ccmp  w11, w15, #0x0, eq      // eq = none
+  0.00          ldr   x15, [sp, #200]
+  0.00        ↑ b     954       
+         bc4:   ldr   x10, [sp, #168]
+                cmp   x10, #0x2 
+              ↓ b.le  1170      
+                ldp   x19, x14, [sp, #176]
+                mov   x10, xzr  
+                mov   w20, #0x1                       // #1
+         bdc:   ldrb  w11, [x14, x10]
+                lsl   x13, x20, x11
+                cmp   w11, #0x20
+                and   x11, x13, x23
+                ccmp  x11, #0x0, #0x4, ls     // ls = plast
+              ↓ b.eq  c04       
+                add   x10, x10, #0x1
+                cmp   x19, x10  
+              ↑ b.ne  bdc       
+              ↓ b     c30       
+         c04:   sub   x11, x19, x10
+                cmp   x11, #0x3 
+              ↓ b.cc  c30       
+                add   x10, x14, x10
+                mov   w13, #0x2f2f                    // #12079
+                ldrh  w11, [x10]
+  0.00          ldrb  w10, [x10, #2]
+                cmp   w11, w13  
+                mov   w11, #0x2f                      // #47
+                ccmp  w10, w11, #0x0, eq      // eq = none
+              ↓ b.eq  e64       
+  0.00   c30:   mov   w14, #0x1                       // #1
+                mov   x10, xzr  
+         c38:   ldr   x11, [sp, #184]
+                ldrb  w11, [x11, x10]
+                lsl   x13, x14, x11
+                cmp   w11, #0x20
+                and   x11, x13, x23
+                ccmp  x11, #0x0, #0x4, ls     // ls = plast
+              ↓ b.eq  c68       
+  0.00          ldr   x11, [sp, #176]
+                add   x10, x10, #0x1
+                cmp   x11, x10  
+              ↑ b.ne  c38       
+              ↑ b     758       
+         c68:   ldr   x11, [sp, #176]
+                sub   x11, x11, x10
+                cmp   x11, #0x3 
+              ↑ b.cc  758       
+                ldr   x11, [sp, #184]
+                mov   w13, #0x2f2f                    // #12079
+                add   x10, x11, x10
+                ldrh  w11, [x10]
+                ldrb  w10, [x10, #2]
+                cmp   w11, w13  
+                mov   w11, #0x21                      // #33
+                ccmp  w10, w11, #0x0, eq      // eq = none
+              ↑ b.ne  758       
+                adrp  x19, anon.a5e93ca1578736938ff05783c35ee6b8.1526.llvm.2006798978864942286+0xa56
+                add   x19, x19, #0xfd9
+                stp   x17, x30, [sp, #88]
+              ↓ b     e70       
+  0.00   cac:   str   x19, [sp, #352]
+  0.00          adrp  x9, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+                ldr   x9, [x9, #3960]
+  0.00          ldr   x9, [x9]  
+                cmp   x9, #0x4  
+              ↑ b.ls  418       
+              ↑ b     394       
+         cc8:   cmp   x11, #0x3 
+              ↓ b.ne  d00       
+                ldrh  w11, [x10]
+                ldurh w13, [x12, #1]
+                ldrb  w10, [x10, #2]
+                ldurb w14, [x12, #3]
+                cmp   w11, w13  
+                ccmp  w10, w14, #0x0, eq      // eq = none
+              ↑ b     9c0       
+         cec:   cmp   x10, #0x4 
+              ↓ b.ne  15d4      
+                ldr   w11, [x11]
+                ldr   w13, [x12]
+              ↑ b     950       
+         d00:   cmp   x11, #0x4 
+              ↓ b.ne  1654      
+                ldr   w10, [x10]
+                ldur  w11, [x12, #1]
+              ↑ b     9bc       
+  0.00   d14:   str   x25, [sp, #352]
+                adrp  x9, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+                ldr   x9, [x9, #3960]
+                ldr   x9, [x9]  
+                cmp   x9, #0x4  
+              ↓ b.hi  2100      
+         d2c:   ldp   x9, x11, [x25, #16]
+                stp   x9, x11, [x0, #32]
+                mov   w9, #0x1                        // #1
+                strh  w9, [x0, #50]
+              ↑ b     824       
+         d40:   stp   x0, x2, [sp, #136]
+                mov   x0, x25   
+                mov   x2, x10   
+                stp   x8, x1, [sp, #152]
+                mov   x1, x12   
+                stp   x12, x9, [sp, #56]
+                stp   x5, x6, [sp, #72]
+                stp   x3, x16, [sp, #104]
+                stp   x10, x4, [sp, #40]
+                stp   x17, x30, [sp, #88]
+                stp   x7, x18, [sp, #120]
+              → bl    bcmp@plt  
+                ldp   x17, x30, [sp, #88]
+                mov   w11, w0   
+                ldp   x7, x18, [sp, #120]
+                ldr   x15, [sp, #200]
+                ldp   x5, x6, [sp, #72]
+                ldp   x3, x16, [sp, #104]
+                ldp   x10, x4, [sp, #40]
+                ldp   x12, x9, [sp, #56]
+                ldp   x8, x1, [sp, #152]
+                ldp   x0, x2, [sp, #136]
+              ↑ b     570       
+         d9c:   mov   x13, x10  
+  0.00          cmp   x10, #0x3 
+              ↓ b.ne  e48       
+                ldrh  w10, [x11]
+                ldrh  w14, [x12]
+                ldrb  w11, [x11, #2]
+  0.00          ldrb  w15, [x12, #2]
+                cmp   w10, w14  
+                mov   x10, x13  
+                ccmp  w11, w15, #0x0, eq      // eq = none
+                ldr   x15, [sp, #200]
+              ↑ b     b70       
+         dcc:   stp   x0, x2, [sp, #136]
+                mov   x0, x27   
+                mov   x2, x26   
+                stp   x8, x1, [sp, #152]
+                mov   x1, x12   
+                mov   x22, x5   
+                stp   x12, x9, [sp, #56]
+                mov   x23, x4   
+                mov   x20, x17  
+                stp   x3, x16, [sp, #104]
+                mov   x28, x30  
+                stp   x7, x18, [sp, #120]
+                str   x24, [sp, #72]
+                mov   x24, x6   
+              → bl    bcmp@plt  
+                ldp   x7, x18, [sp, #120]
+                mov   x6, x24   
+                ldp   x9, x24, [sp, #64]
+                mov   w10, w0   
+                ldp   x3, x16, [sp, #104]
+                mov   x4, x23   
+                ldp   x8, x1, [sp, #152]
+                mov   x23, #0x3e00                    // #15872
+                ldp   x0, x2, [sp, #136]
+                mov   x30, x28  
+                ldr   x15, [sp, #200]
+                ldr   x12, [sp, #56]
+                mov   x17, x20  
+                movk  x23, #0x1, lsl #32
+                mov   x5, x22   
+              ↑ b     740       
+         e48:   ldr   x15, [sp, #200]
+                mov   x10, x13  
+                cmp   x13, #0x4 
+              ↓ b.ne  1a58      
+                ldr   w11, [x11]
+  0.00          ldr   w13, [x12]
+              ↑ b     b6c       
+         e64:   stp   x17, x30, [sp, #88]
+                adrp  x19, anon.a5e93ca1578736938ff05783c35ee6b8.1526.llvm.2006798978864942286+0xa56
+                add   x19, x19, #0xfd6
+         e70:   stp   x7, x18, [sp, #120]
+                stp   x5, x6, [sp, #72]
+                str   x16, [sp, #112]
+                stp   x8, x1, [sp, #152]
+                mov   w8, #0xa                        // #10
+                ldr   x1, [sp, #160]
+                add   x0, sp, #0x190
+                strb  w8, [sp, #416]
+                mov   w8, #0x1                        // #1
+                mov   x26, x2   
+                stp   xzr, x8, [x29, #-112]
+                sub   x8, x29, #0x50
+                stp   x3, x2, [sp, #400]
+                stur  xzr, [x29, #-96]
+              → bl    _RNvMs0_NtCsasJMnK1s4Xg_13grep_searcher5linesNtB5_8LineStep4next
+                ldur  w8, [x29, #-80]
+                cmp   w8, #0x1  
+              ↓ b.ne  21c4      
+                mov   x23, #0x3e00                    // #15872
+                neg   x20, x26  
+                sub   x21, x26, #0x1
+                mov   w22, #0x1                       // #1
+                movk  x23, #0x1, lsl #32
+              ↓ b     2adc      
+         ed0:   stp   x0, x2, [sp, #136]
+                mov   x0, x11   
+                mov   x2, x10   
+                stp   x8, x1, [sp, #152]
+                mov   x1, x12   
+                mov   x25, x12  
+                str   x9, [sp, #64]
+                mov   x23, x5   
+                mov   x21, x24  
+                stp   x30, x3, [sp, #96]
+                mov   x24, x4   
+                mov   x20, x16  
+                str   x10, [sp, #40]
+                mov   x22, x18  
+                mov   x28, x7   
+                stp   x6, x17, [sp, #80]
+              → bl    bcmp@plt  
+                ldp   x17, x30, [sp, #88]
+                mov   w11, w0   
+                ldp   x8, x1, [sp, #152]
+                mov   x7, x28   
+                ldp   x0, x2, [sp, #136]
+                mov   x18, x22  
+                ldr   x15, [sp, #200]
+                ldr   x6, [sp, #80]
+                mov   x16, x20  
+                ldr   x10, [sp, #40]
+                ldr   x9, [sp, #64]
+                mov   x12, x25  
+                ldr   x3, [sp, #104]
+                mov   x4, x24   
+                mov   x24, x21  
+                mov   x5, x23   
+              ↑ b     7d8       
+         f58:   stp   x0, x2, [sp, #136]
+                mov   x0, x11   
+                mov   x2, x10   
+                stp   x8, x1, [sp, #152]
+                mov   x1, x12   
+                mov   x25, x12  
+                str   x9, [sp, #64]
+                mov   x20, x5   
+                mov   x28, x3   
+                mov   x22, x4   
+                stp   x16, x7, [sp, #112]
+                mov   x26, x17  
+                str   x18, [sp, #128]
+                mov   x24, x6   
+                mov   x27, x30  
+              → bl    bcmp@plt  
+                mov   x30, x27  
+                ldp   x7, x18, [sp, #120]
+                mov   x17, x26  
+                ldp   x26, x15, [sp, #192]
+                mov   x3, x28   
+                ldp   x28, x27, [sp, #176]
+                ldp   x8, x1, [sp, #152]
+                mov   w10, w0   
+                ldp   x0, x2, [sp, #136]
+                mov   x6, x24   
+                ldr   x16, [sp, #112]
+                ldr   x9, [sp, #64]
+                mov   x24, x21  
+                mov   x12, x25  
+                mov   w25, #0x1                       // #1
+                mov   x4, x22   
+                mov   x5, x20   
+              ↑ b     4f4       
+         fe0:   stp   x0, x2, [sp, #136]
+                mov   x0, x25   
+                mov   x2, x26   
+                stp   x8, x1, [sp, #152]
+                mov   x1, x12   
+                mov   x27, x12  
+                stp   x9, x24, [sp, #64]
+                mov   x19, x5   
+                mov   x28, x3   
+                mov   x20, x4   
+                stp   x16, x7, [sp, #112]
+                mov   x23, x17  
+                str   x18, [sp, #128]
+                mov   x22, x6   
+                mov   x24, x30  
+              → bl    bcmp@plt  
+                mov   x30, x24  
+                ldp   x9, x24, [sp, #64]
+                ldp   x7, x18, [sp, #120]
+                mov   x12, x27  
+                mov   x3, x28   
+                ldp   x28, x27, [sp, #176]
+                ldp   x8, x1, [sp, #152]
+                mov   w10, w0   
+                ldp   x0, x2, [sp, #136]
+                mov   x17, x23  
+                ldr   x15, [sp, #200]
+                mov   x23, #0x3e00                    // #15872
+                ldr   x16, [sp, #112]
+                mov   x6, x22   
+                movk  x23, #0x1, lsl #32
+                mov   x4, x20   
+                mov   x5, x19   
+              ↑ b     8cc       
+        1068:   ldrb  w9, [x27, #170]
+                cmp   w9, #0x1  
+              ↑ b.eq  5ac       
+              ↑ cbz   x19, 5ec  
+                mov   x27, x11  
+                mov   x22, x12  
+                lsl   x19, x19, #5
+                add   x20, x28, #0x10
+        1088:   ldur  x9, [x20, #-8]
+                cmp   x9, x10   
+              ↓ b.ne  1160      
+                ldur  x9, [x20, #-16]
+                stp   x0, x2, [sp, #136]
+                mov   x2, x10   
+                str   x1, [sp, #160]
+                mov   x1, x25   
+                mov   x28, x8   
+                mov   x0, x9    
+                mov   x24, x5   
+                stp   x3, x16, [sp, #104]
+                mov   x23, x4   
+                str   x10, [sp, #40]
+                stp   x6, x17, [sp, #80]
+                stp   x7, x18, [sp, #120]
+                str   x30, [sp, #96]
+              → bl    bcmp@plt  
+                ldp   x17, x30, [sp, #88]
+                mov   w9, w0    
+                ldp   x7, x18, [sp, #120]
+                mov   x4, x23   
+                ldp   x3, x16, [sp, #104]
+                mov   x5, x24   
+                ldp   x0, x2, [sp, #136]
+                mov   x8, x28   
+                ldr   x15, [sp, #200]
+                ldr   x6, [sp, #80]
+                ldr   x10, [sp, #40]
+                ldr   x1, [sp, #160]
+              ↓ cbnz  w9, 1160  
+                ldr   x9, [x20, #8]
+                mov   x11, x22  
+                cmp   x9, x22   
+              ↓ b.ne  1160      
+                ldr   x0, [x20] 
+                mov   x1, x27   
+                mov   x2, x11   
+              → bl    bcmp@plt  
+                ldp   x17, x30, [sp, #88]
+                mov   w9, w0    
+                ldp   x7, x18, [sp, #120]
+                mov   x11, x27  
+                ldp   x3, x16, [sp, #104]
+                mov   x12, x22  
+                ldp   x0, x2, [sp, #136]
+                mov   x4, x23   
+                ldr   x15, [sp, #200]
+                ldr   x6, [sp, #80]
+                mov   x5, x24   
+                ldr   x10, [sp, #40]
+                ldr   x1, [sp, #160]
+                mov   x8, x28   
+              ↑ cbz   w9, 5ac   
+        1160:   subs  x19, x19, #0x20
+                add   x20, x20, #0x20
+              ↑ b.eq  5ec       
+              ↑ b     1088      
+        1170:   mov   x28, x24  
+                mov   x27, x12  
+                mov   x26, x9   
+                mov   x25, x1   
+                stp   x17, x30, [sp, #88]
+                stp   x7, x18, [sp, #120]
+                stp   x5, x6, [sp, #72]
+                stp   x3, x16, [sp, #104]
+                str   x4, [sp, #48]
+                stp   x0, x2, [sp, #136]
+                str   x8, [sp, #152]
+              ↓ b.ne  1430      
+                ldr   x9, [sp, #144]
+                ldr   x8, [sp, #48]
+                cmp   x8, x9    
+              ↓ b.hi  1adc      
+                ldp   x3, x16, [sp, #104]
+                mov   x1, x25   
+                ldr   x4, [sp, #48]
+                ldp   x2, x8, [sp, #144]
+                ldp   x5, x6, [sp, #72]
+                mov   x9, x26   
+                ldp   x18, x0, [sp, #128]
+                sub   x10, x4, x3
+                ldp   x17, x30, [sp, #88]
+                cmp   x10, #0x3 
+                ldr   x7, [sp, #120]
+                mov   x12, x27  
+                mov   x24, x28  
+                ldr   x15, [sp, #200]
+              ↑ b.cc  758       
+              ↓ b.eq  1988      
+                mov   w11, #0x6060                    // #24672
+                mov   w13, #0x60                      // #96
+                mov   x14, x27  
+        11fc:   ldp   x2, x8, [sp, #144]
+                cmp   x10, #0x3 
+                ldp   x5, x6, [sp, #72]
+                mov   x1, x25   
+                ldp   x3, x16, [sp, #104]
+                mov   x9, x26   
+                ldp   x18, x0, [sp, #128]
+                mov   x12, x27  
+                ldp   x17, x30, [sp, #88]
+                mov   x24, x28  
+                ldr   x4, [sp, #48]
+                ldr   x7, [sp, #120]
+                ldr   x15, [sp, #200]
+              ↑ b.cc  758       
+                ldrh  w8, [x14] 
+                ldrb  w9, [x14, #2]
+                add   x14, x14, #0x1
+                sub   x10, x10, #0x1
+                cmp   w8, w11   
+                ccmp  w9, w13, #0x0, eq       // eq = none
+              ↑ b.ne  11fc      
+                ldp   x2, x8, [sp, #144]
+                mov   x1, x25   
+                ldp   x5, x6, [sp, #72]
+                mov   x9, x26   
+                ldp   x3, x16, [sp, #104]
+                mov   x12, x27  
+                ldp   x18, x0, [sp, #128]
+                mov   x24, x28  
+                ldp   x17, x30, [sp, #88]
+                ldr   x4, [sp, #48]
+                ldr   x7, [sp, #120]
+                ldr   x15, [sp, #200]
+        1280: ↑ cbz   x16, 758  
+                cmp   x17, #0x1 
+              ↓ b.ne  19d8      
+                mov   x10, xzr  
+        1290:   mov   w8, #0x18                       // #24
+                ldp   x3, x16, [sp, #104]
+                madd  x8, x10, x8, x16
+                ldp   x5, x6, [sp, #72]
+                ldp   x18, x0, [sp, #128]
+                mov   x1, x25   
+                ldp   x17, x30, [sp, #88]
+                mov   x9, x26   
+                ldr   x4, [sp, #48]
+                ldr   x7, [sp, #120]
+                mov   x12, x27  
+                ldr   x15, [sp, #200]
+                mov   x24, x28  
+                ldr   x8, [x8, #16]
+                cmp   x8, x3    
+                ldp   x2, x8, [sp, #144]
+              ↑ b.ne  758       
+                mov   w11, #0x18                      // #24
+                madd  x22, x10, x11, x16
+                ldr   x10, [x22, #8]
+                str   x10, [sp, #32]
+                add   x10, x10, x3
+                cmp   x10, x4   
+              ↑ b.hi  758       
+                adrp  x8, __dso_handle
+                add   x8, x8, #0xc98
+                mov   x20, #0x3e00                    // #15872
+                ldar  x8, [x8]  
+                mov   x23, x10  
+                movk  x20, #0x1, lsl #32
+                cmp   x8, #0x2  
+              ↓ b.ne  1a44      
+        1310:   ldr   x8, [sp, #144]
+                subs  x4, x8, x23
+              ↓ b.cc  1af4      
+                adrp  x8, __dso_handle
+                add   x8, x8, #0xc78
+                add   x3, x25, x23
+                ldp   x1, x2, [x8]
+                add   x0, sp, #0x140
+                str   x3, [sp, #40]
+              → bl    _RNvMs4_NtNtCs8tSeObk9m7V_5regex5regex5bytesNtB5_5Regex7find_at
+                ldr   x8, [sp, #320]
+                str   x8, [sp, #24]
+              ↓ cbz   x8, 21cc  
+                adrp  x8, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+                ldr   x8, [x8, #3960]
+                ldr   x8, [x8]  
+                ldp   x10, x9, [sp, #336]
+                cmp   x8, #0x4  
+                stp   x9, x10, [sp]
+              ↓ b.hi  21d8      
+        1360:   ldr   x1, [x22, #8]
+              ↓ cbz   x1, 1b38  
+                ldr   x8, [x22] 
+                mov   x0, xzr   
+        1370:   ldrb  w9, [x8, x0]
+                lsl   x10, x21, x9
+                cmp   w9, #0x20 
+                and   x9, x10, x20
+                ccmp  x9, #0x0, #0x4, ls      // ls = plast
+              ↓ b.eq  16f0      
+                add   x0, x0, #0x1
+                cmp   x1, x0    
+              ↑ b.ne  1370      
+                mov   x1, xzr   
+              ↓ b     1b38      
+        139c:   stp   x17, x30, [sp, #88]
+                mov   x26, x8   
+                adrp  x8, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+                stp   x7, x18, [sp, #120]
+                mov   x21, x24  
+                mov   x28, x16  
+                str   x6, [sp, #80]
+                mov   x24, x4   
+                mov   x27, x0   
+                str   x25, [sp, #352]
+                mov   x23, x3   
+                mov   x19, x1   
+                ldr   x8, [x8, #3960]
+                mov   x20, x2   
+                mov   x22, x5   
+                ldr   x8, [x8]  
+                cmp   x8, #0x4  
+              ↓ b.hi  2284      
+        13e4:   ldp   x8, x9, [x25, #16]
+                mov   x0, x27   
+                ldp   x6, x17, [sp, #80]
+                mov   x5, x22   
+                ldp   x7, x18, [sp, #120]
+                mov   x2, x20   
+                stp   x8, x9, [x27, #32]
+                mov   w8, #0x100                      // #256
+                ldr   x30, [sp, #96]
+                strh  w8, [x27, #50]
+                mov   x8, x26   
+                ldr   x15, [sp, #200]
+                ldp   x27, x26, [sp, #184]
+                mov   x1, x19   
+                mov   x3, x23   
+                mov   x4, x24   
+                mov   x16, x28  
+                mov   x24, x21  
+              ↑ b     828       
+        1430:   ldr   x8, [sp, #168]
+              ↓ cbnz  x8, 22d8  
+                add   x9, sp, #0xd8
+                ldr   x1, [sp, #104]
+                ldr   x2, [sp, #48]
+                sub   x8, x29, #0x70
+                add   x0, x9, #0x8
+              → bl    _RNvMs0_NtNtCsf67V95n9PEl_5tokei8language9embeddingNtB5_8HtmlLike21start_script_in_range
+                ldurb w8, [x29, #-88]
+                cmp   w8, #0x2  
+              ↓ b.eq  2544      
+              ↓ tbnz  w8, #0, 1b04
+                ldp   x20, x19, [x29, #-112]
+                mov   w8, #0x18                       // #24
+                cmp   x20, x19  
+                csel  x23, xzr, x8, eq        // eq = none
+              ↓ b.eq  1b04      
+                ldp   x9, x8, [x20, #8]
+                ldur  x22, [x29, #-96]
+                add   x21, x9, x8
+                cmp   x21, x22  
+              ↓ b.hi  1b04      
+                adrp  x8, __dso_handle
+                add   x8, x8, #0xbd8
+                ldar  x8, [x8]  
+                cmp   x8, #0x2  
+              ↓ b.ne  16d4      
+        149c:   ldr   x8, [sp, #144]
+                subs  x4, x8, x21
+              ↓ b.cc  1b10      
+                adrp  x8, __dso_handle
+                add   x8, x8, #0xbb8
+                sub   x0, x29, #0x98
+                ldp   x1, x2, [x8]
+                add   x3, x25, x21
+              → bl    _RNvMs4_NtNtCs8tSeObk9m7V_5regex5regex5bytesNtB5_5Regex7find_at
+                ldur  x8, [x29, #-152]
+              ↓ cbz   x8, 287c  
+                add   x8, x20, x23
+                ldur  x23, [x29, #-136]
+                cmp   x8, x19   
+              ↓ b.eq  265c      
+                ldp   x1, x9, [x8, #8]
+                add   x9, x1, x9
+                cmp   x9, x22   
+              ↓ b.hi  265c      
+                ldr   x0, [x8]  
+              → bl    _RNvXs_NtNtCsf67V95n9PEl_5tokei5utils3extShNtB4_8SliceExt4trim
+                sub   x8, x29, #0x98
+              → bl    alloc::string::String::from_utf8_lossy
+                ldp   x19, x1, [x29, #-144]
+                mov   x0, x19   
+              → bl    _RNvMs0_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB5_12LanguageType9from_mime
+                ldur  x8, [x29, #-152]
+                mov   x9, #0x8000000000000000         // #-9223372036854775808
+                mov   w20, w0   
+                cmp   x8, x9    
+              ↓ b.ne  2664      
+        1518:   and   w8, w20, #0xffff
+                mov   w9, #0x90                       // #144
+                cmp   w8, #0x14d
+                csel  w19, w9, w8, eq // eq = none
+        1528:   add   x20, x23, x21
+                cmp   x20, x21  
+              ↓ b.cc  1b1c      
+                ldr   x8, [sp, #144]
+                cmp   x20, x8   
+              ↓ b.hi  1b1c      
+        1540:   add   x0, x25, x21
+                mov   x1, x23   
+              → bl    _RNvXs_NtNtCsf67V95n9PEl_5tokei5utils3extShNtB4_8SliceExt4trim
+              ↓ cbz   x1, 287c  
+                add   x0, x25, x21
+                mov   x1, x23   
+              → bl    _RNvXs_NtNtCsf67V95n9PEl_5tokei5utils3extShNtB4_8SliceExt38trim_first_and_last_line_of_whitespace
+                mov   x2, x0    
+                mov   x3, x1    
+                add   x8, sp, #0x110
+                mov   x1, x2    
+                mov   x2, x3    
+                ldr   x3, [sp, #72]
+                mov   w0, w19   
+              → bl    _RINvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB5_12LanguageType16parse_from_sliceRShEB9_
+                ldp   q0, q1, [sp, #272]
+                mov   w9, #0x14d                      // #333
+                ldr   q2, [sp, #304]
+                ldr   x8, [sp, #152]
+                orr   w9, w9, w19, lsl #16
+                stp   q0, q1, [x8]
+                str   q2, [x8, #32]
+                str   x20, [x8, #48]
+                str   w9, [x8, #56]
+        15a0:   ldr   x8, [sp, #112]
+              ↓ cbz   x8, 15b8  
+                ldr   x8, [sp, #88]
+              ↓ cbz   x8, 15b8  
+                ldr   x0, [sp, #112]
+              → bl    free@plt  
+        15b8:   ldr   x8, [sp, #128]
+              ↓ cbnz  x8, 2674  
+        15c0:   ldr   x0, [sp, #80]
+                ldr   x8, [sp, #96]
+              ↑ cbz   x0, 43c   
+              ↑ cbnz  x8, 470   
+              ↑ b     43c       
+        15d4:   stp   x0, x2, [sp, #136]
+                mov   x0, x11   
+                mov   x2, x10   
+                stp   x8, x1, [sp, #152]
+                mov   x1, x12   
+                mov   x23, x5   
+                stp   x12, x9, [sp, #56]
+                mov   x21, x24  
+                mov   x24, x4   
+                stp   x30, x3, [sp, #96]
+                mov   x20, x16  
+                mov   x22, x18  
+                str   x10, [sp, #40]
+                mov   x28, x7   
+                stp   x6, x17, [sp, #80]
+              → bl    bcmp@plt  
+                ldp   x17, x30, [sp, #88]
+                mov   w11, w0   
+                ldp   x12, x9, [sp, #56]
+                mov   x7, x28   
+                ldp   x8, x1, [sp, #152]
+                mov   x18, x22  
+                ldp   x0, x2, [sp, #136]
+                mov   x16, x20  
+                ldr   x15, [sp, #200]
+                ldr   x6, [sp, #80]
+                mov   x4, x24   
+                ldr   x10, [sp, #40]
+                ldr   x3, [sp, #104]
+                mov   x24, x21  
+                mov   x5, x23   
+              ↑ b     958       
+        1654:   stp   x8, x1, [sp, #152]
+                add   x1, x12, #0x1
+                mov   x27, x5   
+                stp   x0, x2, [sp, #136]
+                mov   x0, x10   
+                mov   x2, x11   
+                stp   x9, x24, [sp, #64]
+                mov   x24, x12  
+                mov   x28, x4   
+                stp   x3, x16, [sp, #104]
+                mov   x23, x17  
+                mov   x26, x6   
+                stp   x7, x18, [sp, #120]
+                str   x30, [sp, #96]
+              → bl    bcmp@plt  
+                ldp   x30, x3, [sp, #96]
+                mov   x12, x24  
+                ldp   x7, x18, [sp, #120]
+                mov   x4, x28   
+                ldp   x9, x24, [sp, #64]
+                mov   x5, x27   
+                ldp   x8, x1, [sp, #152]
+                mov   w10, w0   
+                ldp   x28, x27, [sp, #176]
+                mov   x17, x23  
+                ldp   x0, x2, [sp, #136]
+                mov   x23, #0x3e00                    // #15872
+                ldr   x15, [sp, #200]
+                ldr   x16, [sp, #112]
+                mov   x6, x26   
+                movk  x23, #0x1, lsl #32
+              ↑ b     9c4       
+        16d4:   adrp  x0, __dso_handle
+                add   x0, x0, #0xbb8
+                mov   x1, x0    
+              → bl    <once_cell::imp::OnceCell<regex::regex::bytes::Regex
+              ↑ b     149c      
+  0.00  16e8:   ldp   x27, x26, [sp, #184]
+  0.00        ↑ b     60c       
+        16f0:   mov   x11, xzr  
+                mov   x9, xzr   
+                sub   x10, x1, #0x1
+                sub   x12, x8, #0x1
+        1700:   ldrb  w13, [x12, x1]
+                lsl   x14, x21, x13
+                cmp   w13, #0x20
+                and   x13, x14, x20
+                ccmp  x13, #0x0, #0x4, ls     // ls = plast
+              ↓ b.eq  1734      
+                add   x11, x11, #0x1
+                sub   x12, x12, #0x1
+                sub   x9, x9, #0x1
+                cmp   x1, x11   
+                sub   x10, x10, #0x1
+              ↑ b.ne  1700      
+              ↓ b     18e8      
+        1734:   cmp   x0, x10   
+                csel  x11, x0, x10, cc        // cc = lo, ul, last
+                sub   x11, x9, x11
+                add   x11, x1, x11
+                sub   x11, x11, #0x1
+                cmp   x11, #0x2 
+              ↓ b.cc  1b28      
+                cmp   x0, x10   
+                add   x8, x8, x0
+                mov   w20, wzr  
+                csel  x10, x0, x10, cc        // cc = lo, ul, last
+                add   x22, x8, #0x3
+                sub   x9, x9, x10
+                add   x9, x1, x9
+                sub   x19, x9, #0x3
+        1770: ↓ tbnz  w20, #0, 287c
+                mov   x0, x22   
+                mov   x1, xzr   
+              ↓ cbz   x19, 2084 
+        1780:   ldrb  w8, [x0, x1]
+                cmp   w8, #0x2c 
+              ↓ b.eq  2688      
+                add   x1, x1, #0x1
+                cmp   x19, x1   
+              ↑ b.ne  1780      
+                mov   w20, #0x1                       // #1
+                mov   x22, x0   
+                mov   x1, x19   
+        17a4:   sub   x8, x29, #0x98
+              → bl    alloc::string::String::from_utf8_lossy
+                ldp   x0, x1, [x29, #-144]
+                sub   x8, x29, #0x30
+                mov   x21, x0   
+              → bl    _RNvXs1_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB5_12LanguageTypeNtNtNtCs1PSvWdNe04r_4core3str6traits7FromStr8from_str
+                ldurh w9, [x29, #-40]
+                ldur  x8, [x29, #-152]
+                ldur  x24, [x29, #-48]
+                str   w9, [sp, #20]
+                mov   x9, #0x8000000000000000         // #-9223372036854775808
+                cmp   x8, x9    
+              ↓ b.ne  26a0      
+        17d8: ↑ cbnz  x24, 1770 
+                ldr   w8, [sp, #20]
+                sturh w8, [x29, #-112]
+                adrp  x8, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+                ldr   x8, [x8, #3960]
+                ldr   x9, [x8]  
+                ldr   x10, [sp, #24]
+                ldr   x11, [sp, #144]
+                cmp   x10, #0x0 
+                ldp   x10, x8, [sp]
+                add   x8, x8, x23
+                csel  x25, x11, x8, eq        // eq = none
+                add   x10, x10, x23
+                csel  x8, x11, x10, eq        // eq = none
+                cmp   x9, #0x4  
+                str   x8, [sp, #208]
+              ↓ b.hi  26b0      
+        181c:   cmp   x25, x23  
+              ↓ b.cc  274c      
+                ldr   x8, [sp, #144]
+                cmp   x25, x8   
+              ↓ b.hi  274c      
+                subs  x1, x25, x23
+              ↓ b.eq  1888      
+                ldp   x9, x8, [sp, #184]
+                mov   x0, xzr   
+                ldr   x10, [sp, #32]
+                add   x8, x25, x8
+                add   x9, x9, x10
+                sub   x8, x8, x10
+                mov   w10, #0x1                       // #1
+                str   x10, [sp, #40]
+                mov   x10, #0x3e00                    // #15872
+                movk  x10, #0x1, lsl #32
+        1860:   ldrb  w11, [x9, x0]
+                mov   w12, #0x1                       // #1
+                lsl   x12, x12, x11
+                cmp   w11, #0x20
+                and   x11, x12, x10
+                ccmp  x11, #0x0, #0x4, ls     // ls = plast
+              ↓ b.eq  1890      
+                add   x0, x0, #0x1
+                cmp   x8, x0    
+              ↑ b.ne  1860      
+        1888:   mov   x2, xzr   
+              ↓ b     191c      
+        1890:   ldp   x8, x10, [sp, #192]
+                mov   x12, #0x3e00                    // #15872
+                ldr   x11, [sp, #32]
+                movk  x12, #0x1, lsl #32
+                add   x9, x25, x10
+                ldr   x10, [sp, #104]
+                sub   x8, x8, x11
+                sub   x9, x9, x11
+                add   x10, x11, x10
+                mov   w11, #0x1                       // #1
+        18b8:   ldrb  w13, [x28, x25]
+                lsl   x14, x11, x13
+                cmp   w13, #0x20
+                and   x13, x14, x12
+                ccmp  x13, #0x0, #0x4, ls     // ls = plast
+              ↓ b.eq  18f8      
+                add   x10, x10, #0x1
+                sub   x28, x28, #0x1
+                sub   x8, x8, #0x1
+                cmp   x25, x10  
+                sub   x9, x9, #0x1
+              ↑ b.ne  18b8      
+        18e8:   adrp  x3, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x3, x3, #0xc60
+                mov   x2, x1    
+              → bl    core::slice::index::slice_index_fail
+        18f8:   cmp   x0, x9    
+                ldr   x10, [sp, #32]
+                csel  x9, x0, x9, cc  // cc = lo, ul, last
+                sub   x8, x8, x9
+                ldr   x9, [sp, #184]
+                add   x2, x25, x8
+                add   x9, x9, x10
+                add   x8, x9, x0
+                str   x8, [sp, #40]
+        191c:   ldr   w19, [sp, #20]
+                ldr   x1, [sp, #40]
+                add   x8, sp, #0x160
+                ldr   x3, [sp, #72]
+                mov   w0, w19   
+              → bl    _RINvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB5_12LanguageType16parse_from_sliceRShEB9_
+                add   x8, sp, #0x160
+                ldp   q0, q1, [x8]
+                ldr   q2, [x8, #32]
+                ldr   x8, [sp, #24]
+                str   q2, [sp, #304]
+                cmp   x8, #0x0  
+                mov   w8, #0x10000                    // #65536
+                stp   q0, q1, [sp, #272]
+                csel  w8, wzr, w8, eq // eq = none
+                orr   w8, w8, w19
+              ↓ b     29e0      
+        1960:   adrp  x8, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x8, x8, #0x7a0
+                mov   x0, x3    
+                mov   x1, x2    
+                mov   x3, x8    
+              → bl    core::slice::index::slice_index_fail
+        1978:   add   x10, x22, x10
+                mov   x24, x22  
+                mov   x22, x10  
+              ↑ b     53c       
+        1988:   ldrh  w8, [x27] 
+                ldrb  w9, [x27, #2]
+                mov   w10, #0x6060                    // #24672
+                ldp   x5, x6, [sp, #72]
+                mov   x12, x27  
+                eor   w8, w8, w10
+                eor   w9, w9, #0x60
+                ldr   x4, [sp, #48]
+                orr   w10, w8, w9
+                ldp   x2, x8, [sp, #144]
+                ldp   x3, x16, [sp, #104]
+                ldr   x7, [sp, #120]
+                ldp   x18, x0, [sp, #128]
+                mov   x1, x25   
+                ldp   x17, x30, [sp, #88]
+                mov   x9, x26   
+                ldr   x15, [sp, #200]
+                mov   x24, x28  
+              ↑ cbnz  w10, 758  
+              ↑ b     1280      
+        19d8:   ldp   x2, x8, [sp, #144]
+                mov   x1, x25   
+                ldp   x5, x6, [sp, #72]
+                mov   x9, x26   
+                ldp   x3, x16, [sp, #104]
+                mov   x12, x27  
+                ldp   x18, x0, [sp, #128]
+                mov   x24, x28  
+                ldp   x17, x30, [sp, #88]
+                ldr   x4, [sp, #48]
+                ldr   x7, [sp, #120]
+                ldr   x15, [sp, #200]
+              ↑ cbz   x17, 758  
+                mov   x10, xzr  
+                mov   w8, #0x18                       // #24
+        1a14:   add   x11, x10, x17, lsr #1
+                ldr   x12, [sp, #112]
+                madd  x12, x11, x8, x12
+                ldr   x13, [x12, #16]
+                ldr   x12, [sp, #104]
+                cmp   x13, x12  
+              ↓ b.ls  2758      
+        1a30:   lsr   x11, x17, #1
+                sub   x17, x17, x11
+                cmp   x17, #0x1 
+              ↑ b.hi  1a14      
+              ↑ b     1290      
+        1a44:   adrp  x0, __dso_handle
+                add   x0, x0, #0xc78
+                mov   x1, x0    
+              → bl    <once_cell::imp::OnceCell<regex::regex::bytes::Regex
+              ↑ b     1310      
+        1a58:   stp   x0, x2, [sp, #136]
+                mov   x0, x11   
+                mov   x2, x10   
+                str   x1, [sp, #160]
+                mov   x1, x12   
+                mov   x28, x8   
+                stp   x17, x30, [sp, #88]
+                mov   x23, x5   
+                mov   x21, x24  
+                stp   x7, x18, [sp, #120]
+                mov   x24, x4   
+                mov   x22, x10  
+                str   x6, [sp, #80]
+                mov   x20, x16  
+                str   x3, [sp, #104]
+                stp   x12, x9, [sp, #56]
+              → bl    bcmp@plt  
+                ldp   x17, x30, [sp, #88]
+                mov   w11, w0   
+                ldp   x7, x18, [sp, #120]
+                mov   x16, x20  
+                ldp   x12, x9, [sp, #56]
+                mov   x10, x22  
+                ldp   x0, x2, [sp, #136]
+                mov   x4, x24   
+                ldr   x15, [sp, #200]
+                ldr   x6, [sp, #80]
+                mov   x24, x21  
+                ldr   x3, [sp, #104]
+                ldr   x1, [sp, #160]
+                mov   x5, x23   
+                mov   x8, x28   
+              ↑ b     b74       
+        1adc:   ldr   x0, [sp, #104]
+                ldr   x1, [sp, #48]
+                adrp  x3, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x3, x3, #0x680
+                ldr   x2, [sp, #144]
+              → bl    core::slice::index::slice_index_fail
+        1af4:   adrp  x3, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x3, x3, #0x668
+                mov   x0, x23   
+              ↓ b     2830      
+        1b04:   adrp  x0, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x0, x0, #0x4a0
+              → bl    core::option::unwrap_failed
+        1b10:   adrp  x3, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x3, x3, #0x4d0
+              ↓ b     282c      
+        1b1c:   adrp  x3, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x3, x3, #0x4b8
+              ↓ b     28d4      
+        1b28:   cmp   x0, x10   
+                csel  x8, x0, x10, cc // cc = lo, ul, last
+                sub   x8, x9, x8
+                add   x1, x8, x1
+        1b38:   adrp  x3, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x3, x3, #0x650
+                mov   w0, #0x3                        // #3
+                mov   x2, x1    
+              → bl    core::slice::index::slice_index_fail
+        1b4c:   add   x9, sp, #0x160
+                adrp  x10, <dashmap::DashMap<tokei::language::language_type::LanguageType, alloc::sync::Arc<tokei::language::syntax::SharedMatchers
+                add   x10, x10, #0x94
+                stp   x9, x10, [sp, #440]
+                adrp  x9, anon.a5e93ca1578736938ff05783c35ee6b8.1526.llvm.2006798978864942286+0xa56
+                add   x9, x9, #0xfbf
+                mov   w10, #0x17                      // #23
+                str   x1, [sp, #160]
+                add   x1, sp, #0x1b8
+                stp   x9, x10, [x29, #-200]
+                mov   x25, x8   
+                mov   x26, x5   
+                stp   x9, x10, [x29, #-184]
+                adrp  x9, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x9, x9, #0x488
+                stur  x9, [x29, #-168]
+                adrp  x9, anon.911f434c83ebe60b4bdf7642a941716e.1.llvm.15530447235307262575+0x12f
+                add   x9, x9, #0xfe9
+                str   x3, [sp, #104]
+                sub   x3, x29, #0xc8
+                mov   x28, x16  
+                stp   x0, x2, [sp, #136]
+                mov   x0, x9    
+                mov   w2, #0x5                        // #5
+                str   x4, [sp, #48]
+                mov   x4, xzr   
+                mov   x19, x17  
+                mov   x20, x18  
+                mov   x22, x6   
+                mov   x23, x7   
+                mov   x21, x24  
+                mov   x24, x30  
+              → bl    _RNvNtCskiTmKhBkQVQ_3log13___private_api8log_impl
+                ldp   x0, x2, [sp, #136]
+                mov   x30, x24  
+                ldr   x15, [sp, #200]
+                ldr   x4, [sp, #48]
+                mov   x24, x21  
+                ldr   x3, [sp, #104]
+                ldr   x1, [sp, #160]
+                mov   x7, x23   
+                ldr   x10, [x27, #8]
+                mov   x6, x22   
+                mov   x18, x20  
+                mov   x17, x19  
+                mov   x16, x28  
+                mov   x5, x26   
+                mov   x8, x25   
+              ↑ b     818       
+        1c10:   mov   x25, x0   
+                stp   x2, x8, [sp, #144]
+                mov   x27, x5   
+                mov   x28, x1   
+                stp   x30, x3, [sp, #96]
+                mov   x24, x4   
+                mov   x23, x10  
+                mov   x19, x16  
+                stp   x6, x17, [sp, #80]
+                mov   x20, x18  
+                mov   x22, x7   
+                str   x12, [sp, #112]
+                str   x11, [sp, #72]
+              → bl    _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecReE8grow_oneCsf67V95n9PEl_5tokei
+                ldp   x11, x6, [sp, #72]
+                mov   x7, x22   
+                ldp   x3, x12, [sp, #104]
+                mov   x18, x20  
+                ldp   x17, x30, [sp, #88]
+                mov   x16, x19  
+                ldp   x2, x8, [sp, #144]
+                mov   x10, x23  
+                ldr   x15, [sp, #200]
+                mov   x4, x24   
+                mov   x0, x25   
+                mov   x1, x28   
+                mov   x5, x27   
+              ↑ b     5b8       
+        1c80:   adrp  x9, anon.a5e93ca1578736938ff05783c35ee6b8.1526.llvm.2006798978864942286+0xa56
+                add   x9, x9, #0xfbf
+                stp   x0, x2, [sp, #136]
+                mov   w0, #0x5                        // #5
+                stp   x8, x1, [sp, #152]
+                mov   x1, x9    
+                mov   w2, #0x17                       // #23
+                str   x5, [sp, #72]
+                mov   x26, x3   
+                mov   x28, x4   
+                mov   x27, x10  
+                mov   x25, x16  
+                mov   x19, x17  
+                mov   x20, x18  
+                mov   x22, x6   
+                mov   x23, x7   
+                mov   x24, x30  
+              → bl    _RNvNtCskiTmKhBkQVQ_3log13___private_api7enabled
+                adrp  x11, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+                ldr   x15, [sp, #200]
+                mov   w9, w0    
+                ldr   x11, [x11, #3960]
+                ldp   x8, x1, [sp, #152]
+                ldp   x0, x2, [sp, #136]
+                mov   x30, x24  
+                ldr   x5, [sp, #72]
+                mov   x7, x23   
+                mov   x6, x22   
+                mov   x18, x20  
+                mov   x17, x19  
+                mov   x16, x25  
+                mov   x10, x27  
+                mov   x4, x28   
+                mov   x3, x26   
+              ↑ tbz   w9, #0, 5e0
+                ldr   x9, [x0, #24]
+                ldrb  w9, [x9, #170]
+                cmp   w9, #0x1  
+              ↑ b.ne  5e0       
+                ldr   x9, [x11] 
+                cmp   x9, #0x4  
+              ↑ b.ls  5ec       
+                add   x8, sp, #0x160
+                adrp  x9, <dashmap::DashMap<tokei::language::language_type::LanguageType, alloc::sync::Arc<tokei::language::syntax::SharedMatchers
+                add   x9, x9, #0xa8
+                stp   x8, x9, [sp, #440]
+                mov   w8, #0x17                       // #23
+                adrp  x9, anon.a5e93ca1578736938ff05783c35ee6b8.1526.llvm.2006798978864942286+0xa56
+                add   x9, x9, #0xfbf
+                adrp  x0, anon.f43dd12eb23d012a6a08b327b6884127.0.llvm.8710171583876023868+0x4d
+                add   x0, x0, #0x4e
+                stp   x9, x8, [x29, #-200]
+                add   x1, sp, #0x1b8
+                sub   x3, x29, #0xc8
+                stp   x9, x8, [x29, #-184]
+                adrp  x8, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x8, x8, #0x788
+                mov   w2, #0x5                        // #5
+                mov   x4, xzr   
+                stur  x8, [x29, #-168]
+              → bl    _RNvNtCskiTmKhBkQVQ_3log13___private_api8log_impl
+                ldp   x0, x2, [sp, #136]
+                mov   x30, x24  
+                ldp   x8, x1, [sp, #152]
+                mov   x7, x23   
+                ldr   x15, [sp, #200]
+                ldr   x5, [sp, #72]
+                mov   x6, x22   
+                mov   x18, x20  
+                mov   x17, x19  
+                mov   x16, x25  
+                mov   x10, x27  
+                mov   x4, x28   
+                mov   x3, x26   
+              ↑ b     5ec       
+        1dac:   add   x9, sp, #0x160
+                adrp  x11, <dashmap::DashMap<tokei::language::language_type::LanguageType, alloc::sync::Arc<tokei::language::syntax::SharedMatchers
+                add   x11, x11, #0xa8
+                stp   x9, x11, [sp, #440]
+                adrp  x9, anon.a5e93ca1578736938ff05783c35ee6b8.1526.llvm.2006798978864942286+0xa56
+                add   x9, x9, #0xfbf
+                mov   w11, #0x17                      // #23
+                str   x1, [sp, #160]
+                add   x1, sp, #0x1b8
+                stp   x9, x11, [x29, #-200]
+                mov   x25, x8   
+                mov   x27, x5   
+                stp   x9, x11, [x29, #-184]
+                adrp  x9, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x9, x9, #0x770
+                stur  x9, [x29, #-168]
+                adrp  x9, anon.911f434c83ebe60b4bdf7642a941716e.1.llvm.15530447235307262575+0x12f
+                add   x9, x9, #0xfe9
+                str   x3, [sp, #104]
+                sub   x3, x29, #0xc8
+                mov   x26, x10  
+                stp   x0, x2, [sp, #136]
+                mov   x0, x9    
+                mov   w2, #0x5                        // #5
+                str   x4, [sp, #48]
+                mov   x4, xzr   
+                mov   x28, x16  
+                mov   x19, x17  
+                mov   x20, x18  
+                mov   x22, x6   
+                mov   x23, x7   
+                mov   x24, x30  
+              → bl    _RNvNtCskiTmKhBkQVQ_3log13___private_api8log_impl
+                ldp   x0, x2, [sp, #136]
+                mov   x30, x24  
+                ldr   x15, [sp, #200]
+                ldr   x4, [sp, #48]
+                mov   x7, x23   
+                ldr   x3, [sp, #104]
+                ldr   x1, [sp, #160]
+                mov   x6, x22   
+                mov   x18, x20  
+                mov   x17, x19  
+                mov   x16, x28  
+                mov   x10, x26  
+                mov   x5, x27   
+                mov   x8, x25   
+              ↑ b     5ec       
+        1e6c:   add   x9, sp, #0x160
+                adrp  x10, <dashmap::DashMap<tokei::language::language_type::LanguageType, alloc::sync::Arc<tokei::language::syntax::SharedMatchers
+                add   x10, x10, #0xa8
+                stp   x9, x10, [sp, #440]
+                adrp  x9, anon.a5e93ca1578736938ff05783c35ee6b8.1526.llvm.2006798978864942286+0xa56
+                add   x9, x9, #0xfbf
+                mov   w10, #0x17                      // #23
+                str   x1, [sp, #160]
+                add   x1, sp, #0x1b8
+                stp   x9, x10, [x29, #-200]
+                mov   x25, x8   
+                mov   x26, x5   
+                stp   x9, x10, [x29, #-184]
+                adrp  x9, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x9, x9, #0x710
+                stur  x9, [x29, #-168]
+                adrp  x9, anon.f43dd12eb23d012a6a08b327b6884127.0.llvm.8710171583876023868+0x4d
+                add   x9, x9, #0x2b
+                str   x3, [sp, #104]
+                sub   x3, x29, #0xc8
+                mov   x21, x27  
+                stp   x0, x2, [sp, #136]
+                mov   x0, x9    
+                mov   w2, #0x5                        // #5
+                str   x24, [sp, #72]
+                mov   x24, x4   
+                mov   x4, xzr   
+                mov   x27, x16  
+                mov   x28, x17  
+                mov   x19, x18  
+                mov   x20, x6   
+                mov   x22, x7   
+                mov   x23, x30  
+              → bl    _RNvNtCskiTmKhBkQVQ_3log13___private_api8log_impl
+                ldp   x0, x2, [sp, #136]
+                mov   x17, x28  
+                ldr   x15, [sp, #200]
+                ldr   x28, [sp, #176]
+                mov   x4, x24   
+                ldr   x24, [sp, #72]
+                ldr   x3, [sp, #104]
+                mov   x5, x26   
+                ldr   x1, [sp, #160]
+                ldr   x26, [sp, #360]
+                mov   x30, x23  
+                mov   x7, x22   
+                mov   x6, x20   
+                mov   x18, x19  
+                mov   x16, x27  
+                mov   x27, x21  
+                mov   x8, x25   
+              ↑ b     9f0       
+        1f3c:   adrp  x9, anon.a5e93ca1578736938ff05783c35ee6b8.1526.llvm.2006798978864942286+0xa56
+                add   x9, x9, #0xfbf
+                stp   x0, x2, [sp, #136]
+                mov   w0, #0x5                        // #5
+                stp   x8, x1, [sp, #152]
+                mov   x1, x9    
+                mov   w2, #0x17                       // #23
+                str   x5, [sp, #72]
+                mov   x26, x3   
+                mov   x27, x4   
+                mov   x25, x16  
+                mov   x19, x17  
+                mov   x20, x18  
+                mov   x22, x6   
+                mov   x23, x7   
+                mov   x24, x30  
+              → bl    _RNvNtCskiTmKhBkQVQ_3log13___private_api7enabled
+                ldp   x8, x1, [sp, #152]
+                mov   w9, w0    
+                ldp   x0, x2, [sp, #136]
+                mov   x30, x24  
+                ldr   x15, [sp, #200]
+                ldr   x5, [sp, #72]
+                mov   x7, x23   
+                mov   x6, x22   
+                mov   x18, x20  
+                mov   x17, x19  
+                mov   x16, x25  
+                mov   x4, x27   
+                mov   x3, x26   
+              ↑ cbz   w9, 890   
+                adrp  x8, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+                ldr   x8, [x8, #3960]
+                ldr   x8, [x8]  
+                cmp   x8, #0x4  
+              ↓ cbz   x28, 2090 
+                ldp   x2, x8, [sp, #144]
+                mov   x3, x26   
+                ldr   x5, [sp, #72]
+                ldr   x1, [sp, #160]
+                mov   x4, x27   
+                ldr   x0, [sp, #136]
+                ldr   x15, [sp, #200]
+                mov   x16, x25  
+                mov   x17, x19  
+                mov   x18, x20  
+                mov   x6, x22   
+                mov   x7, x23   
+                mov   x30, x24  
+              ↑ b.ls  890       
+                add   x8, sp, #0x160
+                adrp  x9, <dashmap::DashMap<tokei::language::language_type::LanguageType, alloc::sync::Arc<tokei::language::syntax::SharedMatchers
+                add   x9, x9, #0xa8
+                stp   x8, x9, [sp, #440]
+                mov   w8, #0x17                       // #23
+                adrp  x9, anon.a5e93ca1578736938ff05783c35ee6b8.1526.llvm.2006798978864942286+0xa56
+                add   x9, x9, #0xfbf
+                adrp  x0, anon.f43dd12eb23d012a6a08b327b6884127.0.llvm.8710171583876023868+0x4d
+                add   x0, x0, #0x32
+                stp   x9, x8, [x29, #-200]
+                stp   x9, x8, [x29, #-184]
+                adrp  x8, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x8, x8, #0x758
+        2038:   stur  x8, [x29, #-168]
+                add   x1, sp, #0x1b8
+                sub   x3, x29, #0xc8
+                mov   w2, #0x5                        // #5
+                mov   x4, xzr   
+              → bl    _RNvNtCskiTmKhBkQVQ_3log13___private_api8log_impl
+                ldp   x0, x2, [sp, #136]
+                mov   x30, x24  
+                ldp   x8, x1, [sp, #152]
+                mov   x7, x23   
+                ldr   x15, [sp, #200]
+                ldr   x5, [sp, #72]
+                mov   x6, x22   
+                mov   x18, x20  
+                mov   x17, x19  
+                mov   x16, x25  
+                mov   x4, x27   
+                mov   x3, x26   
+              ↑ b     890       
+        2084:   mov   w20, #0x1                       // #1
+                mov   x22, x0   
+              ↑ b     17a4      
+        2090:   ldp   x2, x8, [sp, #144]
+                mov   x3, x26   
+                ldr   x5, [sp, #72]
+                ldr   x1, [sp, #160]
+                mov   x4, x27   
+                ldr   x0, [sp, #136]
+                ldr   x15, [sp, #200]
+                mov   x16, x25  
+                mov   x17, x19  
+                mov   x18, x20  
+                mov   x6, x22   
+                mov   x7, x23   
+                mov   x30, x24  
+              ↑ b.ls  890       
+                add   x8, sp, #0x160
+                adrp  x9, <dashmap::DashMap<tokei::language::language_type::LanguageType, alloc::sync::Arc<tokei::language::syntax::SharedMatchers
+                add   x9, x9, #0xa8
+                stp   x8, x9, [sp, #440]
+                mov   w8, #0x17                       // #23
+                adrp  x9, anon.a5e93ca1578736938ff05783c35ee6b8.1526.llvm.2006798978864942286+0xa56
+                add   x9, x9, #0xfbf
+                adrp  x0, anon.f43dd12eb23d012a6a08b327b6884127.0.llvm.8710171583876023868+0x4d
+                add   x0, x0, #0x2b
+                stp   x9, x8, [x29, #-200]
+                stp   x9, x8, [x29, #-184]
+                adrp  x8, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x8, x8, #0x740
+              ↑ b     2038      
+        2100:   add   x9, sp, #0x160
+                adrp  x10, <dashmap::DashMap<tokei::language::language_type::LanguageType, alloc::sync::Arc<tokei::language::syntax::SharedMatchers
+                add   x10, x10, #0x94
+                stp   x9, x10, [sp, #440]
+                adrp  x9, anon.a5e93ca1578736938ff05783c35ee6b8.1526.llvm.2006798978864942286+0xa56
+                add   x9, x9, #0xfbf
+                mov   w10, #0x17                      // #23
+                str   x1, [sp, #160]
+                add   x1, sp, #0x1b8
+                stp   x9, x10, [x29, #-200]
+                mov   x26, x8   
+                mov   x27, x5   
+                stp   x9, x10, [x29, #-184]
+                adrp  x9, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x9, x9, #0x458
+                stur  x9, [x29, #-168]
+                adrp  x9, anon.911f434c83ebe60b4bdf7642a941716e.1.llvm.15530447235307262575+0x12f
+                add   x9, x9, #0xfca
+                str   x3, [sp, #104]
+                sub   x3, x29, #0xc8
+                mov   x28, x16  
+                stp   x0, x2, [sp, #136]
+                mov   x0, x9    
+                mov   w2, #0x5                        // #5
+                str   x4, [sp, #48]
+                mov   x4, xzr   
+                mov   x19, x17  
+                mov   x20, x18  
+                mov   x22, x6   
+                mov   x23, x7   
+                mov   x21, x24  
+                mov   x24, x30  
+              → bl    _RNvNtCskiTmKhBkQVQ_3log13___private_api8log_impl
+                ldp   x0, x2, [sp, #136]
+                mov   x30, x24  
+                ldr   x15, [sp, #200]
+                ldr   x4, [sp, #48]
+                mov   x24, x21  
+                ldr   x3, [sp, #104]
+                ldr   x1, [sp, #160]
+                mov   x7, x23   
+                ldr   x10, [x25, #8]
+                mov   x6, x22   
+                mov   x18, x20  
+                mov   x17, x19  
+                mov   x16, x28  
+                mov   x5, x27   
+                mov   x8, x26   
+              ↑ b     d2c       
+        21c4:   str   x26, [sp, #208]
+              ↓ b     28e4      
+        21cc:   ldp   x9, x8, [sp, #336]
+                stp   x8, x9, [sp]
+              ↑ b     1360      
+        21d8:   ldp   x9, x8, [sp]
+                ldr   x2, [sp, #328]
+                subs  x1, x9, x8
+              ↓ b.cc  2274      
+                ldr   x8, [sp]  
+                cmp   x8, x2    
+              ↓ b.hi  2274      
+                ldr   x9, [sp, #24]
+                ldr   x10, [sp, #8]
+                sub   x8, x29, #0x30
+                sub   x19, x29, #0x30
+                add   x0, x9, x10
+              → bl    alloc::string::String::from_utf8_lossy
+                adrp  x8, core::slice::sort::shared::smallsort::small_sort_general_with_scratch::<tokei::stats::Report, <[tokei::stats::Report]
+                add   x8, x8, #0x7bc
+                mov   w9, #0x17                       // #23
+                stp   x19, x8, [x29, #-80]
+                adrp  x8, anon.a5e93ca1578736938ff05783c35ee6b8.1526.llvm.2006798978864942286+0xa56
+                add   x8, x8, #0xfbf
+                stp   x8, x9, [x29, #-152]
+                adrp  x0, anon.f157b5aba43b1a95eddcee26a2a0a4f4.14.llvm.5837942565858659910+0x1c1
+                add   x0, x0, #0x267
+                stp   x8, x9, [x29, #-136]
+                adrp  x8, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x8, x8, #0x5d8
+                sub   x1, x29, #0x50
+                sub   x3, x29, #0x98
+                mov   w2, #0x5                        // #5
+                mov   x4, xzr   
+                stur  x8, [x29, #-120]
+              → bl    _RNvNtCskiTmKhBkQVQ_3log13___private_api8log_impl
+                ldur  x8, [x29, #-48]
+                mov   x9, #0x8000000000000000         // #-9223372036854775808
+                cmp   x8, x9    
+              ↑ b.eq  1360      
+              ↑ cbz   x8, 1360  
+                ldur  x0, [x29, #-40]
+              → bl    free@plt  
+              ↑ b     1360      
+        2274:   ldp   x1, x0, [sp]
+                adrp  x3, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x3, x3, #0x5f0
+              → bl    core::slice::index::slice_index_fail
+        2284:   add   x8, sp, #0x160
+                adrp  x9, <dashmap::DashMap<tokei::language::language_type::LanguageType, alloc::sync::Arc<tokei::language::syntax::SharedMatchers
+                add   x9, x9, #0x94
+                stp   x8, x9, [sp, #440]
+                adrp  x8, anon.a5e93ca1578736938ff05783c35ee6b8.1526.llvm.2006798978864942286+0xa56
+                add   x8, x8, #0xfbf
+                mov   w9, #0x17                       // #23
+                adrp  x0, anon.911f434c83ebe60b4bdf7642a941716e.1.llvm.15530447235307262575+0x12f
+                add   x0, x0, #0xfd7
+                stp   x8, x9, [x29, #-200]
+                add   x1, sp, #0x1b8
+                sub   x3, x29, #0xc8
+                stp   x8, x9, [x29, #-184]
+                adrp  x8, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x8, x8, #0x470
+                mov   w2, #0x5                        // #5
+                mov   x4, xzr   
+                stur  x8, [x29, #-168]
+              → bl    _RNvNtCskiTmKhBkQVQ_3log13___private_api8log_impl
+                ldr   x10, [x25, #8]
+              ↑ b     13e4      
+        22d8:   ldr   x19, [sp, #104]
+                ldr   x20, [sp, #48]
+                add   x8, sp, #0xd8
+                add   x0, x8, #0x8
+                mov   x1, x19   
+                mov   x2, x20   
+              → bl    _RNvMs1_NtNtCsf67V95n9PEl_5tokei8language9embeddingNtB5_13SimpleCapture15starts_in_range
+                mov   x10, x0   
+                ldp   x2, x8, [sp, #144]
+                ldp   x5, x6, [sp, #72]
+                mov   x4, x20   
+                ldp   x18, x0, [sp, #128]
+                mov   x3, x19   
+                ldp   x16, x7, [sp, #112]
+                mov   x1, x25   
+                ldp   x17, x30, [sp, #88]
+                mov   x9, x26   
+                ldr   x15, [sp, #200]
+                mov   x12, x27  
+                mov   x24, x28  
+              ↑ cbz   x10, 758  
+                ldp   x9, x8, [x10, #8]
+                adrp  x10, __dso_handle
+                add   x10, x10, #0xc68
+                ldar  x10, [x10]
+                add   x22, x9, x8
+                cmp   x10, #0x2 
+              ↓ b.ne  2508      
+        2348:   ldr   x8, [sp, #144]
+                subs  x4, x8, x22
+              ↓ b.cc  2534      
+                adrp  x8, __dso_handle
+                add   x8, x8, #0xc48
+                sub   x0, x29, #0xe8
+                ldp   x1, x2, [x8]
+                add   x3, x25, x22
+              → bl    _RNvMs4_NtNtCs8tSeObk9m7V_5regex5regex5bytesNtB5_5Regex7find_at
+                ldur  x8, [x29, #-232]
+                ldur  x9, [x29, #-216]
+                cmp   x8, #0x0  
+                ldr   x8, [sp, #144]
+                add   x9, x9, x22
+                csel  x21, x8, x9, eq // eq = none
+                subs  x23, x21, x22
+              ↓ b.cc  251c      
+                ldr   x8, [sp, #144]
+                cmp   x21, x8   
+              ↓ b.hi  251c      
+                adrp  x8, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+                ldr   x8, [x8, #3960]
+                ldr   x8, [x8]  
+                cmp   x8, #0x4  
+              ↓ b.ls  2424      
+                sub   x8, x29, #0x30
+                add   x0, x25, x22
+                mov   x1, x23   
+                sub   x19, x29, #0x30
+              → bl    alloc::string::String::from_utf8_lossy
+                adrp  x8, core::slice::sort::shared::smallsort::small_sort_general_with_scratch::<tokei::stats::Report, <[tokei::stats::Report]
+                add   x8, x8, #0x7bc
+                mov   w9, #0x17                       // #23
+                stp   x19, x8, [x29, #-80]
+                adrp  x8, anon.a5e93ca1578736938ff05783c35ee6b8.1526.llvm.2006798978864942286+0xa56
+                add   x8, x8, #0xfbf
+                stp   x8, x9, [x29, #-152]
+                adrp  x0, anon.911f434c83ebe60b4bdf7642a941716e.1.llvm.15530447235307262575+0x12f
+                add   x0, x0, #0xff2
+                stp   x8, x9, [x29, #-136]
+                adrp  x8, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x8, x8, #0x578
+                sub   x1, x29, #0x50
+                sub   x3, x29, #0x98
+                mov   w2, #0x5                        // #5
+                mov   x4, xzr   
+                stur  x8, [x29, #-120]
+              → bl    _RNvNtCskiTmKhBkQVQ_3log13___private_api8log_impl
+                ldur  x8, [x29, #-48]
+                mov   x9, #0x8000000000000000         // #-9223372036854775808
+                cmp   x8, x9    
+              ↓ b.eq  2424      
+              ↓ cbz   x8, 2424  
+                ldur  x0, [x29, #-40]
+              → bl    free@plt  
+        2424:   ldr   x8, [sp, #136]
+                mov   w9, #0xa6                       // #166
+                add   x0, x25, x22
+                mov   x1, x23   
+                ldrh  w8, [x8, #48]
+                cmp   w8, #0x14d
+                csel  w24, w9, w8, eq // eq = none
+              → bl    _RNvXs_NtNtCsf67V95n9PEl_5tokei5utils3extShNtB4_8SliceExt38trim_first_and_last_line_of_whitespace
+                mov   x2, x0    
+                mov   x3, x1    
+                sub   x8, x29, #0xc8
+                mov   x1, x2    
+                mov   x2, x3    
+                ldr   x3, [sp, #72]
+                mov   w0, w24   
+                sub   x19, x29, #0xc8
+              → bl    _RINvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB5_12LanguageType16parse_from_sliceRShEB9_
+                adrp  x8, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+                ldr   x8, [x8, #3960]
+                ldr   x8, [x8]  
+                cmp   x8, #0x4  
+              ↓ b.ls  24c4      
+                adrp  x8, core::ptr::drop_in_place::<regex_automata::nfa::thompson::pikevm::ActiveStates
+                add   x8, x8, #0xb0
+                mov   w9, #0x17                       // #23
+                stp   x19, x8, [x29, #-48]
+                adrp  x8, anon.a5e93ca1578736938ff05783c35ee6b8.1526.llvm.2006798978864942286+0xa56
+                add   x8, x8, #0xfbf
+                stp   x8, x9, [x29, #-152]
+                adrp  x0, anon.911f434c83ebe60b4bdf7642a941716e.1.llvm.15530447235307262575+0x12f
+                add   x0, x0, #0xfff
+                stp   x8, x9, [x29, #-136]
+                adrp  x8, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x8, x8, #0x590
+                sub   x1, x29, #0x30
+                sub   x3, x29, #0x98
+                mov   w2, #0x5                        // #5
+                mov   x4, xzr   
+                stur  x8, [x29, #-120]
+              → bl    _RNvNtCskiTmKhBkQVQ_3log13___private_api8log_impl
+        24c4:   ldur  q0, [x29, #-200]
+                ldur  q1, [x29, #-184]
+                mov   w9, #0x14e                      // #334
+                ldur  q2, [x29, #-168]
+                ldr   x8, [sp, #152]
+                stp   q0, q1, [sp, #272]
+                str   q2, [sp, #304]
+                stp   q0, q1, [x8]
+                str   q2, [x8, #32]
+                str   x21, [x8, #48]
+                str   w9, [x8, #56]
+        24f0:   ldr   x8, [sp, #112]
+                ldr   x9, [sp, #88]
+              ↑ cbz   x8, 43c   
+                mov   x0, x8    
+              ↑ cbnz  x9, 470   
+              ↑ b     43c       
+        2508:   adrp  x0, __dso_handle
+                add   x0, x0, #0xc48
+                mov   x1, x0    
+              → bl    <once_cell::imp::OnceCell<regex::regex::bytes::Regex
+              ↑ b     2348      
+        251c:   ldr   x2, [sp, #144]
+                adrp  x3, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x3, x3, #0x5a8
+                mov   x0, x22   
+                mov   x1, x21   
+              → bl    core::slice::index::slice_index_fail
+        2534:   adrp  x3, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x3, x3, #0x5c0
+                mov   x0, x22   
+              ↓ b     2830      
+        2544:   add   x9, sp, #0xd8
+                ldr   x1, [sp, #104]
+                ldr   x2, [sp, #48]
+                sub   x8, x29, #0x50
+                add   x0, x9, #0x8
+              → bl    _RNvMs0_NtNtCsf67V95n9PEl_5tokei8language9embeddingNtB5_8HtmlLike20start_style_in_range
+                ldurb w8, [x29, #-56]
+                cmp   w8, #0x2  
+              ↓ b.ne  2760      
+                add   x9, sp, #0xd8
+                ldr   x1, [sp, #104]
+                ldr   x2, [sp, #48]
+                sub   x8, x29, #0x30
+                add   x0, x9, #0x8
+              → bl    _RNvMs0_NtNtCsf67V95n9PEl_5tokei8language9embeddingNtB5_8HtmlLike23start_template_in_range
+                ldurb w8, [x29, #-24]
+                cmp   w8, #0x2  
+              ↓ b.eq  287c      
+              ↓ tbnz  w8, #0, 2644
+                ldp   x20, x19, [x29, #-48]
+                mov   w8, #0x18                       // #24
+                cmp   x20, x19  
+                csel  x23, xzr, x8, eq        // eq = none
+              ↓ b.eq  2644      
+                ldp   x9, x8, [x20, #8]
+                ldur  x22, [x29, #-32]
+                add   x21, x9, x8
+                cmp   x21, x22  
+              ↓ b.hi  2644      
+                adrp  x8, __dso_handle
+                add   x8, x8, #0xc38
+                ldar  x8, [x8]  
+                cmp   x8, #0x2  
+              ↓ b.eq  25dc      
+                adrp  x0, __dso_handle
+                add   x0, x0, #0xc18
+                mov   x1, x0    
+              → bl    <once_cell::imp::OnceCell<regex::regex::bytes::Regex
+        25dc:   ldr   x8, [sp, #144]
+                subs  x4, x8, x21
+              ↓ b.cc  2650      
+                adrp  x8, __dso_handle
+                add   x8, x8, #0xc18
+                sub   x0, x29, #0x98
+                ldp   x1, x2, [x8]
+                add   x3, x25, x21
+              → bl    _RNvMs4_NtNtCs8tSeObk9m7V_5regex5regex5bytesNtB5_5Regex7find_at
+                ldur  x8, [x29, #-152]
+              ↓ cbz   x8, 287c  
+                add   x8, x20, x23
+                ldur  x23, [x29, #-136]
+                cmp   x8, x19   
+              ↓ b.eq  283c      
+                ldp   x1, x9, [x8, #8]
+                mov   w19, #0x86                      // #134
+                add   x9, x1, x9
+                cmp   x9, x22   
+              ↓ b.hi  2840      
+                ldr   x0, [x8]  
+              → bl    _RNCNvMs0_NtNtCsf67V95n9PEl_5tokei8language6syntaxNtB7_13SyntaxCounter13parse_contexts7_0Bb_
+                and   w8, w0, #0xffff
+                cmp   w8, #0x14d
+                csel  w19, w19, w8, eq        // eq = none
+              ↓ b     2840      
+        2644:   adrp  x0, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x0, x0, #0x530
+              → bl    core::option::unwrap_failed
+        2650:   adrp  x3, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x3, x3, #0x560
+              ↓ b     282c      
+        265c:   mov   w19, #0x90                      // #144
+              ↑ b     1528      
+        2664: ↑ cbz   x8, 1518  
+                mov   x0, x19   
+              → bl    free@plt  
+              ↑ b     1518      
+        2674:   ldr   x8, [sp, #120]
+              ↑ cbz   x8, 15c0  
+                ldr   x0, [sp, #128]
+              → bl    free@plt  
+              ↑ b     15c0      
+        2688:   mvn   x8, x1    
+                add   x9, x0, x1
+                mov   w20, wzr  
+                add   x19, x8, x19
+                add   x22, x9, #0x1
+              ↑ b     17a4      
+        26a0: ↑ cbz   x8, 17d8  
+                mov   x0, x21   
+              → bl    free@plt  
+              ↑ b     17d8      
+        26b0:   subs  x1, x25, x23
+              ↓ b.cc  2864      
+                ldr   x8, [sp, #144]
+                cmp   x25, x8   
+              ↓ b.hi  2864      
+                ldr   x0, [sp, #40]
+                sub   x8, x29, #0x50
+                sub   x19, x29, #0x50
+              → bl    alloc::string::String::from_utf8_lossy
+                adrp  x9, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+                sub   x8, x29, #0x70
+                adrp  x0, anon.f43dd12eb23d012a6a08b327b6884127.0.llvm.8710171583876023868+0x4d
+                add   x0, x0, #0xc
+                ldr   x9, [x9, #3272]
+                sub   x1, x29, #0x30
+                sub   x3, x29, #0x98
+                mov   w2, #0x5                        // #5
+                mov   x4, xzr   
+                stp   x8, x9, [x29, #-48]
+                adrp  x8, core::slice::sort::shared::smallsort::small_sort_general_with_scratch::<tokei::stats::Report, <[tokei::stats::Report]
+                add   x8, x8, #0x7bc
+                stp   x19, x8, [x29, #-32]
+                adrp  x8, anon.a5e93ca1578736938ff05783c35ee6b8.1526.llvm.2006798978864942286+0xa56
+                add   x8, x8, #0xfbf
+                mov   w9, #0x17                       // #23
+                stp   x8, x9, [x29, #-152]
+                stp   x8, x9, [x29, #-136]
+                adrp  x8, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x8, x8, #0x608
+                stur  x8, [x29, #-120]
+              → bl    _RNvNtCskiTmKhBkQVQ_3log13___private_api8log_impl
+                ldur  x8, [x29, #-80]
+                mov   x9, #0x8000000000000000         // #-9223372036854775808
+                cmp   x8, x9    
+              ↑ b.eq  181c      
+              ↑ cbz   x8, 181c  
+                ldur  x0, [x29, #-72]
+              → bl    free@plt  
+              ↑ b     181c      
+        274c:   adrp  x3, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x3, x3, #0x620
+              ↓ b     286c      
+        2758:   mov   x10, x11  
+              ↑ b     1a30      
+        2760: ↓ tbnz  w8, #0, 2818
+                ldp   x20, x19, [x29, #-80]
+                mov   w8, #0x18                       // #24
+                cmp   x20, x19  
+                csel  x23, xzr, x8, eq        // eq = none
+              ↓ b.eq  2818      
+                ldp   x9, x8, [x20, #8]
+                ldur  x22, [x29, #-64]
+                add   x21, x9, x8
+                cmp   x21, x22  
+              ↓ b.hi  2818      
+                adrp  x8, __dso_handle
+                add   x8, x8, #0xc08
+                ldar  x8, [x8]  
+                cmp   x8, #0x2  
+              ↓ b.eq  27b0      
+                adrp  x0, __dso_handle
+                add   x0, x0, #0xbe8
+                mov   x1, x0    
+              → bl    <once_cell::imp::OnceCell<regex::regex::bytes::Regex
+        27b0:   ldr   x8, [sp, #144]
+                subs  x4, x8, x21
+              ↓ b.cc  2824      
+                adrp  x8, __dso_handle
+                add   x8, x8, #0xbe8
+                sub   x0, x29, #0x98
+                ldp   x1, x2, [x8]
+                add   x3, x25, x21
+              → bl    _RNvMs4_NtNtCs8tSeObk9m7V_5regex5regex5bytesNtB5_5Regex7find_at
+                ldur  x8, [x29, #-152]
+              ↓ cbz   x8, 287c  
+                add   x8, x20, x23
+                ldur  x23, [x29, #-136]
+                cmp   x8, x19   
+              ↓ b.eq  28b0      
+                ldp   x1, x9, [x8, #8]
+                mov   w19, #0x3f                      // #63
+                add   x9, x1, x9
+                cmp   x9, x22   
+              ↓ b.hi  28b4      
+                ldr   x0, [x8]  
+              → bl    _RNCNvMs0_NtNtCsf67V95n9PEl_5tokei8language6syntaxNtB7_13SyntaxCounter13parse_contexts7_0Bb_
+                and   w8, w0, #0xffff
+                cmp   w8, #0x14d
+                csel  w19, w19, w8, eq        // eq = none
+              ↓ b     28b4      
+        2818:   adrp  x0, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x0, x0, #0x4e8
+              → bl    core::option::unwrap_failed
+        2824:   adrp  x3, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x3, x3, #0x518
+        282c:   mov   x0, x21   
+        2830:   ldr   x1, [sp, #144]
+                mov   x2, x1    
+              → bl    core::slice::index::slice_index_fail
+        283c:   mov   w19, #0x86                      // #134
+        2840:   add   x20, x23, x21
+                cmp   x20, x21  
+              ↓ b.cc  2858      
+                ldr   x8, [sp, #144]
+                cmp   x20, x8   
+              ↑ b.ls  1540      
+        2858:   adrp  x3, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x3, x3, #0x548
+              ↓ b     28d4      
+        2864:   adrp  x3, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x3, x3, #0x638
+        286c:   ldr   x2, [sp, #144]
+                mov   x0, x23   
+                mov   x1, x25   
+              → bl    core::slice::index::slice_index_fail
+        287c:   ldp   x2, x8, [sp, #144]
+                mov   x1, x25   
+                ldp   x5, x6, [sp, #72]
+                mov   x9, x26   
+                ldp   x3, x16, [sp, #104]
+                mov   x12, x27  
+                ldp   x18, x0, [sp, #128]
+                mov   x24, x28  
+                ldp   x17, x30, [sp, #88]
+                ldr   x4, [sp, #48]
+                ldr   x7, [sp, #120]
+                ldr   x15, [sp, #200]
+              ↑ b     758       
+        28b0:   mov   w19, #0x3f                      // #63
+        28b4:   add   x20, x23, x21
+                cmp   x20, x21  
+              ↓ b.cc  28cc      
+                ldr   x8, [sp, #144]
+                cmp   x20, x8   
+              ↑ b.ls  1540      
+        28cc:   adrp  x3, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x3, x3, #0x500
+        28d4:   ldr   x2, [sp, #144]
+                mov   x0, x21   
+                mov   x1, x20   
+              → bl    core::slice::index::slice_index_fail
+        28e4:   adrp  x8, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+                ldr   x8, [x8, #3960]
+                ldr   x8, [x8]  
+                cmp   x8, #0x4  
+              ↓ b.hi  2a28      
+        28f8:   ldp   x1, x2, [x29, #-104]
+              ↓ cbz   x2, 299c  
+                mov   x9, #0x3e00                     // #15872
+                mov   x0, xzr   
+                mov   w8, #0x1                        // #1
+                movk  x9, #0x1, lsl #32
+        2910:   ldrb  w10, [x1, x0]
+                lsl   x11, x8, x10
+                cmp   w10, #0x20
+                and   x10, x11, x9
+                ccmp  x10, #0x0, #0x4, ls     // ls = plast
+              ↓ b.eq  2940      
+                add   x0, x0, #0x1
+                cmp   x2, x0    
+              ↑ b.ne  2910      
+                mov   x2, xzr   
+                mov   w1, #0x1                        // #1
+              ↓ b     299c      
+        2940:   mov   x11, #0x3e00                    // #15872
+                sub   x8, x2, #0x1
+                mov   w9, #0x1                        // #1
+                movk  x11, #0x1, lsl #32
+                mov   x10, x2   
+        2954:   ldrb  w12, [x1, x8]
+                lsl   x13, x9, x12
+                cmp   w12, #0x20
+                and   x12, x13, x11
+                ccmp  x12, #0x0, #0x4, ls     // ls = plast
+              ↓ b.eq  298c      
+                sub   x8, x8, #0x1
+                sub   x10, x10, #0x1
+                cmn   x8, #0x1  
+              ↑ b.ne  2954      
+                adrp  x3, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x3, x3, #0xc60
+                mov   x1, x2    
+              → bl    core::slice::index::slice_index_fail
+        298c:   cmp   x0, x8    
+                add   x1, x1, x0
+                csel  x8, x0, x8, cc  // cc = lo, ul, last
+                sub   x2, x10, x8
+        299c:   ldr   x3, [sp, #72]
+                add   x8, sp, #0x1b8
+                mov   w0, #0xb3                       // #179
+              → bl    _RINvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB5_12LanguageType16parse_from_sliceRShEB9_
+                add   x8, sp, #0xb9
+                ldur  q0, [x8, #255]
+                add   x8, sp, #0xc9
+                ldur  q1, [x8, #255]
+                add   x8, sp, #0xd9
+                ldur  q2, [x8, #255]
+                ldur  x8, [x29, #-112]
+                stp   q0, q1, [sp, #272]
+                str   q2, [sp, #304]
+              ↓ cbz   x8, 29dc  
+                ldur  x0, [x29, #-104]
+              → bl    free@plt  
+        29dc:   mov   w8, #0x150                      // #336
+        29e0:   ldr   x12, [sp, #168]
+                ldp   q0, q1, [sp, #272]
+                ldr   q2, [sp, #304]
+                ldr   x10, [sp, #152]
+                ldr   x9, [sp, #208]
+                sub   x11, x12, #0x3
+                cmp   x11, #0x2 
+                stp   q0, q1, [x10]
+                str   q2, [x10, #32]
+                str   x9, [x10, #48]
+                str   w8, [x10, #56]
+              ↑ b.cc  43c       
+                cmp   x12, #0x2 
+              ↑ b.eq  24f0      
+                ldr   x8, [sp, #168]
+                cmp   x8, #0x1  
+              ↑ b.ne  15a0      
+              ↑ b     24f0      
+        2a28:   ldp   x0, x1, [x29, #-104]
+                sub   x8, x29, #0x30
+                sub   x19, x29, #0x30
+              → bl    alloc::string::String::from_utf8_lossy
+                adrp  x8, core::slice::sort::shared::smallsort::small_sort_general_with_scratch::<tokei::stats::Report, <[tokei::stats::Report]
+                add   x8, x8, #0x7bc
+                mov   w9, #0x17                       // #23
+                stp   x19, x8, [x29, #-80]
+                adrp  x8, anon.a5e93ca1578736938ff05783c35ee6b8.1526.llvm.2006798978864942286+0xa56
+                add   x8, x8, #0xfbf
+                stp   x8, x9, [x29, #-152]
+                adrp  x0, anon.f43dd12eb23d012a6a08b327b6884127.0.llvm.8710171583876023868+0x4d
+                add   x0, x0, #0x18
+                stp   x8, x9, [x29, #-136]
+                adrp  x8, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x8, x8, #0x6f8
+                sub   x1, x29, #0x50
+                sub   x3, x29, #0x98
+                mov   w2, #0x5                        // #5
+                mov   x4, xzr   
+                stur  x8, [x29, #-120]
+              → bl    _RNvNtCskiTmKhBkQVQ_3log13___private_api8log_impl
+                ldur  x8, [x29, #-48]
+                mov   x9, #0x8000000000000000         // #-9223372036854775808
+                cmp   x8, x9    
+              ↑ b.eq  28f8      
+              ↑ cbz   x8, 28f8  
+                ldur  x0, [x29, #-40]
+              → bl    free@plt  
+              ↑ b     28f8      
+        2aa0:   ldur  x8, [x29, #-104]
+                mov   x2, x25   
+                add   x0, x8, x1
+                add   x1, x27, x28
+              → bl    memcpy@plt
+                ldur  x8, [x29, #-96]
+                ldr   x1, [sp, #160]
+                add   x0, sp, #0x190
+                mov   x2, x26   
+                add   x8, x8, x25
+                stur  x8, [x29, #-96]
+                sub   x8, x29, #0x50
+              → bl    _RNvMs0_NtCsasJMnK1s4Xg_13grep_searcher5linesNtB5_8LineStep4next
+                ldur  w8, [x29, #-80]
+              ↑ tbz   w8, #0, 28e4
+        2adc:   ldur  x25, [x29, #-72]
+                subs  x1, x26, x25
+              ↓ b.cc  2c74      
+              ↓ b.eq  2c58      
+                ldur  x8, [x29, #-64]
+                mov   x0, xzr   
+                str   x8, [sp, #208]
+                ldr   x8, [sp, #160]
+                add   x27, x8, x25
+                add   x8, x20, x25
+        2b04:   ldrb  w9, [x27, x0]
+                lsl   x10, x22, x9
+                cmp   w9, #0x20 
+                and   x9, x10, x23
+                ccmp  x9, #0x0, #0x4, ls      // ls = plast
+              ↓ b.eq  2b2c      
+                add   x0, x0, #0x1
+                cmn   x8, x0    
+              ↑ b.ne  2b04      
+              ↓ b     2c58      
+        2b2c:   mvn   x8, x25   
+                sub   x9, x21, x25
+                mov   x11, x24  
+                mov   x12, x25  
+                mov   x10, x26  
+        2b40:   ldrb  w13, [x11, x10]
+                lsl   x14, x22, x13
+                cmp   w13, #0x20
+                and   x13, x14, x23
+                ccmp  x13, #0x0, #0x4, ls     // ls = plast
+              ↓ b.eq  2b74      
+                add   x12, x12, #0x1
+                sub   x11, x11, #0x1
+                sub   x8, x8, #0x1
+                cmp   x10, x12  
+                sub   x9, x9, #0x1
+              ↑ b.ne  2b40      
+              ↑ b     18e8      
+        2b74:   cmp   x0, x9    
+                csel  x9, x0, x9, cc  // cc = lo, ul, last
+                sub   x8, x8, x9
+                add   x8, x10, x8
+                cmp   x8, #0x2  
+              ↓ b.cc  2c58      
+                ldr   x8, [sp, #160]
+                ldrh  w9, [x19] 
+                ldrb  w11, [x19, #2]
+                add   x8, x8, x25
+                add   x8, x8, x0
+                ldrh  w10, [x8] 
+                ldrb  w8, [x8, #2]
+                cmp   w9, w10   
+                ccmp  w11, w8, #0x0, eq       // eq = none
+              ↓ b.ne  2c58      
+                adrp  x8, anon.040e0c7f90f740693843f0ff99c69115.96.llvm.11191053152663418048+0x9a8
+                ldr   x8, [x8, #3960]
+                ldr   x8, [x8]  
+                cmp   x8, #0x4  
+              ↓ b.hi  2c8c      
+        2bc8:   ldr   x1, [sp, #208]
+                cmp   x1, x25   
+              ↓ b.cc  2c60      
+                cmp   x1, x26   
+              ↓ b.hi  2c60      
+                subs  x8, x1, x25
+              ↓ b.eq  2c18      
+                mov   x9, xzr   
+        2be8:   ldrb  w10, [x27]
+                lsl   x11, x22, x10
+                cmp   w10, #0x20
+                and   x10, x11, x23
+                ccmp  x10, #0x0, #0x4, ls     // ls = plast
+              ↓ b.eq  2c14      
+                add   x9, x9, #0x1
+                add   x27, x27, #0x1
+                cmp   x8, x9    
+              ↑ b.ne  2be8      
+              ↓ b     2d1c      
+        2c14:   sub   x8, x8, x9
+        2c18:   cmp   x8, #0x3  
+                ldur  x1, [x29, #-96]
+                ldur  x9, [x29, #-112]
+                mov   w10, #0x3                       // #3
+                csel  x28, x8, x10, cc        // cc = lo, ul, last
+                sub   x25, x8, x28
+                sub   x8, x9, x1
+                cmp   x25, x8   
+              ↑ b.ls  2aa0      
+                sub   x0, x29, #0x70
+                mov   x2, x25   
+                mov   w3, #0x1                        // #1
+                mov   w4, #0x1                        // #1
+              → bl    <alloc::raw_vec::RawVecInner<_
+                ldur  x1, [x29, #-96]
+              ↑ b     2aa0      
+        2c58:   str   x25, [sp, #208]
+              ↑ b     28e4      
+        2c60:   adrp  x3, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x3, x3, #0x6b0
+                mov   x0, x25   
+                mov   x2, x26   
+              → bl    core::slice::index::slice_index_fail
+        2c74:   adrp  x3, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x3, x3, #0x6e0
+                mov   x0, x25   
+                mov   x1, x26   
+                mov   x2, x26   
+              → bl    core::slice::index::slice_index_fail
+        2c8c:   ldr   x8, [sp, #208]
+                subs  x1, x8, x25
+              ↓ b.cc  2d28      
+                ldr   x8, [sp, #208]
+                cmp   x8, x26   
+              ↓ b.hi  2d28      
+                sub   x8, x29, #0x30
+                mov   x0, x27   
+                sub   x28, x29, #0x30
+              → bl    alloc::string::String::from_utf8_lossy
+                adrp  x8, core::slice::sort::shared::smallsort::small_sort_general_with_scratch::<tokei::stats::Report, <[tokei::stats::Report]
+                add   x8, x8, #0x7d0
+                mov   w9, #0x17                       // #23
+                stp   x28, x8, [sp, #424]
+                adrp  x8, anon.a5e93ca1578736938ff05783c35ee6b8.1526.llvm.2006798978864942286+0xa56
+                add   x8, x8, #0xfbf
+                stp   x8, x9, [x29, #-152]
+                adrp  x0, anon.f157b5aba43b1a95eddcee26a2a0a4f4.14.llvm.5837942565858659910+0x1c1
+                add   x0, x0, #0x267
+                stp   x8, x9, [x29, #-136]
+                adrp  x8, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x8, x8, #0x698
+                add   x1, sp, #0x1a8
+                sub   x3, x29, #0x98
+                mov   w2, #0x5                        // #5
+                mov   x4, xzr   
+                stur  x8, [x29, #-120]
+              → bl    _RNvNtCskiTmKhBkQVQ_3log13___private_api8log_impl
+                ldur  x8, [x29, #-48]
+                mov   x9, #0x8000000000000000         // #-9223372036854775808
+                cmp   x8, x9    
+              ↑ b.eq  2bc8      
+              ↑ cbz   x8, 2bc8  
+                ldur  x0, [x29, #-40]
+              → bl    free@plt  
+              ↑ b     2bc8      
+        2d1c:   mov   x8, xzr   
+                mov   w27, #0x1                       // #1
+              ↑ b     2c18      
+        2d28:   ldr   x1, [sp, #208]
+                adrp  x3, anon.a5e93ca1578736938ff05783c35ee6b8.1457.llvm.2006798978864942286+0x1478
+                add   x3, x3, #0x6c8
+                mov   x0, x25   
+                mov   x2, x26   
+              → bl    core::slice::index::slice_index_fail

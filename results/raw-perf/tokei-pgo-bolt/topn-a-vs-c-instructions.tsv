@@ -1,0 +1,44 @@
+# 84-perf-topn.py --tsv output
+# columns: variant, rank, kind, name, share_pct, samples, copies
+# rank:    1-based position; top-50 named rows first, then all R4 buckets
+# kind:    'named' or 'bucket:<name>' (R4 buckets are always emitted)
+# name:    normalized name (R1-R3) or the bucket label
+# share_pct: merged printed-overhead share in points
+# samples: merged sample count from the perf -n column
+# copies:  R5 secondary table -- ';'-joined 'share@raw-symbol' per
+#          in-binary copy of the merged name; empty when single copy.
+pgo	1	named	tokei::language::syntax::SyntaxCounter::perform_multi_line_analysis	58.58	72154	58.58@_RNvMs0_NtNtCs6YDVrnr93K7_5tokei8language6syntaxNtB5_13SyntaxCounter27perform_multi_line_analysis
+pgo	2	named	tokei::language::language_type::LanguageType::parse_lines	15.36	18913	9.32@_RNvMs_NtNtCs6YDVrnr93K7_5tokei8language13language_typeNtB4_12LanguageType11parse_lines;6.04@_RNvMs_NtNtCs6YDVrnr93K7_5tokei8language13language_typeNtB4_12LanguageType11parse_lines
+pgo	3	named	aho_corasick::automaton::try_find_fwd	14.59	17970	14.59@_RINvNtCs3WJF85z4nod_12aho_corasick9automaton12try_find_fwdRNtNtB4_3dfa3DFAEB4_
+pgo	4	named	realloc	0.20	243	0.20@realloc
+pgo	5	named	globset::GlobSet::matches_candidate_into	0.18	218	0.18@_RNvMs3_Csfn5b8CNmQwY_7globsetNtB5_7GlobSet22matches_candidate_into
+pgo	6	named	tokei::language::embedding::RegexCache::build	0.17	208	0.17@_RNvMs2_NtNtCs6YDVrnr93K7_5tokei8language9embeddingNtB5_10RegexCache5build
+pgo	7	named	regex_automata::hybrid::search::find_overlapping_fwd	0.16	199	0.16@_RNvNtNtCs5JVAKUG84SK_14regex_automata6hybrid6search20find_overlapping_fwd
+pgo	8	named	globset::BasenameLiteralStrategy::matches_into	0.15	185	0.15@_RNvMsa_Csfn5b8CNmQwY_7globsetNtB5_23BasenameLiteralStrategy12matches_into
+pgo	9	named	globset::LiteralStrategy::matches_into	0.14	172	0.14@_RNvMs9_Csfn5b8CNmQwY_7globsetNtB5_15LiteralStrategy12matches_into
+pgo	10	named	ignore::dir::Ignore::matched_dir_entry	0.13	157	0.13@_RNvMs_NtCsi3ZE4KuTDSt_6ignore3dirNtB4_6Ignore17matched_dir_entry
+pgo	11	named	__aarch64_cas4_acq	0.13	155	0.13@__aarch64_cas4_acq
+pgo	12	named	cfree	0.13	154	0.13@cfree
+pgo	13	bucket:unshown	unshown	7.13	8788	
+pgo	14	bucket:kernel	kernel	1.94	2391	
+pgo	15	bucket:other-binary	other-binary	1.02	1265	
+pgo	16	bucket:plt	plt	0.00	0	
+pgo	17	bucket:unknown	unknown	0.00	0	
+pgo	18	bucket:vdso	vdso	0.00	0	
+pgo-bolt	1	named	tokei::language::syntax::SyntaxCounter::perform_multi_line_analysis	60.75	78314	60.75@_RNvMs0_NtNtCsf67V95n9PEl_5tokei8language6syntaxNtB5_13SyntaxCounter27perform_multi_line_analysis
+pgo-bolt	2	named	tokei::language::language_type::LanguageType::parse_lines	14.33	18482	8.71@_RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines;5.62@_RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines
+pgo-bolt	3	named	aho_corasick::automaton::try_find_fwd	13.99	18040	13.99@_RINvNtCsjCCPXjlZggH_12aho_corasick9automaton12try_find_fwdRNtNtB4_3dfa3DFAEB4_
+pgo-bolt	4	named	realloc	0.19	248	0.19@realloc
+pgo-bolt	5	named	globset::BasenameLiteralStrategy::matches_into	0.16	206	0.16@_RNvMsa_Cs503vukdv9fB_7globsetNtB5_23BasenameLiteralStrategy12matches_into
+pgo-bolt	6	named	globset::GlobSet::matches_candidate_into	0.16	206	0.16@_RNvMs3_Cs503vukdv9fB_7globsetNtB5_7GlobSet22matches_candidate_into
+pgo-bolt	7	named	regex_automata::hybrid::search::find_overlapping_fwd	0.15	191	0.15@_RNvNtNtCs4MMXEedVAtq_14regex_automata6hybrid6search20find_overlapping_fwd
+pgo-bolt	8	named	globset::LiteralStrategy::matches_into	0.15	188	0.15@_RNvMs9_Cs503vukdv9fB_7globsetNtB5_15LiteralStrategy12matches_into
+pgo-bolt	9	named	cfree	0.13	165	0.13@cfree
+pgo-bolt	10	named	__aarch64_cas4_acq	0.12	161	0.12@__aarch64_cas4_acq.cold.0
+pgo-bolt	11	named	ignore::dir::Ignore::matched_dir_entry	0.12	153	0.12@_RNvMs_NtCs5VPy2gDIw9D_6ignore3dirNtB4_6Ignore17matched_dir_entry
+pgo-bolt	12	bucket:unshown	unshown	7.25	9342	
+pgo-bolt	13	bucket:kernel	kernel	1.64	2117	
+pgo-bolt	14	bucket:other-binary	other-binary	0.85	1099	
+pgo-bolt	15	bucket:plt	plt	0.00	0	
+pgo-bolt	16	bucket:unknown	unknown	0.00	0	
+pgo-bolt	17	bucket:vdso	vdso	0.00	0	

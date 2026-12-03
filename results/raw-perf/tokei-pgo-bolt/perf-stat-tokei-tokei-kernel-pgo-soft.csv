@@ -1,0 +1,61 @@
+# app=tokei scenario=tokei-kernel variant=pgo runs=10 pin=6,7 events=task-clock,context-switches,cpu-migrations,page-faults,instructions
+# run=1
+7113.72,msec,task-clock,7113724380,100.00,2.000,CPUs utilized
+10248,,context-switches,7113723690,100.00,1.441,K/sec
+6,,cpu-migrations,7113724020,100.00,0.843,/sec
+17066,,page-faults,7113723850,100.00,2.399,K/sec
+49381347080,,instructions,7113723640,100.00,,
+# run=2
+6884.95,msec,task-clock,6884952630,100.00,2.000,CPUs utilized
+1381,,context-switches,6884953150,100.00,200.582,/sec
+6,,cpu-migrations,6884953860,100.00,0.871,/sec
+14562,,page-faults,6884953990,100.00,2.115,K/sec
+49287409330,,instructions,6884954060,100.00,,
+# run=3
+7014.94,msec,task-clock,7014938750,100.00,2.000,CPUs utilized
+7527,,context-switches,7014938320,100.00,1.073,K/sec
+6,,cpu-migrations,7014938870,100.00,0.855,/sec
+16523,,page-faults,7014939160,100.00,2.355,K/sec
+49351061285,,instructions,7014938930,100.00,,
+# run=4
+6875.25,msec,task-clock,6875245440,100.00,2.000,CPUs utilized
+1411,,context-switches,6875245790,100.00,205.229,/sec
+5,,cpu-migrations,6875246580,100.00,0.727,/sec
+15414,,page-faults,6875246780,100.00,2.242,K/sec
+49292786629,,instructions,6875246950,100.00,,
+# run=5
+6916.33,msec,task-clock,6916326760,100.00,2.000,CPUs utilized
+2843,,context-switches,6916328220,100.00,411.056,/sec
+5,,cpu-migrations,6916328790,100.00,0.723,/sec
+15879,,page-faults,6916329020,100.00,2.296,K/sec
+49302216557,,instructions,6916328820,100.00,,
+# run=6
+6902.26,msec,task-clock,6902262220,100.00,2.000,CPUs utilized
+1830,,context-switches,6902261780,100.00,265.130,/sec
+9,,cpu-migrations,6902262410,100.00,1.304,/sec
+16632,,page-faults,6902263330,100.00,2.410,K/sec
+49306875313,,instructions,6902263410,100.00,,
+# run=7
+7011.91,msec,task-clock,7011908750,100.00,2.000,CPUs utilized
+7076,,context-switches,7011908470,100.00,1.009,K/sec
+5,,cpu-migrations,7011908990,100.00,0.713,/sec
+15115,,page-faults,7011909410,100.00,2.156,K/sec
+49344154329,,instructions,7011909370,100.00,,
+# run=8
+7039.78,msec,task-clock,7039782740,100.00,2.000,CPUs utilized
+7742,,context-switches,7039783210,100.00,1.100,K/sec
+6,,cpu-migrations,7039783900,100.00,0.852,/sec
+15882,,page-faults,7039784110,100.00,2.256,K/sec
+49347511928,,instructions,7039784100,100.00,,
+# run=9
+6885.20,msec,task-clock,6885197070,100.00,2.000,CPUs utilized
+1557,,context-switches,6885196650,100.00,226.137,/sec
+6,,cpu-migrations,6885197400,100.00,0.871,/sec
+16310,,page-faults,6885197870,100.00,2.369,K/sec
+49268863133,,instructions,6885198120,100.00,,
+# run=10
+7022.01,msec,task-clock,7022009890,100.00,2.000,CPUs utilized
+6302,,context-switches,7022009920,100.00,897.464,/sec
+5,,cpu-migrations,7022010180,100.00,0.712,/sec
+16383,,page-faults,7022010830,100.00,2.333,K/sec
+49333926022,,instructions,7022010740,100.00,,

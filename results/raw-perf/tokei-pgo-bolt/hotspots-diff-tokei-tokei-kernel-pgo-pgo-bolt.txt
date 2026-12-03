@@ -1,0 +1,581 @@
+# Event 'cycles'
+#
+# Baseline  Delta Abs  Shared Object          Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+# ........  .........  .....................  .....................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+              +44.49%  tokei                  [.] _RNvMs0_NtNtCsf67V95n9PEl_5tokei8language6syntaxNtB5_13SyntaxCounter27perform_multi_line_analysis
+              +14.89%  tokei                  [.] _RINvNtCsjCCPXjlZggH_12aho_corasick9automaton12try_find_fwdRNtNtB4_3dfa3DFAEB4_
+              +14.62%  tokei                  [.] _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines
+    17.88%     -1.16%  [unknown]              [k] 0xffffae20f8056a94
+     4.81%     -0.63%  libc.so.6              [.] 0x0000000000082840
+     0.26%     -0.26%  tokei                  [.] __aarch64_cas4_acq
+               +0.25%  tokei                  [.] __aarch64_cas4_acq.cold.0
+               +0.23%  tokei                  [.] _RNvMs3_Cs503vukdv9fB_7globsetNtB5_7GlobSet22matches_candidate_into
+               +0.18%  tokei                  [.] _RNvNtNtCs4MMXEedVAtq_14regex_automata6hybrid6search20find_overlapping_fwd
+               +0.17%  tokei                  [.] _RNvXs_NtNtCs6zurwb5iyfg_5rayon4iter8for_eachINtB4_15ForEachConsumerNCINvNtNtCsf67V95n9PEl_5tokei5utils2fs13get_all_filesReEs5_0EINtNtB6_8plumbing6FolderTNtNtCs5VPy2gDIw9D_6ignore4walk8DirEntryNtNtNtB1c_8language13language_type12LanguageTypeEE7consumeCs7BnR2UFf9Os_5tokei
+               +0.17%  tokei                  [.] _RNvMs9_Cs503vukdv9fB_7globsetNtB5_15LiteralStrategy12matches_into
+               +0.16%  tokei                  [.] _RNvMsa_Cs503vukdv9fB_7globsetNtB5_23BasenameLiteralStrategy12matches_into
+     0.50%     -0.15%  libc.so.6              [.] realloc
+               +0.14%  tokei                  [.] _RNvNtNtCsf67V95n9PEl_5tokei5utils2fs12get_filename
+               +0.12%  tokei                  [.] _RNvMs_NtCs5VPy2gDIw9D_6ignore3dirNtB4_6Ignore17matched_dir_entry
+               +0.12%  tokei                  [.] _RINvXs0_NtNtCs6zurwb5iyfg_5rayon4iter10par_bridgeRINtB6_20IterParallelProducerNtNtCsasJMnK1s4Xg_13grep_searcher5lines8LineIterENtNtB8_8plumbing17UnindexedProducer9fold_withINtNtB8_3map9MapFolderINtNtB8_6reduce12ReduceFolderNCNCINvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB3J_12LanguageType16parse_from_sliceINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEs0_0s0_0TjjjEENCB3B_0EEB3N_
+               +0.11%  tokei                  [.] _RNvMsg_NtCs5VPy2gDIw9D_6ignore4walkNtB5_6Worker3run
+               +0.11%  tokei                  [.] _RINvNtCsiJQpryS4dMO_3std2io19default_read_to_endINtCsfDnIkqGNjit_14encoding_rs_io17DecodeReaderBytesNtNtB4_2fs4FileINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECsf67V95n9PEl_5tokei
+     0.10%     -0.10%  tokei                  [.] __aarch64_cas8_acq
+               +0.10%  tokei                  [.] _RNvNtNtCs4MMXEedVAtq_14regex_automata6hybrid6search8find_fwd
+               +0.10%  tokei                  [.] _RINvYINtNtNtNtCs1PSvWdNe04r_4core4iter8adapters3rev3RevNtNtCsiJQpryS4dMO_3std4path10ComponentsENtNtNtBa_6traits8iterator8Iterator5eq_byB3_NCINvYB3_B1v_2eqB3_E0ECs5VPy2gDIw9D_6ignore
+               +0.10%  tokei                  [.] __aarch64_cas8_acq.cold.0
+     0.10%     -0.09%  tokei                  [.] __aarch64_cas8_acq_rel
+               +0.09%  tokei                  [.] __aarch64_cas8_acq_rel.cold.0
+               +0.08%  tokei                  [.] __aarch64_cas1_acq.cold.0
+               +0.08%  tokei                  [.] _RNvMs0_NtNtCsf67V95n9PEl_5tokei8language6syntaxNtB5_13SyntaxCounter3new
+               +0.08%  tokei                  [.] _RNvXsf_NtNtCsjCCPXjlZggH_12aho_corasick4util9prefilterNtB5_13StartBytesTwoNtB5_10PrefilterI7find_in
+               +0.07%  tokei                  [.] _RNvMs1_NtNtCsPH5JnqPSu_17crossbeam_channel7flavors4listINtB5_7ChannelNtNtCs5VPy2gDIw9D_6ignore4walk8DirEntryE4recvCs7BnR2UFf9Os_5tokei
+               +0.06%  tokei                  [.] _RINvMs_NtCs5VPy2gDIw9D_6ignore9gitignoreNtB5_9Gitignore16matched_strippedRNtNtCsiJQpryS4dMO_3std4path4PathEB7_.llvm.14984360138551439725
+     0.06%     -0.06%  tokei                  [.] __aarch64_cas1_acq
+               +0.06%  tokei                  [.] _RNvXsb_NtNtCsjCCPXjlZggH_12aho_corasick4util9prefilterNtB5_12RareBytesTwoNtB5_10PrefilterI7find_in
+               +0.06%  tokei                  [.] _RNvMse_Cs503vukdv9fB_7globsetNtB5_25RequiredExtensionStrategy12matches_into
+               +0.05%  tokei                  [.] _RNCINvNtCsho1xTgdH8j6_10rayon_core4join12join_contextNCINvNtNtCs6zurwb5iyfg_5rayon4iter8plumbing34bridge_unindexed_producer_consumerRINtNtBW_10par_bridge20IterParallelProducerNtNtCsasJMnK1s4Xg_13grep_searcher5lines8LineIterEINtNtBW_3map11MapConsumerINtNtBW_6reduce14ReduceConsumerNCNCINvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4E_12LanguageType16parse_from_sliceINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEs0_0s0_0NCB4w_s_0ENCB4w_0EE0NCBR_s_0TjjjEB7c_E0B4I_.llvm.6709354780451985834
+               +0.05%  tokei                  [.] _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType5parse
+               +0.05%  tokei                  [.] _RNvXs2_Cs7eC8sXuxUc5_7dashmapINtB5_7DashMapNtNtNtCsf67V95n9PEl_5tokei8language13language_type12LanguageTypeINtNtCslCeoZNrCoNQ_5alloc4sync3ArcNtNtBJ_6syntax14SharedMatchersEEINtNtB5_1t3MapBF_B1H_NtNtNtCsiJQpryS4dMO_3std4hash6random11RandomStateE6__entryBL_
+               +0.05%  tokei                  [.] _RINvNtCsjCCPXjlZggH_12aho_corasick9automaton24try_find_overlapping_fwdRNtNtB4_3dfa3DFAEB4_
+               +0.05%  tokei                  [.] _RINvMs7_Cs503vukdv9fB_7globsetNtB6_9Candidate3newNtNtCsiJQpryS4dMO_3std4path4PathECs5VPy2gDIw9D_6ignore
+               +0.04%  tokei                  [.] _RNvMs1_NtNtCsPH5JnqPSu_17crossbeam_channel7flavors4listINtB5_7ChannelNtNtCs5VPy2gDIw9D_6ignore4walk8DirEntryE4sendCs7BnR2UFf9Os_5tokei
+               +0.04%  tokei                  [.] _RNvMNtCsf67V95n9PEl_5tokei8languageNtB2_8Language10add_report
+               +0.04%  tokei                  [.] _RINvMs0_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB6_12LanguageType9from_pathRNtNtCsiJQpryS4dMO_3std4path4PathECs7BnR2UFf9Os_5tokei
+               +0.04%  tokei                  [.] _RINvMs_NtCs5VPy2gDIw9D_6ignore9gitignoreNtB5_9Gitignore5stripNtNtCsiJQpryS4dMO_3std4path4PathEB7_.llvm.14984360138551439725
+               +0.03%  tokei                  [.] _RINvNtNtCs6zurwb5iyfg_5rayon4iter8plumbing34bridge_unindexed_producer_consumerRINtNtB4_10par_bridge20IterParallelProducerNtNtCsasJMnK1s4Xg_13grep_searcher5lines8LineIterEINtNtB4_3map11MapConsumerINtNtB4_6reduce14ReduceConsumerNCNCINvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB3M_12LanguageType16parse_from_sliceINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEs0_0s0_0NCB3E_s_0ENCB3E_0EEB3Q_
+               +0.03%  tokei                  [.] _RNCINvNtCsho1xTgdH8j6_10rayon_core4join12join_contextNCINvNvB4_4join4callNtNtCsf67V95n9PEl_5tokei5stats9CodeStatsNCINvMs_NtNtB1d_8language13language_typeNtB1V_12LanguageType16parse_from_sliceINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEs_0E0NCIBS_TjjjENCB1P_s0_0E0B19_B3O_E0B1d_.llvm.6709354780451985834
+               +0.03%  tokei                  [.] _RNvMs0_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB5_12LanguageType19from_file_extension
+               +0.03%  tokei                  [.] _RNvMs3_NtCsjCCPXjlZggH_12aho_corasick3dfaNtB5_7Builder22finish_build_one_start
+               +0.03%  tokei                  [.] _RINvXs0_NtNtCsjCCPXjlZggH_12aho_corasick4util8remapperNtNtNtBa_3nfa13noncontiguous3NFANtB6_10Remappable5remapNCINvMB6_NtB6_8Remapper5remapBQ_E0EBa_
+               +0.03%  tokei                  [.] _RNvMs2_NtNtNtCs4MMXEedVAtq_14regex_automata4util4pool5innerINtB5_4PoolNtNtNtBb_4meta5regex5CacheINtNtCslCeoZNrCoNQ_5alloc5boxed3BoxDINtNtNtCs1PSvWdNe04r_4core3ops8function2FnuEp6OutputB16_NtNtB2d_6marker4SendNtNtNtB2d_5panic11unwind_safe13RefUnwindSafeNtB3m_10UnwindSafeNtB32_4SyncEL_EE8get_slowCs503vukdv9fB_7globset
+               +0.03%  tokei                  [.] _RINvXs0_NtNtCs6zurwb5iyfg_5rayon4iter10par_bridgeRINtB6_20IterParallelProducerINtNtCsPH5JnqPSu_17crossbeam_channel7channel8IntoIterNtNtCs5VPy2gDIw9D_6ignore4walk8DirEntryEENtNtB8_8plumbing17UnindexedProducer9fold_withINtNtB8_10filter_map15FilterMapFolderINtNtB8_8for_each15ForEachConsumerNCINvNtNtCsf67V95n9PEl_5tokei5utils2fs13get_all_filesReEs5_0ENCB4E_s4_0EECs7BnR2UFf9Os_5tokei
+               +0.03%  tokei                  [.] _RNvNtCs503vukdv9fB_7globset8pathutil9file_name
+               +0.03%  tokei                  [.] _RNvXs0_CsfDnIkqGNjit_14encoding_rs_ioINtB5_17DecodeReaderBytesNtNtCsiJQpryS4dMO_3std2fs4FileINtNtCslCeoZNrCoNQ_5alloc3vec3VechEENtNtB12_2io4Read4readCsf67V95n9PEl_5tokei
+               +0.02%  tokei                  [.] _RNvMsn_NtCslCeoZNrCoNQ_5alloc4syncINtB5_3ArcNtNtCs5VPy2gDIw9D_6ignore3dir11IgnoreInnerE9drop_slowBK_
+               +0.02%  tokei                  [.] _RNvMs_NtNtCsjCCPXjlZggH_12aho_corasick3nfa13noncontiguousNtB4_3NFA15init_full_state.llvm.12918838775841682064
+               +0.02%  tokei                  [.] _RNvXsg_NtNtCsjCCPXjlZggH_12aho_corasick4util9prefilterNtB5_15StartBytesThreeNtB5_10PrefilterI7find_in
+               +0.02%  tokei                  [.] _RNvMs2_NtNtNtCs4MMXEedVAtq_14regex_automata4util4pool5innerINtB5_4PoolNtNtB9_6search10PatternSetINtNtCslCeoZNrCoNQ_5alloc5boxed3BoxDINtNtNtCs1PSvWdNe04r_4core3ops8function2FnuEp6OutputB16_NtNtB2d_6marker4SendNtNtNtB2d_5panic11unwind_safe13RefUnwindSafeNtB3m_10UnwindSafeNtB32_4SyncEL_EE8get_slowCs503vukdv9fB_7globset
+               +0.02%  tokei                  [.] _RNvMs4_NtCs4JbFOhtUce1_15crossbeam_deque5dequeINtB5_6WorkerNtNtCsho1xTgdH8j6_10rayon_core3job6JobRefE3popCsf67V95n9PEl_5tokei
+               +0.02%  tokei                  [.] _RNvMs8_NtNtCsjCCPXjlZggH_12aho_corasick3nfa13noncontiguousNtB5_8Compiler7densify
+               +0.02%  tokei                  [.] _RNvMs_NtCs5VPy2gDIw9D_6ignore3dirNtB4_6Ignore14add_child_path
+               +0.02%  tokei                  [.] _RNvMs0_NtCsfDnIkqGNjit_14encoding_rs_io4utilINtB5_9BomPeekerNtNtCsiJQpryS4dMO_3std2fs4FileE8peek_bomCsf67V95n9PEl_5tokei
+               +0.02%  tokei                  [.] _RNvMs2_NtNtNtCs4MMXEedVAtq_14regex_automata4util4pool5innerINtB5_4PoolINtNtCslCeoZNrCoNQ_5alloc3vec3VecjEFEB16_E8get_slowCs5VPy2gDIw9D_6ignore
+     0.02%     -0.02%  libc.so.6              [.] __lll_lock_wake_private
+               +0.02%  tokei                  [.] _RNCNCINvNtNtCsf67V95n9PEl_5tokei5utils2fs13get_all_filesReEs3_00Cs7BnR2UFf9Os_5tokei.llvm.11191053152663418048
+               +0.02%  tokei                  [.] _RNvNtNtCsf67V95n9PEl_5tokei5utils2fs13get_extension
+     0.15%     -0.01%  libc.so.6              [.] malloc
+               +0.01%  tokei                  [.] _RNvMs4_NtCs4JbFOhtUce1_15crossbeam_deque5dequeINtB5_6WorkerNtNtCs5VPy2gDIw9D_6ignore4walk7MessageE3popBZ_
+               +0.01%  tokei                  [.] _RINvMs7_NtNtCsjCCPXjlZggH_12aho_corasick3nfa13noncontiguousNtB6_7Builder5buildRINtNtCslCeoZNrCoNQ_5alloc3vec3VecNtNtB1k_6string6StringERB1M_ECs503vukdv9fB_7globset
+     0.02%     -0.01%  libc.so.6              [.] __lll_lock_wait_private
+               +0.01%  tokei                  [.] _RINvXs_NtNtCs6zurwb5iyfg_5rayon4iter10par_bridgeINtB5_10IterBridgeNtNtCsasJMnK1s4Xg_13grep_searcher5lines8LineIterENtB7_16ParallelIterator15drive_unindexedINtNtB7_3map11MapConsumerINtNtB7_6reduce14ReduceConsumerNCNCINvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB3x_12LanguageType16parse_from_sliceINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEs0_0s0_0NCB3p_s_0ENCB3p_0EEB3B_
+     0.05%     -0.01%  libc.so.6              [.] __libc_calloc
+               +0.01%  tokei                  [.] _RNvMs8_NtNtCsjCCPXjlZggH_12aho_corasick3nfa13noncontiguousNtB5_8Compiler24set_anchored_start_state
+     0.07%     -0.01%  tokei                  [.] _ZN3std4path10Components25parse_next_component_back17hcc418d75e0cac3a7E.llvm.7587400899523161289
+               +0.01%  tokei                  [.] _RNvXsc_NtCs5VPy2gDIw9D_6ignore4walkNtB5_12FnVisitorImpNtB5_15ParallelVisitor5visit
+     0.06%     -0.01%  libc.so.6              [.] memcmp
+               +0.01%  tokei                  [.] _RINvXsa_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB6_12LanguageTypeNtNtCs1PSvWdNe04r_4core4hash4Hash4hashNtNtNtCsiJQpryS4dMO_3std4hash6random13DefaultHasherEBa_
+               +0.01%  tokei                  [.] _RNvMsn_NtCslCeoZNrCoNQ_5alloc4syncINtB5_3ArcINtNtNtCs4MMXEedVAtq_14regex_automata4util4pool4PoolINtNtB7_3vec3VecjEEE9drop_slowCs5VPy2gDIw9D_6ignore
+               +0.01%  tokei                  [.] _RNvNtNtCs4MMXEedVAtq_14regex_automata4util11determinize4next
+               +0.01%  tokei                  [.] _RNvMs8_NtNtCsjCCPXjlZggH_12aho_corasick3nfa13noncontiguousNtB5_8Compiler24fill_failure_transitions
+               +0.01%  tokei                  [.] _RNvMs1_NtNtCsjCCPXjlZggH_12aho_corasick4util9prefilterNtB5_7Builder5build
+               +0.01%  tokei                  [.] _RNvXsa_NtCslCeoZNrCoNQ_5alloc3vecINtB5_3VecNtNtCsf67V95n9PEl_5tokei5stats6ReportENtNtCs1PSvWdNe04r_4core5clone5Clone5cloneBJ_
+               +0.01%  tokei                  [.] _RINvNtCs5VPy2gDIw9D_6ignore8pathutil9file_nameNtNtCsiJQpryS4dMO_3std4path4PathEB4_
+               +0.01%  tokei                  [.] _RINvNvMs2_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECsf67V95n9PEl_5tokei
+               +0.01%  tokei                  [.] _RNvMsz_NtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3mapINtB5_8IntoIterNtNtNtCsf67V95n9PEl_5tokei8language13language_type12LanguageTypeNtNtB1d_5stats9CodeStatsE10dying_nextB1d_.llvm.4136557747111321273
+               +0.01%  tokei                  [.] _RINvNtCs5VPy2gDIw9D_6ignore3dir16create_gitignoreReEB4_
+               +0.01%  tokei                  [.] _RNvNtNtCs4MMXEedVAtq_14regex_automata4util11determinize15epsilon_closure
+               +0.01%  tokei                  [.] _RNvMs7_NtNtCs4MMXEedVAtq_14regex_automata6hybrid3dfaNtB5_7Builder14build_from_nfa
+     0.01%     -0.01%  tokei                  [.] std::sys::fs::unix::File::open_c
+     0.04%     -0.01%  tokei                  [.] <std::path::Components as core::iter::traits::double_ended::DoubleEndedIterator>::next_back
+               +0.01%  tokei                  [.] _RNvMs0_NtNtNtCs4MMXEedVAtq_14regex_automata3nfa8thompson3nfaNtB5_5Inner8into_nfa
+               +0.01%  tokei                  [.] _RNvMs3_NtNtCs4MMXEedVAtq_14regex_automata6hybrid3dfaNtB5_4Lazy10init_cache
+               +0.01%  tokei                  [.] _RNvMs4_NtCs4JbFOhtUce1_15crossbeam_deque5dequeINtB5_6WorkerNtNtCs5VPy2gDIw9D_6ignore4walk7MessageE6resizeBZ_.llvm.9369256292580106927
+               +0.00%  tokei                  [.] _RINvNvNtNtCs6zurwb5iyfg_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB8_3vec13DrainProducerTRNtNtNtCsf67V95n9PEl_5tokei8language13language_type12LanguageTypeQNtB1K_8LanguageEEINtNtB6_8for_each15ForEachConsumerNCINvMs0_NtB1K_9languagesNtB3H_9Languages14get_statisticsReE0EECs7BnR2UFf9Os_5tokei
+               +0.00%  tokei                  [.] _RINvNvNtCsiJQpryS4dMO_3std2io19default_read_to_end16small_probe_readINtCsfDnIkqGNjit_14encoding_rs_io17DecodeReaderBytesNtNtB6_2fs4FileINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECsf67V95n9PEl_5tokei
+               +0.00%  tokei                  [.] _RNvXNtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3mapINtB2_8BTreeMapNtNtNtCsf67V95n9PEl_5tokei8language13language_type12LanguageTypeNtNtB1a_5stats9CodeStatsENtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4dropB1a_
+               +0.00%  tokei                  [.] _RNvXs2_NtNtCs4MMXEedVAtq_14regex_automata4meta8strategyNtB5_4CoreNtB5_8Strategy8is_match.llvm.16330663884614018219
+               +0.00%  tokei                  [.] _RNvXsm_NtCsPH5JnqPSu_17crossbeam_channel7channelINtB5_8IntoIterNtNtCs5VPy2gDIw9D_6ignore4walk8DirEntryENtNtNtNtCs1PSvWdNe04r_4core4iter6traits8iterator8Iterator4nextCs7BnR2UFf9Os_5tokei
+               +0.00%  tokei                  [.] _RNvMs1_NtNtNtCs4MMXEedVAtq_14regex_automata4util4pool5innerINtB5_4PoolINtNtCslCeoZNrCoNQ_5alloc3vec3VecjEFEB16_E3newCs5VPy2gDIw9D_6ignore
+     0.00%     -0.00%  tokei                  [.] _ZN3std3sys2fs4unix4File4open28_$u7b$$u7b$closure$u7d$$u7d$17he5d754a2d3462c4cE.llvm.16436653090478905722
+               +0.00%  tokei                  [.] _RNvMs5_Cs503vukdv9fB_7globsetNtB5_14GlobSetBuilder5build
+     0.00%     +0.00%  tokei                  [.] __aarch64_ldadd8_relax
+     0.05%     -0.00%  tokei                  [.] __aarch64_ldset8_acq_rel
+     0.18%     -0.00%  libc.so.6              [.] cfree
+     0.01%     -0.00%  tokei                  [.] realloc@plt
+     0.01%     -0.00%  libc.so.6              [.] __fstat64
+               +0.00%  tokei                  [.] _RNvMs2_NtCsPH5JnqPSu_17crossbeam_channel7channelINtB5_6SenderNtNtCs5VPy2gDIw9D_6ignore4walk8DirEntryE4sendCs7BnR2UFf9Os_5tokei
+               +0.00%  tokei                  [.] _RNvXs3_NtNtCs1PSvWdNe04r_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCs4MMXEedVAtq_14regex_automata.llvm.3269208808681802469
+               +0.00%  tokei                  [.] _RNvMs0_NtCs5VPy2gDIw9D_6ignore9gitignoreNtB5_16GitignoreBuilder5build
+               +0.00%  tokei                  [.] _RNvNtNtCs4MMXEedVAtq_14regex_automata4util11determinize14add_nfa_states
+               +0.00%  tokei                  [.] _RNvNtNtCs8rzG3bJ1fkJ_6memchr6memmem8searcher18searcher_kind_neon
+     0.01%     +0.00%  libc.so.6              [.] getdents64
+     0.03%     -0.00%  libc.so.6              [.] statx
+               +0.00%  tokei                  [.] _RNvNtCs503vukdv9fB_7globset4glob23char_to_escaped_literal
+               +0.00%  tokei                  [.] _RNvXNtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3mapINtB2_8BTreeMapNtNtNtCsf67V95n9PEl_5tokei8language13language_type12LanguageTypeNtNtB1a_5stats9CodeStatsENtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4dropCs7BnR2UFf9Os_5tokei
+               +0.00%  tokei                  [.] _RNvXsa_NtCslCeoZNrCoNQ_5alloc3vecINtB5_3VecNtNtCs5VPy2gDIw9D_6ignore9gitignore4GlobENtNtCs1PSvWdNe04r_4core5clone5Clone5cloneBJ_
+     0.01%     -0.00%  tokei                  [.] __aarch64_ldadd8_rel
+               +0.00%  tokei                  [.] _RNvMs3_NtNtCs4MMXEedVAtq_14regex_automata6hybrid3dfaNtB5_4Lazy16cache_next_state
+               +0.00%  tokei                  [.] _RNvMs8_NtCs503vukdv9fB_7globset4globNtB5_11GlobBuilder5build
+               +0.00%  tokei                  [.] _RNvXs0_NtCsf67V95n9PEl_5tokei5statsNtB5_9CodeStatsINtNtNtCs1PSvWdNe04r_4core3ops5arith9AddAssignRBx_E10add_assign
+     0.00%     +0.00%  tokei                  [.] _ZN3std3sys2fs4unix9try_statx17h62c04ffb772d4d49E.llvm.16436653090478905722
+     0.04%     -0.00%  tokei                  [.] alloc::str::<impl str>::to_lowercase
+     0.00%     -0.00%  tokei                  [.] open64@plt
+               +0.00%  tokei                  [.] _RNvNtNtCs4MMXEedVAtq_14regex_automata4meta8strategy3new
+     0.02%     -0.00%  tokei                  [.] <core::str::lossy::Utf8Chunks as core::iter::traits::iterator::Iterator>::next
+     0.02%     -0.00%  libc.so.6              [.] readdir64
+     0.01%     -0.00%  tokei                  [.] memset@plt
+               +0.00%  tokei                  [.] _RNvMs0_NtNtNtCs4MMXEedVAtq_14regex_automata3nfa8thompson3nfaNtB5_5Inner3add
+               +0.00%  tokei                  [.] _RNvMs2_NtNtNtCs4MMXEedVAtq_14regex_automata3nfa8thompson8compilerNtB5_8Compiler1c
+               +0.00%  tokei                  [.] _RNvMs4_NtCslCeoZNrCoNQ_5alloc7raw_vecNtB5_11RawVecInner11finish_growCs4MMXEedVAtq_14regex_automata.llvm.11127165058485752605
+     0.03%     -0.00%  tokei                  [.] std::path::Path::_join
+     0.01%     -0.00%  tokei                  [.] alloc::string::String::from_utf8_lossy
+     0.00%     -0.00%  libc.so.6              [.] __mprotect
+               +0.00%  tokei                  [.] _RINvMs6_NtCsjCCPXjlZggH_12aho_corasick11ahocorasickNtB6_18AhoCorasickBuilder5buildRSReRB1k_ECsf67V95n9PEl_5tokei
+               +0.00%  tokei                  [.] _RNvMs1_NtCscgl8EBlkIYp_9hashbrown3mapINtB5_7HashMapNtNtNtNtCs4MMXEedVAtq_14regex_automata4util11determinize5state5StateNtNtNtBV_6hybrid2id11LazyStateIDNtNtNtCsiJQpryS4dMO_3std4hash6random11RandomStateE6insertBV_
+               +0.00%  tokei                  [.] _RNvMs5_NtCsdDZVXxO2w1n_15crossbeam_epoch8internalNtB5_6Global8push_bag.llvm.12164277353932994687
+               +0.00%  tokei                  [.] _RNvMs9_NtCs503vukdv9fB_7globset4globNtB5_6Tokens15tokens_to_regex
+     0.03%     -0.00%  libc.so.6              [.] open64
+               +0.00%  tokei                  [.] _RNvCs7aVL0sZ4snK_12regex_syntax11escape_into
+               +0.00%  tokei                  [.] _RNvMs4_NtCslCeoZNrCoNQ_5alloc7raw_vecNtB5_11RawVecInner11finish_growCs503vukdv9fB_7globset.llvm.2123858865179863697
+               +0.00%  tokei                  [.] _RNvMs4_NtCslCeoZNrCoNQ_5alloc7raw_vecNtB5_11RawVecInner11finish_growCs7aVL0sZ4snK_12regex_syntax.llvm.2840914581647095705
+               +0.00%  tokei                  [.] _RNvMs7_NtNtCs4MMXEedVAtq_14regex_automata4meta8wrappersNtB5_6Hybrid3new
+               +0.00%  tokei                  [.] _RNvMs_NtNtNtCs4MMXEedVAtq_14regex_automata3nfa8thompson7builderNtB4_7Builder5build
+     0.01%     -0.00%  tokei                  [.] _ZN5alloc7raw_vec20RawVecInner$LT$A$GT$11finish_grow17h535aede3ada9d61dE.llvm.6279686882940318061
+     0.00%     -0.00%  tokei                  [.] core::slice::memchr::memchr_aligned
+     0.00%     -0.00%  dash                   [.] 0x0000000000004360
+               +0.00%  tokei                  [.] _RINvMs4_NtNtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3map5entryINtB6_5EntryNtNtNtCsf67V95n9PEl_5tokei8language13language_type12LanguageTypeNtB1h_8LanguageE14or_insert_withNvMB1h_B2f_3newECs7BnR2UFf9Os_5tokei
+               +0.00%  tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtNtCs4MMXEedVAtq_14regex_automata4meta8strategy4CoreEBM_
+               +0.00%  tokei                  [.] _RNvMNtCscgl8EBlkIYp_9hashbrown11rustc_entryINtNtB4_3map7HashMapINtNtCslCeoZNrCoNQ_5alloc3vec3VechEIB10_jEINtNtCs1PSvWdNe04r_4core4hash18BuildHasherDefaultNtNtCs503vukdv9fB_7globset3fnv6HasherEE11rustc_entryB2w_
+               +0.00%  tokei                  [.] _RNvMs1_NtNtCs4MMXEedVAtq_14regex_automata6hybrid3dfaNtB5_5Cache3new
+     0.00%     +0.00%  libc.so.6              [.] __close
+     0.01%     +0.00%  tokei                  [.] bcmp@plt
+     0.01%     -0.00%  libc.so.6              [.] read
+               +0.00%  tokei                  [.] _RINvNvMs2_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs4MMXEedVAtq_14regex_automata
+               +0.00%  tokei                  [.] _RINvYINtNtNtCs1PSvWdNe04r_4core3str4iter5SplitNtB8_12IsWhitespaceENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNvB12_4find5checkReQNtB8_10IsNotEmptyE0INtNtNtBa_3ops12control_flow11ControlFlowB2d_EECs7BnR2UFf9Os_5tokei
+               +0.00%  tokei                  [.] _RNvMNtCs503vukdv9fB_7globset4globNtB2_13MatchStrategy3new
+               +0.00%  tokei                  [.] _RNvMNtNtNtCs4MMXEedVAtq_14regex_automata3nfa8thompson10range_trieNtB2_9RangeTrie5clear
+               +0.00%  tokei                  [.] _RNvMs0_NtNtNtCs4MMXEedVAtq_14regex_automata3nfa8thompson3nfaNtB5_5Inner5remap
+               +0.00%  tokei                  [.] _RNvMs2_NtNtCs7aVL0sZ4snK_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE4charB9_
+               +0.00%  tokei                  [.] _RNvMs3_NtNtCs4MMXEedVAtq_14regex_automata6hybrid3dfaNtB5_4Lazy14set_transition
+               +0.00%  tokei                  [.] _RNvXs2_NtNtCs7aVL0sZ4snK_12regex_syntax3hir9translateNtB5_11TranslatorINtNtNtB9_3ast7visitor7Visitor10visit_post
+               +0.00%  tokei                  [.] __aarch64_cas8_relax.cold.0
+     0.00%     +0.00%  tokei                  [.] free@plt
+     0.04%     -0.00%  tokei                  [.] core::ffi::c_str::CStr::from_bytes_with_nul
+     0.01%     -0.00%  tokei                  [.] alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle
+     0.00%     -0.00%  tokei                  [.] __aarch64_swp4_rel
+     0.00%     -0.00%  libc.so.6              [.] posix_memalign
+     0.00%     -0.00%  tokei                  [.] __aarch64_cas8_relax
+               +0.00%  tokei                  [.] _RINvNtCsiJQpryS4dMO_3std2io16append_to_stringNCNvYINtNtNtB2_8buffered9bufreader9BufReaderNtNtB4_2fs4FileENtB2_7BufRead9read_line0ECs5VPy2gDIw9D_6ignore
+               +0.00%  tokei                  [.] _RINvNtNtCs7aVL0sZ4snK_12regex_syntax3ast7visitor5visitNtNtNtB6_3hir9translate11TranslatorIEB6_
+               +0.00%  tokei                  [.] _RNCNvMs3_NtCsjCCPXjlZggH_12aho_corasick3dfaNtB7_7Builder22finish_build_one_starts_0B9_
+               +0.00%  tokei                  [.] _RNvMNtNtCs4MMXEedVAtq_14regex_automata4meta8wrappersNtB2_6PikeVM3new
+               +0.00%  tokei                  [.] _RNvMs0_NtCs5VPy2gDIw9D_6ignore9gitignoreNtB5_16GitignoreBuilder8add_line
+               +0.00%  tokei                  [.] _RNvMs1_NtCscCyZ98hcf18_11parking_lot9raw_mutexNtB5_8RawMutex9lock_slow
+               +0.00%  tokei                  [.] _RNvMs3_NtCs7aVL0sZ4snK_12regex_syntax3hirNtB5_3Hir6concat
+               +0.00%  tokei                  [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc3vecINtB5_3VecNtNtNtNtCs4MMXEedVAtq_14regex_automata3nfa8thompson3map16Utf8BoundedEntryE11extend_withBN_
+               +0.00%  tokei                  [.] _RNvMs4_NtCslCeoZNrCoNQ_5alloc7raw_vecNtB5_11RawVecInner11finish_growCsjCCPXjlZggH_12aho_corasick.llvm.13532089567504024709
+               +0.00%  tokei                  [.] _RNvMs5_NtCsdDZVXxO2w1n_15crossbeam_epoch8internalNtB5_6Global7collect
+               +0.00%  tokei                  [.] _RNvMs7_NtNtNtCs4MMXEedVAtq_14regex_automata3nfa8thompson6pikevmNtB5_12ActiveStates5reset.llvm.2200701555407489824
+               +0.00%  tokei                  [.] _RNvMsn_NtCslCeoZNrCoNQ_5alloc4syncINtB5_3ArcNtNtNtNtCs4MMXEedVAtq_14regex_automata3nfa8thompson3nfa5InnerE9drop_slowBO_
+               +0.00%  tokei                  [.] _RNvMsn_NtCslCeoZNrCoNQ_5alloc4syncINtB5_3ArcShE9drop_slowCs4MMXEedVAtq_14regex_automata
+               +0.00%  tokei                  [.] _RNvXs4_NtNtCsjCCPXjlZggH_12aho_corasick4util9prefilterNtB5_6MemmemNtB5_10PrefilterI7find_in
+               +0.00%  tokei                  [.] _RNvXso_NtCslCeoZNrCoNQ_5alloc3vecINtB5_3VecNtCs503vukdv9fB_7globset20GlobSetMatchStrategyENtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4dropCs5VPy2gDIw9D_6ignore
+     0.01%     -0.00%  tokei                  [.] malloc@plt
+     0.00%     -0.00%  tokei                  [.] _ZN4core3ops8function2Fn4call17hb9d029a9d8441f6eE.llvm.16436653090478905722
+     0.00%     -0.00%  tokei                  [.] std::sys::fs::read_dir
+     0.00%     -0.00%  tokei                  [.] __aarch64_cas1_rel
+               +0.00%  tokei                  [.] _RINvMs1_NtNtNtCs4MMXEedVAtq_14regex_automata3nfa8thompson8compilerNtB6_8Compiler19build_many_from_hirRNtNtCs7aVL0sZ4snK_12regex_syntax3hir3HirEBc_
+               +0.00%  tokei                  [.] _RINvMs6_NtCscgl8EBlkIYp_9hashbrown3rawINtB6_8RawTableTINtNtCslCeoZNrCoNQ_5alloc3vec3VechEIBR_jEEE14reserve_rehashNCINvNtB8_3map11make_hasherBQ_B1p_INtNtCs1PSvWdNe04r_4core4hash18BuildHasherDefaultNtNtCs503vukdv9fB_7globset3fnv6HasherEE0EB3c_
+               +0.00%  tokei                  [.] _RINvMs6_NtCscgl8EBlkIYp_9hashbrown3rawINtB6_8RawTableTNtNtNtNtCs4MMXEedVAtq_14regex_automata4util11determinize5state5StateNtNtNtBY_6hybrid2id11LazyStateIDEE14reserve_rehashNCINvNtB8_3map11make_hasherBQ_B1W_NtNtNtCsiJQpryS4dMO_3std4hash6random11RandomStateE0EBY_
+               +0.00%  tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtCs7aVL0sZ4snK_12regex_syntax3hir7HirKindEBK_
+               +0.00%  tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtNtCs4MMXEedVAtq_14regex_automata4meta5regex5CacheECs5VPy2gDIw9D_6ignore
+               +0.00%  tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtNtCs4MMXEedVAtq_14regex_automata6hybrid3dfa5CacheECs5VPy2gDIw9D_6ignore
+               +0.00%  tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtNtNtCs4MMXEedVAtq_14regex_automata3nfa8thompson8compiler8CompilerEBO_
+               +0.00%  tokei                  [.] _RINvNvMs2_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs503vukdv9fB_7globset
+               +0.00%  tokei                  [.] _RINvNvMs2_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs7aVL0sZ4snK_12regex_syntax
+               +0.00%  tokei                  [.] _RINvYNtNtNtCsiJQpryS4dMO_3std4hash6random11RandomStateNtNtCs1PSvWdNe04r_4core4hash11BuildHasher8hash_oneRShECs4MMXEedVAtq_14regex_automata
+               +0.00%  tokei                  [.] _RNvMs3_NtCsjCCPXjlZggH_12aho_corasick3dfaNtB5_7Builder24build_from_noncontiguous
+               +0.00%  tokei                  [.] _RNvMs3_NtNtCs7aVL0sZ4snK_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE19parse_with_commentsB9_.llvm.13066471345183645303
+               +0.00%  tokei                  [.] _RNvMs_NtNtNtCs4MMXEedVAtq_14regex_automata3nfa8thompson7builderNtB4_7Builder5patch
+               +0.00%  tokei                  [.] _RNvMsn_NtCslCeoZNrCoNQ_5alloc4syncINtB5_3ArcNtNtNtCs4MMXEedVAtq_14regex_automata4meta5regex6RegexIE9drop_slowCs503vukdv9fB_7globset
+               +0.00%  tokei                  [.] _RNvNtCsdVhiuk48GOm_11encoding_rs5utf_816utf8_valid_up_to
+               +0.00%  tokei                  [.] _RNvYNtNtCsjCCPXjlZggH_12aho_corasick3dfa3DFANtNtB6_9automaton9Automaton8try_findCsf67V95n9PEl_5tokei
+     0.00%     +0.00%  tokei                  [.] _ZN5alloc7raw_vec20RawVecInner$LT$A$GT$11finish_grow17hd869dbe3c9265b9dE.llvm.4652772090101414305
+     0.00%     +0.00%  libc.so.6              [.] malloc@plt
+     0.00%     +0.00%  tokei                  [.] alloc::sync::Arc<T,A>::drop_slow
+     0.00%     +0.00%  tokei                  [.] memcpy@plt
+     0.01%     +0.00%  libc.so.6              [.] __open64_nocancel
+     0.00%     -0.00%  libc.so.6              [.] __errno_location
+     0.00%     -0.00%  tokei                  [.] alloc::fmt::format::format_inner
+     0.00%     -0.00%  mawk                   [.] 0x00000000000084a8
+     0.00%     -0.00%  tokei                  [.] __aarch64_ldset8_rel
+               +0.00%  [vdso]                 [.] __kernel_clock_gettime
+               +0.00%  date                   [.] 0x0000000000003920
+               +0.00%  taskset                [.] 0x0000000000002958
+               +0.00%  tokei                  [.] _RINvMs6_NtCsjCCPXjlZggH_12aho_corasick11ahocorasickNtB6_18AhoCorasickBuilder5buildRINtNtCslCeoZNrCoNQ_5alloc3vec3VecNtNtB1o_6string6StringERB1Q_ECs503vukdv9fB_7globset
+               +0.00%  tokei                  [.] _RINvMsj_NtNtCs4MMXEedVAtq_14regex_automata4meta5regexNtB6_7Builder10build_manyNtNtCslCeoZNrCoNQ_5alloc6string6StringECs503vukdv9fB_7globset
+               +0.00%  tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtCs503vukdv9fB_7globset4glob6TokensECs5VPy2gDIw9D_6ignore.llvm.10352375674279112875
+               +0.00%  tokei                  [.] _RINvNtNtCs7aVL0sZ4snK_12regex_syntax3ast7visitor5visitINtNtB4_5parse11NestLimiterQNtBT_6ParserEEB6_
+               +0.00%  tokei                  [.] _RINvNvMs_NtCsdDZVXxO2w1n_15crossbeam_epoch8deferredNtB7_8Deferred3new4callNCINvMNtB9_5guardNtB1g_5Guard15defer_uncheckedNCNvMs4_NtCs4JbFOhtUce1_15crossbeam_deque5dequeINtB22_6WorkerNtNtCs5VPy2gDIw9D_6ignore4walk7MessageE6resize0uE0EB2X_.llvm.15715350721603964800
+               +0.00%  tokei                  [.] _RINvYNtNtNtCsiJQpryS4dMO_3std4hash6random11RandomStateNtNtCs1PSvWdNe04r_4core4hash11BuildHasher8hash_oneRNtNtNtNtCs4MMXEedVAtq_14regex_automata4util11determinize5state5StateEB1N_
+               +0.00%  tokei                  [.] _RNvMs0_NtNtCsf67V95n9PEl_5tokei8language9languagesNtB5_9Languages5total
+               +0.00%  tokei                  [.] _RNvMs1_NtNtCsPH5JnqPSu_17crossbeam_channel7flavors4listINtB5_7ChannelNtNtCs5VPy2gDIw9D_6ignore4walk8DirEntryE4sendCs7BnR2UFf9Os_5tokei.cold.0
+               +0.00%  tokei                  [.] _RNvMs1_NtNtCsjCCPXjlZggH_12aho_corasick4util9prefilterNtB5_7Builder3new
+               +0.00%  tokei                  [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecNtNtNtCsjCCPXjlZggH_12aho_corasick3nfa13noncontiguous10TransitionE8grow_oneBS_
+               +0.00%  tokei                  [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecTjNtNtB7_6string6StringEE8grow_oneCs503vukdv9fB_7globset
+               +0.00%  tokei                  [.] _RNvMs3_NtNtCs4MMXEedVAtq_14regex_automata6hybrid3dfaNtB5_4Lazy17cache_start_group
+               +0.00%  tokei                  [.] _RNvMs3_NtNtCs7aVL0sZ4snK_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE21parse_set_class_rangeB9_
+               +0.00%  tokei                  [.] _RNvMs3_NtNtCs7aVL0sZ4snK_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE26parse_uncounted_repetitionB9_
+               +0.00%  tokei                  [.] _RNvMs3_NtNtCs7aVL0sZ4snK_12regex_syntax3hir9translateNtB5_11TranslatorI9set_flags
+               +0.00%  tokei                  [.] _RNvMs4_NtNtCs4MMXEedVAtq_14regex_automata4meta5regexNtB5_9RegexInfo3new
+               +0.00%  tokei                  [.] _RNvMs4_NtNtNtCs4MMXEedVAtq_14regex_automata3nfa8thompson8compilerNtB5_12Utf8Compiler7compile
+               +0.00%  tokei                  [.] _RNvMs_NtNtNtCs4MMXEedVAtq_14regex_automata3nfa8thompson3mapNtB4_13Utf8SuffixMap5clear
+               +0.00%  tokei                  [.] _RNvMsi_NtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3mapINtB5_8BTreeMapINtNtBb_5boxed3BoxShEjE6insertCsjCCPXjlZggH_12aho_corasick
+               +0.00%  tokei                  [.] _RNvMsj_NtNtCs4MMXEedVAtq_14regex_automata4meta5regexNtB5_7Builder9configure
+               +0.00%  tokei                  [.] _RNvXNtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3mapINtB2_8BTreeMapNtNtNtCsf67V95n9PEl_5tokei8language13language_type12LanguageTypeINtNtB8_3vec3VecNtNtB1a_5stats6ReportEENtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4dropCs7BnR2UFf9Os_5tokei
+               +0.00%  tokei                  [.] _RNvXNtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3mapINtB2_8BTreeMapNtNtNtCsf67V95n9PEl_5tokei8language13language_type12LanguageTypeNtB18_8LanguageENtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4dropCs7BnR2UFf9Os_5tokei
+               +0.00%  tokei                  [.] _RNvXsg_NtCscgl8EBlkIYp_9hashbrown3rawINtB5_8RawTableTINtNtCslCeoZNrCoNQ_5alloc3vec3VechEIBQ_jEEENtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4dropCs5VPy2gDIw9D_6ignore
+     0.00%     +0.00%  tokei                  [.] strlen@plt
+     0.01%     +0.00%  libc.so.6              [.] __close_nocancel
+     0.00%     -0.00%  tokei                  [.] posix_memalign@plt
+               +0.00%  libc.so.6              [.] _IO_doallocbuf
+               +0.00%  libc.so.6              [.] __libc_early_init
+               +0.00%  libc.so.6              [.] bindtextdomain
+               +0.00%  libc.so.6              [.] clock_gettime
+               +0.00%  libc.so.6              [.] fopen
+               +0.00%  libc.so.6              [.] memset
+               +0.00%  libc.so.6              [.] pthread_rwlock_unlock
+               +0.00%  libc.so.6              [.] realloc@plt
+               +0.00%  libc.so.6              [.] setlocale
+               +0.00%  libc.so.6              [.] sigprocmask
+               +0.00%  libc.so.6              [.] wait3
+               +0.00%  tokei                  [.] _RINvMNtCs1PSvWdNe04r_4core3stre16trim_end_matchesNvMNtNtB5_4char7methodsc13is_whitespaceECs5VPy2gDIw9D_6ignore
+               +0.00%  tokei                  [.] _RINvMNtNtCsjCCPXjlZggH_12aho_corasick4util8remapperNtB3_8Remapper4swapNtNtNtB7_3nfa13noncontiguous3NFAEB7_
+               +0.00%  tokei                  [.] _RINvMNtNtCsjCCPXjlZggH_12aho_corasick4util8remapperNtB3_8Remapper5remapNtNtNtB7_3nfa13noncontiguous3NFAEB7_
+               +0.00%  tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtCs7aVL0sZ4snK_12regex_syntax3ast3AstEBK_
+               +0.00%  tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtCs7aVL0sZ4snK_12regex_syntax3hir3HirECs503vukdv9fB_7globset.llvm.4577161114131163684
+               +0.00%  tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtNtCs4MMXEedVAtq_14regex_automata4meta5regex5RegexECs5VPy2gDIw9D_6ignore.llvm.10352375674279112875
+               +0.00%  tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtNtCsjCCPXjlZggH_12aho_corasick4util9prefilter6PackedEBM_.llvm.6928846460720544773
+               +0.00%  tokei                  [.] _RINvNvMs2_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs5VPy2gDIw9D_6ignore
+               +0.00%  tokei                  [.] _RINvYjNtNtCs72xI8Gd12zY_10num_format19to_formatted_string17ToFormattedString19to_formatted_stringNtNtB8_13custom_format12CustomFormatECs7BnR2UFf9Os_5tokei
+               +0.00%  tokei                  [.] _RNCINvMsj_NtNtCs4MMXEedVAtq_14regex_automata4meta5regexNtB8_7Builder19build_many_from_hirNtNtCs7aVL0sZ4snK_12regex_syntax3hir3HirEs_0Cs503vukdv9fB_7globset.llvm.11429813692557416050
+               +0.00%  tokei                  [.] _RNvCs3fKa0KJX3cO_7___rustc13___rdl_realloc
+               +0.00%  tokei                  [.] _RNvMNtCscgl8EBlkIYp_9hashbrown11rustc_entryINtNtB4_3map7HashMapINtNtCslCeoZNrCoNQ_5alloc3vec3VechEIB10_TjNtNtB14_6string6StringEEINtNtCs1PSvWdNe04r_4core4hash18BuildHasherDefaultNtNtCs503vukdv9fB_7globset3fnv6HasherEE11rustc_entryB2U_
+               +0.00%  tokei                  [.] _RNvMNtNtCsjCCPXjlZggH_12aho_corasick6packed9rabinkarpNtB2_9RabinKarp3new
+               +0.00%  tokei                  [.] _RNvMs0_NtNtCs4MMXEedVAtq_14regex_automata3dfa7onepassNtB5_15InternalBuilder10stack_push
+               +0.00%  tokei                  [.] _RNvMs0_NtNtCs7aVL0sZ4snK_12regex_syntax3hir8intervalINtB5_11IntervalSetNtB7_15ClassBytesRangeE12canonicalizeB9_
+               +0.00%  tokei                  [.] _RNvMs0_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB5_12LanguageType10doc_quotes
+               +0.00%  tokei                  [.] _RNvMs0_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB5_12LanguageType12any_comments
+               +0.00%  tokei                  [.] _RNvMs0_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB5_12LanguageType13allows_nested
+               +0.00%  tokei                  [.] _RNvMs0_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB5_12LanguageType16important_syntax
+               +0.00%  tokei                  [.] _RNvMs1_NtCs5VPy2gDIw9D_6ignore3dirNtB5_13IgnoreBuilder3new
+               +0.00%  tokei                  [.] _RNvMs1_NtCscCyZ98hcf18_11parking_lot9raw_mutexNtB5_8RawMutex11unlock_slow
+               +0.00%  tokei                  [.] _RNvMs1_NtNtCs4MMXEedVAtq_14regex_automata4meta8wrappersNtB5_18BoundedBacktracker3new
+               +0.00%  tokei                  [.] _RNvMs2_NtNtCs7aVL0sZ4snK_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE14push_alternateB9_
+               +0.00%  tokei                  [.] _RNvMs2_NtNtCs7aVL0sZ4snK_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE4bumpB9_
+               +0.00%  tokei                  [.] _RNvMs2_NtNtNtCs4MMXEedVAtq_14regex_automata3nfa8thompson8compilerNtB5_8Compiler10c_at_least
+               +0.00%  tokei                  [.] _RNvMs3_CsdVhiuk48GOm_11encoding_rsNtB5_7Decoder34decode_to_utf8_without_replacement
+               +0.00%  tokei                  [.] _RNvMs3_NtCs7aVL0sZ4snK_12regex_syntax3hirNtB5_3Hir5class
+               +0.00%  tokei                  [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecINtNtB7_3vec3VecINtNtCs1PSvWdNe04r_4core6option6OptionINtNtB7_4sync3ArceEEEE8grow_oneCs4MMXEedVAtq_14regex_automata
+               +0.00%  tokei                  [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecNtNtCs7aVL0sZ4snK_12regex_syntax3ast3AstE8grow_oneBQ_
+               +0.00%  tokei                  [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecNtNtCsf67V95n9PEl_5tokei5stats6ReportE8grow_oneBQ_
+               +0.00%  tokei                  [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecNtNtNtCsjCCPXjlZggH_12aho_corasick3nfa13noncontiguous5MatchE8grow_oneBS_
+               +0.00%  tokei                  [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecNtNtNtCsjCCPXjlZggH_12aho_corasick3nfa13noncontiguous5StateE8grow_oneBS_
+               +0.00%  tokei                  [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecNtNtNtNtCs4MMXEedVAtq_14regex_automata3nfa8thompson8compiler8Utf8NodeE8grow_oneBU_
+               +0.00%  tokei                  [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecTNtNtNtCs4MMXEedVAtq_14regex_automata4util10primitives10SmallIndexBN_EE8grow_oneBT_
+               +0.00%  tokei                  [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecTNtNtNtCs7aVL0sZ4snK_12regex_syntax3ast7visitor11ClassInductNtBP_10ClassFrameEE8grow_oneBT_
+               +0.00%  tokei                  [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecTRNtNtCs7aVL0sZ4snK_12regex_syntax3ast3AstNtNtBQ_7visitor5FrameEE8grow_oneBS_
+               +0.00%  tokei                  [.] _RNvMs3_NtNtCs7aVL0sZ4snK_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE20parse_set_class_openB9_
+               +0.00%  tokei                  [.] _RNvMs4_NtNtNtCs4MMXEedVAtq_14regex_automata3nfa8thompson8compilerNtB5_12Utf8Compiler12compile_from
+               +0.00%  tokei                  [.] _RNvMs6_NtNtCs4MMXEedVAtq_14regex_automata4util8capturesNtB5_14GroupInfoInner15add_first_group
+               +0.00%  tokei                  [.] _RNvMs7_NtNtCs4MMXEedVAtq_14regex_automata6hybrid3dfaNtB5_7Builder9configure
+               +0.00%  tokei                  [.] _RNvMs8_NtCs4JbFOhtUce1_15crossbeam_deque5dequeINtB5_7StealerNtNtCs5VPy2gDIw9D_6ignore4walk7MessageE30steal_batch_with_limit_and_popB10_
+               +0.00%  tokei                  [.] _RNvMs8_NtNtCsjCCPXjlZggH_12aho_corasick3nfa13noncontiguousNtB5_8Compiler7shuffle
+               +0.00%  tokei                  [.] _RNvMs9_Cs503vukdv9fB_7globsetNtB5_15LiteralStrategy3add
+               +0.00%  tokei                  [.] _RNvMs_NtNtCs4MMXEedVAtq_14regex_automata3dfa7onepassNtB4_7Builder14build_from_nfa
+               +0.00%  tokei                  [.] _RNvMs_NtNtCsf67V95n9PEl_5tokei8language6syntaxNtB4_14SharedMatchers4init
+               +0.00%  tokei                  [.] _RNvMs_NtNtCsjCCPXjlZggH_12aho_corasick3nfa13noncontiguousNtB4_3NFA12copy_matches
+               +0.00%  tokei                  [.] _RNvMs_NtNtCsjCCPXjlZggH_12aho_corasick3nfa13noncontiguousNtB4_3NFA14add_transition
+               +0.00%  tokei                  [.] _RNvMs_NtNtNtCs4MMXEedVAtq_14regex_automata3nfa8thompson7builderNtB4_7Builder17add_capture_start
+               +0.00%  tokei                  [.] _RNvXNtNtCslCeoZNrCoNQ_5alloc3vec21spec_from_iter_nestedINtB4_3VecNtNtNtCsf67V95n9PEl_5tokei8language9embedding7CaptureEINtB2_18SpecFromIterNestedB11_INtNtNtNtCs1PSvWdNe04r_4core4iter8adapters3map3MapINtNtB2s_7flatten7FlattenNtNtNtCs8tSeObk9m7V_5regex5regex5bytes17SubCaptureMatchesENCNvB13_13save_captures0EE9from_iterB17_
+               +0.00%  tokei                  [.] _RNvXs2_NtNtCs4MMXEedVAtq_14regex_automata4meta8strategyNtB5_4CoreNtB5_8Strategy12create_cache.llvm.16330663884614018219
+               +0.00%  tokei                  [.] _RNvXs2_NtNtCs7aVL0sZ4snK_12regex_syntax3hir9translateNtB5_11TranslatorINtNtNtB9_3ast7visitor7Visitor9visit_pre
+               +0.00%  tokei                  [.] _RNvXs_NtNtNtCs4MMXEedVAtq_14regex_automata4util9prefilter6memmemNtB4_6MemmemNtB6_10PrefilterI4find
+               +0.00%  tokei                  [.] _RNvXsa_NtCslCeoZNrCoNQ_5alloc3vecINtB5_3VecNtNtNtCskmZKwxqEC3Z_12clap_builder7builder3str3StrENtNtCs1PSvWdNe04r_4core5clone5Clone5cloneBL_
+               +0.00%  tokei                  [.] _RNvXsm_NtCs7aVL0sZ4snK_12regex_syntax3hirNtB5_3HirNtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4drop
+               +0.00%  tokei                  [.] _RNvXsq_NtCsiJQpryS4dMO_3std2ioINtB5_5LinesINtNtNtB5_8buffered9bufreader9BufReaderNtNtB7_2fs4FileEENtNtNtNtCs1PSvWdNe04r_4core4iter6traits8iterator8Iterator4nextCs5VPy2gDIw9D_6ignore
+               +0.00%  tokei                  [.] __aarch64_cas8_rel.cold.0
+               +0.00%  tokei                  [.] alloc::raw_vec::RawVec<T,A>::grow_one
+               +0.00%  tokei                  [.] core::fmt::Formatter::pad
+               +0.00%  tokei                  [.] core::fmt::write
+               +0.00%  tokei                  [.] core::slice::memchr::memrchr
+               +0.00%  tokei                  [.] std::path::Path::_starts_with
+               +0.00%  tokei                  [.] std::sys::env::unix::getenv
+     0.00%     +0.00%  libc.so.6              [.] opendir
+     0.00%     +0.00%  tokei                  [.] std::sys::sync::mutex::futex::Mutex::lock_contended
+     0.00%     +0.00%  tokei                  [.] __aarch64_swp1_relax
+     0.00%     +0.00%  tokei                  [.] close@plt
+     0.01%     -0.00%  ld-linux-aarch64.so.1  [.] 0x00000000000026c4
+     0.00%     -0.00%  tokei                  [.] read@plt
+     0.00%     -0.00%  tokei                  [.] calloc@plt
+     0.00%     -0.00%  tokei                  [.] core::str::converts::from_utf8
+     0.00%     -0.00%  tokei                  [.] __errno_location@plt
+     0.00%     -0.00%  libc.so.6              [.] __sched_yield
+     0.00%     -0.00%  tokei                  [.] __aarch64_cas8_rel
+     0.00%     -0.00%  tokei                  [.] opendir@plt
+     0.00%     -0.00%  libc.so.6              [.] getenv
+     0.00%     -0.00%  tokei                  [.] readdir64@plt
+    41.40%             tokei                  [.] _RNvMs0_NtNtCs6YDVrnr93K7_5tokei8language6syntaxNtB5_13SyntaxCounter27perform_multi_line_analysis
+    15.38%             tokei                  [.] _RNvMs_NtNtCs6YDVrnr93K7_5tokei8language13language_typeNtB4_12LanguageType11parse_lines
+    14.86%             tokei                  [.] _RINvNtCs3WJF85z4nod_12aho_corasick9automaton12try_find_fwdRNtNtB4_3dfa3DFAEB4_
+     0.24%             tokei                  [.] _RNvMs3_Csfn5b8CNmQwY_7globsetNtB5_7GlobSet22matches_candidate_into
+     0.19%             tokei                  [.] _RNvMs9_Csfn5b8CNmQwY_7globsetNtB5_15LiteralStrategy12matches_into
+     0.18%             tokei                  [.] _RNvNtNtCs6YDVrnr93K7_5tokei5utils2fs12get_filename
+     0.18%             tokei                  [.] _RNvXs_NtNtCskOn67XHqnVR_5rayon4iter8for_eachINtB4_15ForEachConsumerNCINvNtNtCs6YDVrnr93K7_5tokei5utils2fs13get_all_filesReEs5_0EINtNtB6_8plumbing6FolderTNtNtCsi3ZE4KuTDSt_6ignore4walk8DirEntryNtNtNtB1c_8language13language_type12LanguageTypeEE7consumeCs7Z4aQeXRLjJ_5tokei
+     0.18%             tokei                  [.] _RNvNtNtCs5JVAKUG84SK_14regex_automata6hybrid6search20find_overlapping_fwd
+     0.15%             tokei                  [.] _RNvMs2_NtNtCs6YDVrnr93K7_5tokei8language9embeddingNtB5_10RegexCache5build
+     0.15%             tokei                  [.] _RNvMsa_Csfn5b8CNmQwY_7globsetNtB5_23BasenameLiteralStrategy12matches_into
+     0.13%             tokei                  [.] _RNvMs_NtCsi3ZE4KuTDSt_6ignore3dirNtB4_6Ignore17matched_dir_entry
+     0.12%             tokei                  [.] _RNvMsg_NtCsi3ZE4KuTDSt_6ignore4walkNtB5_6Worker3run
+     0.11%             tokei                  [.] _RINvXs0_NtNtCskOn67XHqnVR_5rayon4iter10par_bridgeRINtB6_20IterParallelProducerNtNtCs9XgtxAPE59a_13grep_searcher5lines8LineIterENtNtB8_8plumbing17UnindexedProducer9fold_withINtNtB8_3map9MapFolderINtNtB8_6reduce12ReduceFolderNCNCINvMs_NtNtCs6YDVrnr93K7_5tokei8language13language_typeNtB3J_12LanguageType16parse_from_sliceINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEs0_0s0_0TjjjEENCB3B_0EEB3N_
+     0.11%             tokei                  [.] _RINvNtCsiJQpryS4dMO_3std2io19default_read_to_endINtCsdo1XKYWQwmF_14encoding_rs_io17DecodeReaderBytesNtNtB4_2fs4FileINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECs6YDVrnr93K7_5tokei
+     0.11%             tokei                  [.] _RINvYINtNtNtNtCs1PSvWdNe04r_4core4iter8adapters3rev3RevNtNtCsiJQpryS4dMO_3std4path10ComponentsENtNtNtBa_6traits8iterator8Iterator5eq_byB3_NCINvYB3_B1v_2eqB3_E0ECsi3ZE4KuTDSt_6ignore
+     0.09%             tokei                  [.] _RNvNtNtCs5JVAKUG84SK_14regex_automata6hybrid6search8find_fwd
+     0.09%             tokei                  [.] _RNvMs1_NtNtCs7lOmd03wfR6_17crossbeam_channel7flavors4listINtB5_7ChannelNtNtCsi3ZE4KuTDSt_6ignore4walk8DirEntryE4recvCs7Z4aQeXRLjJ_5tokei
+     0.09%             tokei                  [.] _RNvMs0_NtNtCs6YDVrnr93K7_5tokei8language6syntaxNtB5_13SyntaxCounter3new
+     0.08%             tokei                  [.] _RINvMs_NtCsi3ZE4KuTDSt_6ignore9gitignoreNtB5_9Gitignore16matched_strippedRNtNtCsiJQpryS4dMO_3std4path4PathEB7_.llvm.15870433205752053669
+     0.07%             tokei                  [.] _RNvXsf_NtNtCs3WJF85z4nod_12aho_corasick4util9prefilterNtB5_13StartBytesTwoNtB5_10PrefilterI7find_in
+     0.06%             tokei                  [.] _RNvXsb_NtNtCs3WJF85z4nod_12aho_corasick4util9prefilterNtB5_12RareBytesTwoNtB5_10PrefilterI7find_in
+     0.06%             tokei                  [.] _RNvMse_Csfn5b8CNmQwY_7globsetNtB5_25RequiredExtensionStrategy12matches_into
+     0.05%             tokei                  [.] _RINvNtCs3WJF85z4nod_12aho_corasick9automaton24try_find_overlapping_fwdRNtNtB4_3dfa3DFAEB4_
+     0.05%             tokei                  [.] _RNCINvNtCskH5mJurg6JM_10rayon_core4join12join_contextNCINvNtNtCskOn67XHqnVR_5rayon4iter8plumbing34bridge_unindexed_producer_consumerRINtNtBW_10par_bridge20IterParallelProducerNtNtCs9XgtxAPE59a_13grep_searcher5lines8LineIterEINtNtBW_3map11MapConsumerINtNtBW_6reduce14ReduceConsumerNCNCINvMs_NtNtCs6YDVrnr93K7_5tokei8language13language_typeNtB4E_12LanguageType16parse_from_sliceINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEs0_0s0_0NCB4w_s_0ENCB4w_0EE0NCBR_s_0TjjjEB7c_E0B4I_.llvm.5156318605227794735
+     0.05%             tokei                  [.] _RNvMs_NtNtCs6YDVrnr93K7_5tokei8language13language_typeNtB4_12LanguageType5parse
+     0.04%             tokei                  [.] _RINvMs7_Csfn5b8CNmQwY_7globsetNtB6_9Candidate3newNtNtCsiJQpryS4dMO_3std4path4PathECsi3ZE4KuTDSt_6ignore
+     0.04%             tokei                  [.] _RNvMs1_NtNtCs7lOmd03wfR6_17crossbeam_channel7flavors4listINtB5_7ChannelNtNtCsi3ZE4KuTDSt_6ignore4walk8DirEntryE4sendCs7Z4aQeXRLjJ_5tokei
+     0.04%             tokei                  [.] _RNvXs2_CsdX1lLZ0zf6a_7dashmapINtB5_7DashMapNtNtNtCs6YDVrnr93K7_5tokei8language13language_type12LanguageTypeINtNtCslCeoZNrCoNQ_5alloc4sync3ArcNtNtBJ_6syntax14SharedMatchersEEINtNtB5_1t3MapBF_B1H_NtNtNtCsiJQpryS4dMO_3std4hash6random11RandomStateE6__entryBL_
+     0.04%             tokei                  [.] _RINvNtNtCskOn67XHqnVR_5rayon4iter8plumbing34bridge_unindexed_producer_consumerRINtNtB4_10par_bridge20IterParallelProducerNtNtCs9XgtxAPE59a_13grep_searcher5lines8LineIterEINtNtB4_3map11MapConsumerINtNtB4_6reduce14ReduceConsumerNCNCINvMs_NtNtCs6YDVrnr93K7_5tokei8language13language_typeNtB3M_12LanguageType16parse_from_sliceINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEs0_0s0_0NCB3E_s_0ENCB3E_0EEB3Q_
+     0.03%             tokei                  [.] _RINvMs0_NtNtCs6YDVrnr93K7_5tokei8language13language_typeNtB6_12LanguageType9from_pathRNtNtCsiJQpryS4dMO_3std4path4PathECs7Z4aQeXRLjJ_5tokei
+     0.03%             tokei                  [.] _RNCINvNtCskH5mJurg6JM_10rayon_core4join12join_contextNCINvNvB4_4join4callNtNtCs6YDVrnr93K7_5tokei5stats9CodeStatsNCINvMs_NtNtB1d_8language13language_typeNtB1V_12LanguageType16parse_from_sliceINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEs_0E0NCIBS_TjjjENCB1P_s0_0E0B19_B3O_E0B1d_.llvm.5156318605227794735
+     0.03%             tokei                  [.] _RNvXs0_Csdo1XKYWQwmF_14encoding_rs_ioINtB5_17DecodeReaderBytesNtNtCsiJQpryS4dMO_3std2fs4FileINtNtCslCeoZNrCoNQ_5alloc3vec3VechEENtNtB12_2io4Read4readCs6YDVrnr93K7_5tokei
+     0.03%             tokei                  [.] _RINvMs_NtCsi3ZE4KuTDSt_6ignore9gitignoreNtB5_9Gitignore5stripNtNtCsiJQpryS4dMO_3std4path4PathEB7_.llvm.15870433205752053669
+     0.03%             tokei                  [.] _RINvXsa_NtNtCs6YDVrnr93K7_5tokei8language13language_typeNtB6_12LanguageTypeNtNtCs1PSvWdNe04r_4core4hash4Hash4hashNtNtNtCsiJQpryS4dMO_3std4hash6random13DefaultHasherEBa_
+     0.03%             tokei                  [.] _RNvMNtCs6YDVrnr93K7_5tokei8languageNtB2_8Language10add_report
+     0.03%             tokei                  [.] _RNvNtCsfn5b8CNmQwY_7globset8pathutil9file_name
+     0.03%             tokei                  [.] _RNvMs3_NtCs3WJF85z4nod_12aho_corasick3dfaNtB5_7Builder22finish_build_one_start
+     0.03%             tokei                  [.] _RINvXs0_NtNtCs3WJF85z4nod_12aho_corasick4util8remapperNtNtNtBa_3nfa13noncontiguous3NFANtB6_10Remappable5remapNCINvMB6_NtB6_8Remapper5remapBQ_E0EBa_
+     0.03%             tokei                  [.] _RNvMs0_NtNtCs6YDVrnr93K7_5tokei8language13language_typeNtB5_12LanguageType19from_file_extension
+     0.03%             tokei                  [.] _RINvXs0_NtNtCskOn67XHqnVR_5rayon4iter10par_bridgeRINtB6_20IterParallelProducerINtNtCs7lOmd03wfR6_17crossbeam_channel7channel8IntoIterNtNtCsi3ZE4KuTDSt_6ignore4walk8DirEntryEENtNtB8_8plumbing17UnindexedProducer9fold_withINtNtB8_10filter_map15FilterMapFolderINtNtB8_8for_each15ForEachConsumerNCINvNtNtCs6YDVrnr93K7_5tokei5utils2fs13get_all_filesReEs5_0ENCB4G_s4_0EECs7Z4aQeXRLjJ_5tokei
+     0.03%             tokei                  [.] _RNvMs2_NtNtNtCs5JVAKUG84SK_14regex_automata4util4pool5innerINtB5_4PoolNtNtNtBb_4meta5regex5CacheINtNtCslCeoZNrCoNQ_5alloc5boxed3BoxDINtNtNtCs1PSvWdNe04r_4core3ops8function2FnuEp6OutputB16_NtNtB2d_6marker4SendNtNtNtB2d_5panic11unwind_safe13RefUnwindSafeNtB3m_10UnwindSafeNtB32_4SyncEL_EE8get_slowCsfn5b8CNmQwY_7globset
+     0.02%             tokei                  [.] _RNvMs_NtNtCs3WJF85z4nod_12aho_corasick3nfa13noncontiguousNtB4_3NFA15init_full_state.llvm.5640211434260167385
+     0.02%             tokei                  [.] _RNvMsn_NtCslCeoZNrCoNQ_5alloc4syncINtB5_3ArcNtNtCsi3ZE4KuTDSt_6ignore3dir11IgnoreInnerE9drop_slowBK_
+     0.02%             tokei                  [.] _RNvMs2_NtNtNtCs5JVAKUG84SK_14regex_automata4util4pool5innerINtB5_4PoolNtNtB9_6search10PatternSetINtNtCslCeoZNrCoNQ_5alloc5boxed3BoxDINtNtNtCs1PSvWdNe04r_4core3ops8function2FnuEp6OutputB16_NtNtB2d_6marker4SendNtNtNtB2d_5panic11unwind_safe13RefUnwindSafeNtB3m_10UnwindSafeNtB32_4SyncEL_EE8get_slowCsfn5b8CNmQwY_7globset
+     0.02%             tokei                  [.] _RNvMs4_NtCs4wqtkdODsdH_15crossbeam_deque5dequeINtB5_6WorkerNtNtCskH5mJurg6JM_10rayon_core3job6JobRefE3popCs6YDVrnr93K7_5tokei
+     0.02%             tokei                  [.] _RNvMs2_NtNtNtCs5JVAKUG84SK_14regex_automata4util4pool5innerINtB5_4PoolINtNtCslCeoZNrCoNQ_5alloc3vec3VecjEFEB16_E8get_slowCsi3ZE4KuTDSt_6ignore
+     0.02%             tokei                  [.] _RNvMs0_NtCsdo1XKYWQwmF_14encoding_rs_io4utilINtB5_9BomPeekerNtNtCsiJQpryS4dMO_3std2fs4FileE8peek_bomCs6YDVrnr93K7_5tokei
+     0.02%             tokei                  [.] _RNvMs_NtCsi3ZE4KuTDSt_6ignore3dirNtB4_6Ignore14add_child_path
+     0.02%             tokei                  [.] _RNvXsg_NtNtCs3WJF85z4nod_12aho_corasick4util9prefilterNtB5_15StartBytesThreeNtB5_10PrefilterI7find_in
+     0.02%             tokei                  [.] _RINvXs_NtNtCskOn67XHqnVR_5rayon4iter10par_bridgeINtB5_10IterBridgeNtNtCs9XgtxAPE59a_13grep_searcher5lines8LineIterENtB7_16ParallelIterator15drive_unindexedINtNtB7_3map11MapConsumerINtNtB7_6reduce14ReduceConsumerNCNCINvMs_NtNtCs6YDVrnr93K7_5tokei8language13language_typeNtB3x_12LanguageType16parse_from_sliceINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEs0_0s0_0NCB3p_s_0ENCB3p_0EEB3B_
+     0.02%             tokei                  [.] _RNvMs8_NtNtCs3WJF85z4nod_12aho_corasick3nfa13noncontiguousNtB5_8Compiler7densify
+     0.02%             tokei                  [.] _RINvMs7_NtNtCs3WJF85z4nod_12aho_corasick3nfa13noncontiguousNtB6_7Builder5buildRINtNtCslCeoZNrCoNQ_5alloc3vec3VecNtNtB1k_6string6StringERB1M_ECsfn5b8CNmQwY_7globset
+     0.01%             tokei                  [.] _RNCNCINvNtNtCs6YDVrnr93K7_5tokei5utils2fs13get_all_filesReEs3_00Cs7Z4aQeXRLjJ_5tokei.llvm.4205033683264693259
+     0.01%             tokei                  [.] _RNvMs4_NtCs4wqtkdODsdH_15crossbeam_deque5dequeINtB5_6WorkerNtNtCsi3ZE4KuTDSt_6ignore4walk7MessageE3popBZ_
+     0.01%             tokei                  [.] _RNvNtNtCs6YDVrnr93K7_5tokei5utils2fs13get_extension
+     0.01%             tokei                  [.] _RNvMs8_NtNtCs3WJF85z4nod_12aho_corasick3nfa13noncontiguousNtB5_8Compiler24set_anchored_start_state
+     0.01%             tokei                  [.] _RNvMsn_NtCslCeoZNrCoNQ_5alloc4syncINtB5_3ArcINtNtNtCs5JVAKUG84SK_14regex_automata4util4pool4PoolINtNtB7_3vec3VecjEEE9drop_slowCsi3ZE4KuTDSt_6ignore
+     0.01%             tokei                  [.] _RINvNtCsi3ZE4KuTDSt_6ignore8pathutil9file_nameNtNtCsiJQpryS4dMO_3std4path4PathEB4_
+     0.01%             tokei                  [.] _RNvMs0_NtNtNtCs5JVAKUG84SK_14regex_automata3nfa8thompson3nfaNtB5_5Inner8into_nfa
+     0.01%             tokei                  [.] _RNvMs1_NtNtCs3WJF85z4nod_12aho_corasick4util9prefilterNtB5_7Builder5build
+     0.01%             tokei                  [.] _RNvMs8_NtNtCs3WJF85z4nod_12aho_corasick3nfa13noncontiguousNtB5_8Compiler24fill_failure_transitions
+     0.01%             tokei                  [.] _RNvXsc_NtCsi3ZE4KuTDSt_6ignore4walkNtB5_12FnVisitorImpNtB5_15ParallelVisitor5visit
+     0.01%             tokei                  [.] _RNvMs7_NtNtCs5JVAKUG84SK_14regex_automata6hybrid3dfaNtB5_7Builder14build_from_nfa
+     0.01%             tokei                  [.] _RNvNtNtCs5JVAKUG84SK_14regex_automata4util11determinize4next
+     0.01%             tokei                  [.] _RINvNtCsi3ZE4KuTDSt_6ignore3dir16create_gitignoreReEB4_
+     0.01%             tokei                  [.] _RINvNvMs2_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs6YDVrnr93K7_5tokei
+     0.01%             tokei                  [.] _RNvNtNtCs5JVAKUG84SK_14regex_automata4util11determinize15epsilon_closure
+     0.01%             tokei                  [.] _RNvMs4_NtCs4wqtkdODsdH_15crossbeam_deque5dequeINtB5_6WorkerNtNtCsi3ZE4KuTDSt_6ignore4walk7MessageE6resizeBZ_.llvm.2646585993475524527
+     0.01%             tokei                  [.] _RNvXsa_NtCslCeoZNrCoNQ_5alloc3vecINtB5_3VecNtNtCs6YDVrnr93K7_5tokei5stats6ReportENtNtCs1PSvWdNe04r_4core5clone5Clone5cloneBJ_
+     0.01%             tokei                  [.] _RNvMs3_NtNtCs5JVAKUG84SK_14regex_automata6hybrid3dfaNtB5_4Lazy10init_cache
+     0.01%             tokei                  [.] _RNvMsz_NtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3mapINtB5_8IntoIterNtNtNtCs6YDVrnr93K7_5tokei8language13language_type12LanguageTypeNtNtB1d_5stats9CodeStatsE10dying_nextB1d_.llvm.10729641812495578201
+     0.01%             tokei                  [.] _RINvNvNtNtCskOn67XHqnVR_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB8_3vec13DrainProducerTRNtNtNtCs6YDVrnr93K7_5tokei8language13language_type12LanguageTypeQNtB1K_8LanguageEEINtNtB6_8for_each15ForEachConsumerNCINvMs0_NtB1K_9languagesNtB3H_9Languages14get_statisticsReE0EECs7Z4aQeXRLjJ_5tokei
+     0.00%             tokei                  [.] _RNvMs1_NtNtNtCs5JVAKUG84SK_14regex_automata4util4pool5innerINtB5_4PoolINtNtCslCeoZNrCoNQ_5alloc3vec3VecjEFEB16_E3newCsi3ZE4KuTDSt_6ignore
+     0.00%             tokei                  [.] _RINvNvNtCsiJQpryS4dMO_3std2io19default_read_to_end16small_probe_readINtCsdo1XKYWQwmF_14encoding_rs_io17DecodeReaderBytesNtNtB6_2fs4FileINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECs6YDVrnr93K7_5tokei
+     0.00%             tokei                  [.] _RNvMs0_NtCsi3ZE4KuTDSt_6ignore9gitignoreNtB5_16GitignoreBuilder5build
+     0.00%             tokei                  [.] _RNvMs8_NtCsfn5b8CNmQwY_7globset4globNtB5_11GlobBuilder5build
+     0.00%             tokei                  [.] _RNvNtNtCs5JVAKUG84SK_14regex_automata4util11determinize14add_nfa_states
+     0.00%             tokei                  [.] _RNvMs4_NtCslCeoZNrCoNQ_5alloc7raw_vecNtB5_11RawVecInner11finish_growCs5JVAKUG84SK_14regex_automata.llvm.2254178651291902109
+     0.00%             tokei                  [.] _RNvXs0_NtCs6YDVrnr93K7_5tokei5statsNtB5_9CodeStatsINtNtNtCs1PSvWdNe04r_4core3ops5arith9AddAssignRBx_E10add_assign
+     0.00%             tokei                  [.] _RNvXs3_NtNtCs1PSvWdNe04r_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCs5JVAKUG84SK_14regex_automata.llvm.17096506958601765462
+     0.00%             tokei                  [.] _RNvMs5_Csfn5b8CNmQwY_7globsetNtB5_14GlobSetBuilder5build
+     0.00%             tokei                  [.] _RNvXNtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3mapINtB2_8BTreeMapNtNtNtCs6YDVrnr93K7_5tokei8language13language_type12LanguageTypeNtNtB1a_5stats9CodeStatsENtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4dropCs7Z4aQeXRLjJ_5tokei
+     0.00%             tokei                  [.] _RNvXsm_NtCs7lOmd03wfR6_17crossbeam_channel7channelINtB5_8IntoIterNtNtCsi3ZE4KuTDSt_6ignore4walk8DirEntryENtNtNtNtCs1PSvWdNe04r_4core4iter6traits8iterator8Iterator4nextCs7Z4aQeXRLjJ_5tokei
+     0.00%             tokei                  [.] _RINvMs4_NtNtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3map5entryINtB6_5EntryNtNtNtCs6YDVrnr93K7_5tokei8language13language_type12LanguageTypeNtB1h_8LanguageE14or_insert_withNvMB1h_B2f_3newECs7Z4aQeXRLjJ_5tokei
+     0.00%             tokei                  [.] _RNvMs1_NtCscgl8EBlkIYp_9hashbrown3mapINtB5_7HashMapNtNtNtNtCs5JVAKUG84SK_14regex_automata4util11determinize5state5StateNtNtNtBV_6hybrid2id11LazyStateIDNtNtNtCsiJQpryS4dMO_3std4hash6random11RandomStateE6insertBV_
+     0.00%             tokei                  [.] _RNvMs_NtNtNtCs5JVAKUG84SK_14regex_automata3nfa8thompson7builderNtB4_7Builder5build
+     0.00%             tokei                  [.] _RNvMs2_NtCs7lOmd03wfR6_17crossbeam_channel7channelINtB5_6SenderNtNtCsi3ZE4KuTDSt_6ignore4walk8DirEntryE4sendCs7Z4aQeXRLjJ_5tokei
+     0.00%             tokei                  [.] _RNvMs3_NtNtCs5JVAKUG84SK_14regex_automata6hybrid3dfaNtB5_4Lazy16cache_next_state
+     0.00%             tokei                  [.] _RNvNtCsfn5b8CNmQwY_7globset4glob23char_to_escaped_literal
+     0.00%             tokei                  [.] _RNvNtNtCs5JVAKUG84SK_14regex_automata4meta8strategy3new
+     0.00%             tokei                  [.] _RNvXs2_NtNtCs5JVAKUG84SK_14regex_automata4meta8strategyNtB5_4CoreNtB5_8Strategy8is_match.llvm.15278295607680956390
+     0.00%             tokei                  [.] _RINvMs6_NtCs3WJF85z4nod_12aho_corasick11ahocorasickNtB6_18AhoCorasickBuilder5buildRSReRB1k_ECs6YDVrnr93K7_5tokei
+     0.00%             tokei                  [.] _RNvMs7_NtNtCs5JVAKUG84SK_14regex_automata4meta8wrappersNtB5_6Hybrid3new
+     0.00%             tokei                  [.] _RNvXNtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3mapINtB2_8BTreeMapNtNtNtCs6YDVrnr93K7_5tokei8language13language_type12LanguageTypeNtNtB1a_5stats9CodeStatsENtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4dropB1a_
+     0.00%             tokei                  [.] _RNvMs4_NtCslCeoZNrCoNQ_5alloc7raw_vecNtB5_11RawVecInner11finish_growCsjyZAPhTsZy7_12regex_syntax.llvm.14020915768908855523
+     0.00%             tokei                  [.] _RNvMs4_NtCslCeoZNrCoNQ_5alloc7raw_vecNtB5_11RawVecInner11finish_growCsfn5b8CNmQwY_7globset.llvm.9578203202492076947
+     0.00%             tokei                  [.] _RINvYINtNtNtCs1PSvWdNe04r_4core3str4iter5SplitNtB8_12IsWhitespaceENtNtNtNtBa_4iter6traits8iterator8Iterator8try_folduNCINvNvB12_4find5checkReQNtB8_10IsNotEmptyE0INtNtNtBa_3ops12control_flow11ControlFlowB2d_EECs7Z4aQeXRLjJ_5tokei
+     0.00%             tokei                  [.] _RNvCsjyZAPhTsZy7_12regex_syntax11escape_into
+     0.00%             tokei                  [.] _RNvMs1_NtNtCs5JVAKUG84SK_14regex_automata6hybrid3dfaNtB5_5Cache3new
+     0.00%             tokei                  [.] _RNvMs9_NtCsfn5b8CNmQwY_7globset4globNtB5_6Tokens15tokens_to_regex
+     0.00%             tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtNtNtCs5JVAKUG84SK_14regex_automata3nfa8thompson8compiler8CompilerEBO_
+     0.00%             tokei                  [.] _RNvMs5_NtCs33AiK85X0Cf_15crossbeam_epoch8internalNtB5_6Global8push_bag.llvm.9479905061974807943
+     0.00%             tokei                  [.] _RINvMs6_NtCscgl8EBlkIYp_9hashbrown3rawINtB6_8RawTableTNtNtNtNtCs5JVAKUG84SK_14regex_automata4util11determinize5state5StateNtNtNtBY_6hybrid2id11LazyStateIDEE14reserve_rehashNCINvNtB8_3map11make_hasherBQ_B1W_NtNtNtCsiJQpryS4dMO_3std4hash6random11RandomStateE0EBY_
+     0.00%             tokei                  [.] _RNvMs2_NtNtNtCs5JVAKUG84SK_14regex_automata3nfa8thompson8compilerNtB5_8Compiler1c
+     0.00%             tokei                  [.] _RNvMs5_NtCs33AiK85X0Cf_15crossbeam_epoch8internalNtB5_6Global7collect
+     0.00%             tokei                  [.] _RNvXs2_NtNtCsjyZAPhTsZy7_12regex_syntax3hir9translateNtB5_11TranslatorINtNtNtB9_3ast7visitor7Visitor10visit_post
+     0.00%             tokei                  [.] _RNvXsa_NtCslCeoZNrCoNQ_5alloc3vecINtB5_3VecNtNtCsi3ZE4KuTDSt_6ignore9gitignore4GlobENtNtCs1PSvWdNe04r_4core5clone5Clone5cloneBJ_
+     0.00%             tokei                  [.] _RINvMsj_NtNtCs5JVAKUG84SK_14regex_automata4meta5regexNtB6_7Builder10build_manyNtNtCslCeoZNrCoNQ_5alloc6string6StringECsfn5b8CNmQwY_7globset
+     0.00%             tokei                  [.] _RINvNtCsiJQpryS4dMO_3std2io16append_to_stringNCNvYINtNtNtB2_8buffered9bufreader9BufReaderNtNtB4_2fs4FileENtB2_7BufRead9read_line0ECsi3ZE4KuTDSt_6ignore
+     0.00%             tokei                  [.] _RINvNtNtCsjyZAPhTsZy7_12regex_syntax3ast7visitor5visitINtNtB4_5parse11NestLimiterQNtBT_6ParserEEB6_
+     0.00%             tokei                  [.] _RNvMNtCsfn5b8CNmQwY_7globset4globNtB2_13MatchStrategy3new
+     0.00%             tokei                  [.] _RNvMs0_NtNtNtCs5JVAKUG84SK_14regex_automata3nfa8thompson3nfaNtB5_5Inner3add
+     0.00%             tokei                  [.] _RNvMs0_NtNtNtCs5JVAKUG84SK_14regex_automata3nfa8thompson3nfaNtB5_5Inner5remap
+     0.00%             tokei                  [.] _RNvMs3_NtNtCs5JVAKUG84SK_14regex_automata6hybrid3dfaNtB5_4Lazy17cache_start_group
+     0.00%             tokei                  [.] _RNvMs_NtNtNtCs5JVAKUG84SK_14regex_automata3nfa8thompson7builderNtB4_7Builder5patch
+     0.00%             tokei                  [.] _RNvNtNtCs7kX0Yunrw61_6memchr6memmem8searcher18searcher_kind_neon
+     0.00%             tokei                  [.] _RNvXsr_NtCsjyZAPhTsZy7_12regex_syntax3astNtB5_3AstNtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4drop
+     0.00%             tokei                  [.] <std::sys::fs::unix::DirStream as core::ops::drop::Drop>::drop
+     0.00%             tokei                  [.] _RINvMs6_NtCscgl8EBlkIYp_9hashbrown3rawINtB6_8RawTableTINtNtCslCeoZNrCoNQ_5alloc3vec3VechEIBR_jEEE14reserve_rehashNCINvNtB8_3map11make_hasherBQ_B1p_INtNtCs1PSvWdNe04r_4core4hash18BuildHasherDefaultNtNtCsfn5b8CNmQwY_7globset3fnv6HasherEE0EB3c_
+     0.00%             tokei                  [.] _RINvYNtNtNtCsiJQpryS4dMO_3std4hash6random11RandomStateNtNtCs1PSvWdNe04r_4core4hash11BuildHasher8hash_oneRNtNtNtNtCs5JVAKUG84SK_14regex_automata4util11determinize5state5StateEB1N_
+     0.00%             tokei                  [.] _RINvYNtNtNtCsiJQpryS4dMO_3std4hash6random11RandomStateNtNtCs1PSvWdNe04r_4core4hash11BuildHasher8hash_oneRShECs5JVAKUG84SK_14regex_automata
+     0.00%             tokei                  [.] _RNvMs0_NtCsi3ZE4KuTDSt_6ignore9gitignoreNtB5_16GitignoreBuilder8add_line
+     0.00%             tokei                  [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc3vecINtB5_3VecNtNtNtNtCs5JVAKUG84SK_14regex_automata3nfa8thompson3map16Utf8BoundedEntryE11extend_withBN_
+     0.00%             tokei                  [.] _RNvMs3_NtNtCs5JVAKUG84SK_14regex_automata6hybrid3dfaNtB5_4Lazy14set_transition
+     0.00%             tokei                  [.] _RNvMs3_NtNtCsjyZAPhTsZy7_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE11parse_groupB9_
+     0.00%             tokei                  [.] _RNvMsn_NtCslCeoZNrCoNQ_5alloc4syncINtB5_3ArcNtNtNtCs5JVAKUG84SK_14regex_automata4util8captures14GroupInfoInnerE9drop_slowBM_
+     0.00%             tokei                  [.] _RNvXs2_NtNtCsjyZAPhTsZy7_12regex_syntax3hir9translateNtB5_11TranslatorINtNtNtB9_3ast7visitor7Visitor9visit_pre
+     0.00%             tokei                  [.] _RNvYNtNtCs3WJF85z4nod_12aho_corasick3dfa3DFANtNtB6_9automaton9Automaton8try_findCs6YDVrnr93K7_5tokei.llvm.3776729006639068806
+     0.00%             libc.so.6              [.] syscall
+     0.00%             tokei                  [.] _RINvMNtNtCs3WJF85z4nod_12aho_corasick4util8remapperNtB3_8Remapper5remapNtNtNtB7_3nfa13noncontiguous3NFAEB7_
+     0.00%             tokei                  [.] _RINvMs0_NtCsi3ZE4KuTDSt_6ignore9gitignoreNtB6_16GitignoreBuilder3addNtNtCsiJQpryS4dMO_3std4path7PathBufEB8_
+     0.00%             tokei                  [.] _RINvMs6_NtCs3WJF85z4nod_12aho_corasick11ahocorasickNtB6_18AhoCorasickBuilder5buildRINtNtCslCeoZNrCoNQ_5alloc3vec3VecNtNtB1o_6string6StringERB1Q_ECsfn5b8CNmQwY_7globset
+     0.00%             tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNCINvMsj_NtNtCs5JVAKUG84SK_14regex_automata4meta5regexNtBP_7Builder19build_many_from_hirNtNtCsjyZAPhTsZy7_12regex_syntax3hir3HirEs_0ECsfn5b8CNmQwY_7globset.llvm.17579829921541908298
+     0.00%             tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtCsjyZAPhTsZy7_12regex_syntax3ast3AstEBK_
+     0.00%             tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtNtCs5JVAKUG84SK_14regex_automata4meta8strategy4CoreEBM_
+     0.00%             tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtNtCs5JVAKUG84SK_14regex_automata6hybrid3dfa5CacheECsi3ZE4KuTDSt_6ignore
+     0.00%             tokei                  [.] _RNvMNtNtNtCs5JVAKUG84SK_14regex_automata3nfa8thompson10range_trieNtB2_9RangeTrie5clear
+     0.00%             tokei                  [.] _RNvMs0_NtNtCs6YDVrnr93K7_5tokei8language9languagesNtB5_9Languages5total
+     0.00%             tokei                  [.] _RNvMs1_NtNtNtCs5JVAKUG84SK_14regex_automata4util4pool5innerINtB5_4PoolNtNtB9_6search10PatternSetINtNtCslCeoZNrCoNQ_5alloc5boxed3BoxDINtNtNtCs1PSvWdNe04r_4core3ops8function2FnuEp6OutputB16_NtNtB2d_6marker4SendNtNtNtB2d_5panic11unwind_safe13RefUnwindSafeNtB3m_10UnwindSafeNtB32_4SyncEL_EE3newCsfn5b8CNmQwY_7globset
+     0.00%             tokei                  [.] _RNvMs2_NtNtCsjyZAPhTsZy7_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE10bump_spaceB9_
+     0.00%             tokei                  [.] _RNvMs2_NtNtCsjyZAPhTsZy7_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE4charB9_
+     0.00%             tokei                  [.] _RNvMs3_NtCsjyZAPhTsZy7_12regex_syntax3hirNtB5_3Hir6concat
+     0.00%             tokei                  [.] _RNvMs8_NtNtCs3WJF85z4nod_12aho_corasick3nfa13noncontiguousNtB5_8Compiler7shuffle
+     0.00%             tokei                  [.] _RNvMs_NtNtCs6YDVrnr93K7_5tokei8language6syntaxNtB4_14SharedMatchers4init
+     0.00%             tokei                  [.] _RNvMsn_NtCslCeoZNrCoNQ_5alloc4syncINtB5_3ArcDNtNtNtNtCs3WJF85z4nod_12aho_corasick6packed5teddy7builder9SearcherTEL_E9drop_slowBP_
+     0.00%             tokei                  [.] _RNvMsn_NtCslCeoZNrCoNQ_5alloc4syncINtB5_3ArcNtNtNtNtCs5JVAKUG84SK_14regex_automata3nfa8thompson3nfa5InnerE9drop_slowBO_
+     0.00%             tokei                  [.] _RNvMsn_NtCslCeoZNrCoNQ_5alloc4syncINtB5_3ArcShE9drop_slowCs5JVAKUG84SK_14regex_automata
+     0.00%             tokei                  [.] _RNvXNtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3mapINtB2_8BTreeMapNtNtNtCs6YDVrnr93K7_5tokei8language13language_type12LanguageTypeNtB18_8LanguageENtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4dropCs7Z4aQeXRLjJ_5tokei
+     0.00%             tokei                  [.] _RNvXs2_NtNtCs5JVAKUG84SK_14regex_automata4meta8strategyNtB5_4CoreNtB5_8Strategy12create_cache.llvm.15278295607680956390
+     0.00%             tokei                  [.] _RNvXsm_NtCsjyZAPhTsZy7_12regex_syntax3hirNtB5_3HirNtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4drop
+     0.00%             tokei                  [.] statx@plt
+     0.00%             libc.so.6              [.] closedir
+     0.00%             tokei                  [.] _RINvMNtNtCs3WJF85z4nod_12aho_corasick4util8remapperNtB3_8Remapper4swapNtNtNtB7_3nfa13noncontiguous3NFAEB7_
+     0.00%             tokei                  [.] _RINvMsj_NtCslCeoZNrCoNQ_5alloc3vecINtB6_3VecNtNtCsjyZAPhTsZy7_12regex_syntax3hir3HirE14extend_trustedINtNtB6_5drain5DrainBG_EEBK_
+     0.00%             tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtCsfn5b8CNmQwY_7globset4glob6TokensECsi3ZE4KuTDSt_6ignore.llvm.15688039158417581874
+     0.00%             tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtNtCs5JVAKUG84SK_14regex_automata4meta5regex5RegexECsi3ZE4KuTDSt_6ignore.llvm.15688039158417581874
+     0.00%             tokei                  [.] _RINvNtNtCsjyZAPhTsZy7_12regex_syntax3ast7visitor5visitNtNtNtB6_3hir9translate11TranslatorIEB6_
+     0.00%             tokei                  [.] _RNCINvMsj_NtNtCs5JVAKUG84SK_14regex_automata4meta5regexNtB8_7Builder19build_many_from_hirNtNtCsjyZAPhTsZy7_12regex_syntax3hir3HirEs_0Csfn5b8CNmQwY_7globset.llvm.17579829921541908298
+     0.00%             tokei                  [.] _RNvMs0_NtNtCs6YDVrnr93K7_5tokei8language13language_typeNtB5_12LanguageType13allows_nested
+     0.00%             tokei                  [.] _RNvMs1_NtCs1TO8SNSQ4lN_11parking_lot9raw_mutexNtB5_8RawMutex9lock_slow
+     0.00%             tokei                  [.] _RNvMs2_NtNtNtCs5JVAKUG84SK_14regex_automata4util4pool5innerINtB5_4PoolNtNtNtBb_4meta5regex5CacheINtNtCslCeoZNrCoNQ_5alloc5boxed3BoxDINtNtNtCs1PSvWdNe04r_4core3ops8function2FnuEp6OutputB16_NtNtB2d_6marker4SendNtNtNtB2d_5panic11unwind_safe13RefUnwindSafeNtB3m_10UnwindSafeNtB32_4SyncEL_EE8get_slowCs6YDVrnr93K7_5tokei
+     0.00%             tokei                  [.] _RNvMs3_NtCs3WJF85z4nod_12aho_corasick3dfaNtB5_7Builder24build_from_noncontiguous
+     0.00%             tokei                  [.] _RNvMs3_NtCsjyZAPhTsZy7_12regex_syntax3hirNtB5_3Hir11alternation
+     0.00%             tokei                  [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecNtNtNtCs3WJF85z4nod_12aho_corasick3nfa13noncontiguous10TransitionE8grow_oneBS_
+     0.00%             tokei                  [.] _RNvMs3_NtNtCsjyZAPhTsZy7_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE19parse_with_commentsB9_.llvm.18117328887717841149
+     0.00%             tokei                  [.] _RNvMs4_NtCslCeoZNrCoNQ_5alloc7raw_vecNtB5_11RawVecInner11finish_growCs3WJF85z4nod_12aho_corasick.llvm.12449177954679800785
+     0.00%             tokei                  [.] _RNvMs4_NtCslCeoZNrCoNQ_5alloc7raw_vecNtB5_11RawVecInner14grow_amortizedCs6YDVrnr93K7_5tokei
+     0.00%             tokei                  [.] _RNvMs4_NtNtNtCs5JVAKUG84SK_14regex_automata3nfa8thompson8compilerNtB5_12Utf8Compiler7compile
+     0.00%             tokei                  [.] _RNvMs7_NtNtNtCs5JVAKUG84SK_14regex_automata3nfa8thompson6pikevmNtB5_12ActiveStates5reset.llvm.16504615466857539724
+     0.00%             tokei                  [.] _RNvMsn_NtCslCeoZNrCoNQ_5alloc4syncINtB5_3ArcDNtNtNtCs5JVAKUG84SK_14regex_automata4meta8strategy8StrategyEL_E9drop_slowBN_
+     0.00%             tokei                  [.] _RNvXNtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3mapINtB2_8BTreeMapNtNtNtCs6YDVrnr93K7_5tokei8language13language_type12LanguageTypeINtNtB8_3vec3VecNtNtB1a_5stats6ReportEENtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4dropCs7Z4aQeXRLjJ_5tokei
+     0.00%             tokei                  [.] _RNvXs5_NtCsjyZAPhTsZy7_12regex_syntax4utf8NtB5_13Utf8SequencesNtNtNtNtCs1PSvWdNe04r_4core4iter6traits8iterator8Iterator4next
+     0.00%             tokei                  [.] closedir@plt
+     0.00%             ld-linux-aarch64.so.1  [.] _dl_allocate_tls_init
+     0.00%             ld-linux-aarch64.so.1  [.] _dl_catch_exception
+     0.00%             libc.so.6              [.] __getauxval
+     0.00%             libc.so.6              [.] __mmap
+     0.00%             libc.so.6              [.] brk
+     0.00%             libc.so.6              [.] fclose
+     0.00%             libc.so.6              [.] free@plt
+     0.00%             libc.so.6              [.] localtime_r
+     0.00%             libc.so.6              [.] pthread_mutex_lock
+     0.00%             libc.so.6              [.] pthread_self
+     0.00%             libc.so.6              [.] strchr
+     0.00%             libc.so.6              [.] strcspn
+     0.00%             libc.so.6              [.] strstr
+     0.00%             seq                    [.] 0x0000000000003368
+     0.00%             tokei                  [.] <alloc::string::String as core::fmt::Write>::write_str
+     0.00%             tokei                  [.] <std::path::Components as core::iter::traits::iterator::Iterator>::next
+     0.00%             tokei                  [.] _RINvMs0_NtNtCs5JVAKUG84SK_14regex_automata4util9prefilterNtB6_6Choice3newNtNtNtCsjyZAPhTsZy7_12regex_syntax3hir7literal7LiteralEBa_
+     0.00%             tokei                  [.] _RINvMs0_NtNtNtCsfgOoUnW1CLA_12clap_builder6parser7matches11arg_matchesNtB6_10ArgMatches12try_get_manyNtNtCslCeoZNrCoNQ_5alloc6string6StringECs7Z4aQeXRLjJ_5tokei
+     0.00%             tokei                  [.] _RINvMs1_NtNtNtCs5JVAKUG84SK_14regex_automata3nfa8thompson8compilerNtB6_8Compiler19build_many_from_hirRNtNtCsjyZAPhTsZy7_12regex_syntax3hir3HirEBc_
+     0.00%             tokei                  [.] _RINvMs6_NtNtCsed2VhoZJMXD_9hashbrown3raw5innerINtB6_8RawTableTNtNtNtCs6YDVrnr93K7_5tokei8language13language_type12LanguageTypeINtNtCsdX1lLZ0zf6a_7dashmap4util11SharedValueINtNtCslCeoZNrCoNQ_5alloc4sync3ArcNtNtB12_6syntax14SharedMatchersEEEE14reserve_rehashNCNvXs2_B25_INtB25_7DashMapBY_B2J_EINtNtB25_1t3MapBY_B2J_NtNtNtCsiJQpryS4dMO_3std4hash6random11RandomStateE6__entrys_0EB14_
+     0.00%             tokei                  [.] _RINvMsN_NtNtNtCslCeoZNrCoNQ_5alloc11collections5btree4nodeINtB6_6HandleINtB6_7NodeRefNtNtB6_6marker3MutINtNtBc_5boxed3BoxShEjNtB1n_4LeafENtB1n_4EdgeE16insert_recursingNtNtBc_5alloc6GlobalNCNvMs6_NtNtB8_3map5entryINtB37_11VacantEntryB1D_jE12insert_entry0ECs3WJF85z4nod_12aho_corasick
+     0.00%             tokei                  [.] _RINvMs_NtCs3WJF85z4nod_12aho_corasick3dfaNtB5_3DFA11set_matchesINtNtNtNtCs1PSvWdNe04r_4core4iter7sources7from_fn6FromFnNCNvMs_NtNtB7_3nfa13noncontiguousNtB20_3NFA12iter_matches0EEB7_
+     0.00%             tokei                  [.] _RINvMs_NtCslCeoZNrCoNQ_5alloc3vecINtB5_3VecNtNtNtCsjyZAPhTsZy7_12regex_syntax3hir7literal7LiteralE10retain_mutNCNvMsa_BH_NtBH_14PreferenceTrie8minimize0EBL_
+     0.00%             tokei                  [.] _RINvMsj_NtCslCeoZNrCoNQ_5alloc3vecINtB6_3VecNtNtNtNtCs5JVAKUG84SK_14regex_automata3nfa8thompson10range_trie5StateE14extend_trustedINtNtB6_5drain5DrainBG_EEBO_
+     0.00%             tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeINtNtNtNtCs3WJF85z4nod_12aho_corasick6packed5teddy7generic5TeddyKj8_EEBP_.llvm.12588555856384161405
+     0.00%             tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtCsjyZAPhTsZy7_12regex_syntax3hir7HirKindEBK_
+     0.00%             tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtNtCs3WJF85z4nod_12aho_corasick4util9prefilter6PackedEBM_.llvm.11233313839440873031
+     0.00%             tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtNtCs5JVAKUG84SK_14regex_automata4meta5regex5CacheECsi3ZE4KuTDSt_6ignore
+     0.00%             tokei                  [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtNtNtCs5JVAKUG84SK_14regex_automata3nfa8thompson8compiler8CompilerEBO_.llvm.15483777151704038991
+     0.00%             tokei                  [.] _RINvNvMs2_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs5JVAKUG84SK_14regex_automata
+     0.00%             tokei                  [.] _RINvNvMs2_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECsfn5b8CNmQwY_7globset
+     0.00%             tokei                  [.] _RINvNvMs2_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECsjyZAPhTsZy7_12regex_syntax
+     0.00%             tokei                  [.] _RINvXs4_NtNtCslCeoZNrCoNQ_5alloc3vec9into_iterINtB6_8IntoItercENtNtNtNtCs1PSvWdNe04r_4core4iter6traits8iterator8Iterator4folduNCINvNvBZ_8for_each4callcNCINvXsd_NtBa_6stringNtB2y_6StringINtNtB13_7collect6ExtendcE6extendBI_E0E0ECsfn5b8CNmQwY_7globset
+     0.00%             tokei                  [.] _RNCNvMs3_NtCs3WJF85z4nod_12aho_corasick3dfaNtB7_7Builder22finish_build_one_starts_0B9_
+     0.00%             tokei                  [.] _RNCNvMsg_Csfn5b8CNmQwY_7globsetNtB7_20MultiStrategyBuilder9regex_set0B7_.llvm.379443545464697420
+     0.00%             tokei                  [.] _RNvCs3fKa0KJX3cO_7___rustc14___rust_realloc
+     0.00%             tokei                  [.] _RNvMNtCscgl8EBlkIYp_9hashbrown11rustc_entryINtNtB4_3map7HashMapINtNtCslCeoZNrCoNQ_5alloc3vec3VechEIB10_jEINtNtCs1PSvWdNe04r_4core4hash18BuildHasherDefaultNtNtCsfn5b8CNmQwY_7globset3fnv6HasherEE11rustc_entryB2w_
+     0.00%             tokei                  [.] _RNvMNtNtCs3WJF85z4nod_12aho_corasick6packed9rabinkarpNtB2_9RabinKarp3new
+     0.00%             tokei                  [.] _RNvMNtNtCs5JVAKUG84SK_14regex_automata4meta8wrappersNtB2_6PikeVM3new
+     0.00%             tokei                  [.] _RNvMNtNtCs5JVAKUG84SK_14regex_automata4util8alphabetNtB2_4Unit3eoi
+     0.00%             tokei                  [.] _RNvMNtNtCsfgOoUnW1CLA_12clap_builder6parser11arg_matcherNtB2_10ArgMatcher17propagate_globals
+     0.00%             tokei                  [.] _RNvMNtNtCsjyZAPhTsZy7_12regex_syntax3hir7literalNtB2_9Extractor5cross
+     0.00%             tokei                  [.] _RNvMs0_NtCsdX1lLZ0zf6a_7dashmap4lockNtB5_9RawRwLock19lock_exclusive_slow
+     0.00%             tokei                  [.] _RNvMs0_NtNtCs6YDVrnr93K7_5tokei8language13language_typeNtB5_12LanguageType16important_syntax
+     0.00%             tokei                  [.] _RNvMs0_NtNtCs6YDVrnr93K7_5tokei8language13language_typeNtB5_12LanguageType9from_mime
+     0.00%             tokei                  [.] _RNvMs0_NtNtCsjyZAPhTsZy7_12regex_syntax3hir8intervalINtB5_11IntervalSetNtB7_15ClassBytesRangeE12canonicalizeB9_
+     0.00%             tokei                  [.] _RNvMs1_NtNtCs3WJF85z4nod_12aho_corasick4util9prefilterNtB5_7Builder3add
+     0.00%             tokei                  [.] _RNvMs1_NtNtCs5JVAKUG84SK_14regex_automata4meta8wrappersNtB5_18BoundedBacktracker3new
+     0.00%             tokei                  [.] _RNvMs1_NtNtNtCs5JVAKUG84SK_14regex_automata4util4pool5innerINtB5_4PoolNtNtNtBb_4meta5regex5CacheINtNtCslCeoZNrCoNQ_5alloc5boxed3BoxDINtNtNtCs1PSvWdNe04r_4core3ops8function2FnuEp6OutputB16_NtNtB2d_6marker4SendNtNtNtB2d_5panic11unwind_safe13RefUnwindSafeNtB3m_10UnwindSafeNtB32_4SyncEL_EE3newCsfn5b8CNmQwY_7globset
+     0.00%             tokei                  [.] _RNvMs2_NtNtCsjyZAPhTsZy7_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE4bumpB9_
+     0.00%             tokei                  [.] _RNvMs2_NtNtCsjyZAPhTsZy7_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE4peekB9_
+     0.00%             tokei                  [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecNtNtCs6YDVrnr93K7_5tokei5stats6ReportE8grow_oneBQ_
+     0.00%             tokei                  [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecNtNtCsfn5b8CNmQwY_7globset4glob4GlobE8grow_oneBQ_
+     0.00%             tokei                  [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecNtNtNtCsjyZAPhTsZy7_12regex_syntax3ast5parse10GroupStateE8grow_oneBS_
+     0.00%             tokei                  [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecNtNtNtNtCs5JVAKUG84SK_14regex_automata3nfa8thompson8compiler8Utf8NodeE8grow_oneBU_
+     0.00%             tokei                  [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecTjNtNtNtCs3WJF85z4nod_12aho_corasick4util10primitives9PatternIDEE8grow_oneBU_
+     0.00%             tokei                  [.] _RNvMs3_NtNtCsfgOoUnW1CLA_12clap_builder7builder7commandNtB5_7Command11__build_self
+     0.00%             tokei                  [.] _RNvMs3_NtNtCsjyZAPhTsZy7_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE21parse_set_class_rangeB9_
+     0.00%             tokei                  [.] _RNvMs3_NtNtCsjyZAPhTsZy7_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE26parse_uncounted_repetitionB9_
+     0.00%             tokei                  [.] _RNvMs3_NtNtCsjyZAPhTsZy7_12regex_syntax3hir9translateNtB5_11TranslatorI22hir_perl_unicode_class
+     0.00%             tokei                  [.] _RNvMs4_NtNtCs5JVAKUG84SK_14regex_automata4meta8wrappersNtB5_7OnePass3new
+     0.00%             tokei                  [.] _RNvMs6_NtCs3WJF85z4nod_12aho_corasick11ahocorasickNtB5_18AhoCorasickBuilder10build_auto
+     0.00%             tokei                  [.] _RNvMs7_NtNtCs5JVAKUG84SK_14regex_automata6hybrid3dfaNtB5_7Builder9configure
+     0.00%             tokei                  [.] _RNvMs8_NtCs4wqtkdODsdH_15crossbeam_deque5dequeINtB5_7StealerNtNtCskH5mJurg6JM_10rayon_core3job6JobRefE5stealB10_
+     0.00%             tokei                  [.] _RNvMs_NtCslCeoZNrCoNQ_5alloc5boxedINtB4_3BoxINtNtNtNtB6_11collections5btree4node12InternalNodeNtNtNtCs6YDVrnr93K7_5tokei8language13language_type12LanguageTypeNtB1y_8LanguageEE13new_uninit_inCs7Z4aQeXRLjJ_5tokei
+     0.00%             tokei                  [.] _RNvMs_NtNtCs3WJF85z4nod_12aho_corasick3nfa13noncontiguousNtB4_3NFA9add_match
+     0.00%             tokei                  [.] _RNvMsg_NtCs4wqtkdODsdH_15crossbeam_deque5dequeINtB5_8InjectorNtNtCskH5mJurg6JM_10rayon_core3job6JobRefE5stealB11_
+     0.00%             tokei                  [.] _RNvMsj_NtNtCs5JVAKUG84SK_14regex_automata4meta5regexNtB5_7Builder9configure
+     0.00%             tokei                  [.] _RNvMsn_NtCslCeoZNrCoNQ_5alloc4syncINtB5_3ArcINtNtNtCs5JVAKUG84SK_14regex_automata4util4pool4PoolNtNtBL_6search10PatternSetINtNtB7_5boxed3BoxDINtNtNtCs1PSvWdNe04r_4core3ops8function2FnuEp6OutputB1w_NtNtB2m_6marker4SendNtNtNtB2m_5panic11unwind_safe13RefUnwindSafeNtB3v_10UnwindSafeNtB3b_4SyncEL_EEE9drop_slowCsfn5b8CNmQwY_7globset
+     0.00%             tokei                  [.] _RNvMso_NtCsjyZAPhTsZy7_12regex_syntax3hirNtB5_10Properties10repetition
+     0.00%             tokei                  [.] _RNvNtCsaABFZZZeNm_11encoding_rs5utf_816utf8_valid_up_to
+     0.00%             tokei                  [.] _RNvXs0_NtNtNtCs1PSvWdNe04r_4core4iter8adapters3mapINtB5_3MapINtNtNtBb_5slice4iter4IterRNtNtCsjyZAPhTsZy7_12regex_syntax3hir3HirENCINvMs2_NtNtNtCs5JVAKUG84SK_14regex_automata3nfa8thompson8compilerNtB2b_8Compiler7compileB1m_Es_0ENtNtNtB9_6traits8iterator8Iterator4nextB2h_
+     0.00%             tokei                  [.] _RNvXs2_NtCskH5mJurg6JM_10rayon_core3jobINtB5_8StackJobINtNtB7_5latch8LatchRefNtBT_9LockLatchENCNCINvMs4_NtB7_8registryNtB1E_8Registry14in_worker_coldNCINvNtB7_4join12join_contextNCINvNtNtCskOn67XHqnVR_5rayon4iter8plumbing34bridge_unindexed_producer_consumerRINtNtB2X_10par_bridge20IterParallelProducerINtNtCs7lOmd03wfR6_17crossbeam_channel7channel8IntoIterNtNtCsi3ZE4KuTDSt_6ignore4walk8DirEntryEEINtNtB2X_10filter_map17FilterMapConsumerINtNtB2X_8for_each15ForEachConsumerNCINvNtNtCs6YDVrnr93K7_5tokei5utils2fs13get_all_filesReEs5_0ENCB7C_s4_0EE0NCB2S_s_0uuE0TuuEE00B8Z_ENtB5_3Job7executeCs7Z4aQeXRLjJ_5tokei
+     0.00%             tokei                  [.] _RNvXs4_NtNtCs3WJF85z4nod_12aho_corasick4util9prefilterNtB5_6MemmemNtB5_10PrefilterI7find_in
+     0.00%             tokei                  [.] _RNvXs5_Cs8dcYvZzdXCa_7coloredNtB5_13ColoredStringNtNtCs1PSvWdNe04r_4core3fmt7Display3fmt
+     0.00%             tokei                  [.] _RNvXs_NtNtNtCs1PSvWdNe04r_4core4iter8adapters6clonedINtB4_6ClonedINtNtNtBa_5slice4iter4IterNtNtNtCsfgOoUnW1CLA_12clap_builder7builder14possible_value13PossibleValueEENtNtNtB8_6traits8iterator8Iterator4nextB1x_
+     0.00%             tokei                  [.] _RNvXso_NtCslCeoZNrCoNQ_5alloc3vecINtB5_3VecNtCsfn5b8CNmQwY_7globset20GlobSetMatchStrategyENtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4dropCsi3ZE4KuTDSt_6ignore
+     0.00%             tokei                  [.] _RNvXsq_NtCsiJQpryS4dMO_3std2ioINtB5_5LinesINtNtNtB5_8buffered9bufreader9BufReaderNtNtB7_2fs4FileEENtNtNtNtCs1PSvWdNe04r_4core4iter6traits8iterator8Iterator4nextCsi3ZE4KuTDSt_6ignore
+     0.00%             tokei                  [.] _RNvYINtNvNtCsiJQpryS4dMO_3std2io17default_write_fmt7AdapterINtNtNtB7_8buffered9bufwriter9BufWriterNtNtB7_5stdio6StdoutEENtNtCs1PSvWdNe04r_4core3fmt5Write10write_charCs7Z4aQeXRLjJ_5tokei.llvm.2115820603134897503

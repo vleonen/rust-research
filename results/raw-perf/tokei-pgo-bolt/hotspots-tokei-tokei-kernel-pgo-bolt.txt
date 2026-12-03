@@ -1,0 +1,73 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 492K of event 'cycles'
+# Event count (approx.): 49261400000
+#
+# Overhead       Samples  Command  Shared Object          Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+# ........  ............  .......  .....................  .............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    44.49%        219155  tokei    tokei                  [.] _RNvMs0_NtNtCsf67V95n9PEl_5tokei8language6syntaxNtB5_13SyntaxCounter27perform_multi_line_analysis
+    14.89%         73348  tokei    tokei                  [.] _RINvNtCsjCCPXjlZggH_12aho_corasick9automaton12try_find_fwdRNtNtB4_3dfa3DFAEB4_
+     9.26%         45595  tokei    tokei                  [.] _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines
+     5.37%         26432  tokei    tokei                  [.] _RNvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB4_12LanguageType11parse_lines
+     1.91%          9421  tokei    [unknown]              [k] 0xffffae20f9455a60
+     1.88%          9278  tokei    [unknown]              [k] 0xffffae20f94834e0
+     0.86%          4253  tokei    libc.so.6              [.] 0x000000000008f1ec
+     0.82%          4048  tokei    [unknown]              [k] 0xffffae20f9455a44
+     0.66%          3262  tokei    [unknown]              [k] 0xffffae20f83b6bbc
+     0.55%          2701  tokei    [unknown]              [k] 0xffffae20f82b7248
+     0.54%          2647  tokei    [unknown]              [k] 0xffffae20f83b6b98
+     0.35%          1746  tokei    libc.so.6              [.] realloc
+     0.33%          1625  tokei    libc.so.6              [.] 0x00000000001439e0
+     0.33%          1613  tokei    libc.so.6              [.] 0x00000000000a41f8
+     0.29%          1434  tokei    [unknown]              [k] 0xffffae20f945599c
+     0.28%          1382  tokei    [unknown]              [k] 0xffffae20f82b7260
+     0.25%          1232  tokei    tokei                  [.] __aarch64_cas4_acq.cold.0
+     0.23%          1136  tokei    tokei                  [.] _RNvMs3_Cs503vukdv9fB_7globsetNtB5_7GlobSet22matches_candidate_into
+     0.20%           978  tokei    [unknown]              [k] 0xffffae20f9455a80
+     0.18%           903  tokei    [unknown]              [k] 0xffffae20f83bce3c
+     0.18%           895  tokei    tokei                  [.] _RNvNtNtCs4MMXEedVAtq_14regex_automata6hybrid6search20find_overlapping_fwd
+     0.18%           871  tokei    libc.so.6              [.] 0x0000000000096330
+     0.18%           867  tokei    [unknown]              [k] 0xffffae20f9455a70
+     0.17%           861  tokei    tokei                  [.] _RNvXs_NtNtCs6zurwb5iyfg_5rayon4iter8for_eachINtB4_15ForEachConsumerNCINvNtNtCsf67V95n9PEl_5tokei5utils2fs13get_all_filesReEs5_0EINtNtB6_8plumbing6FolderTNtNtCs5VPy2gDIw9D_6ignore4walk8DirEntryNtNtNtB1c_8language13language_type12LanguageTypeEE7consumeCs7BnR2UFf9Os_5tokei
+     0.17%           851  tokei    libc.so.6              [.] cfree
+     0.17%           840  tokei    [unknown]              [k] 0xffffae20f948ca58
+     0.17%           827  tokei    tokei                  [.] _RNvMs9_Cs503vukdv9fB_7globsetNtB5_15LiteralStrategy12matches_into
+     0.17%           820  tokei    libc.so.6              [.] 0x00000000000a3408
+     0.16%           801  tokei    [unknown]              [k] 0xffffae20f82b94d0
+     0.16%           777  tokei    [unknown]              [k] 0xffffae20f817ea30
+     0.16%           767  tokei    tokei                  [.] _RNvMsa_Cs503vukdv9fB_7globsetNtB5_23BasenameLiteralStrategy12matches_into
+     0.15%           723  tokei    [unknown]              [k] 0xffffae20f82b737c
+     0.14%           690  tokei    [unknown]              [k] 0xffffae20f9455a90
+     0.14%           689  tokei    libc.so.6              [.] 0x00000000000a340c
+     0.14%           685  tokei    libc.so.6              [.] malloc
+     0.14%           678  tokei    tokei                  [.] _RNvNtNtCsf67V95n9PEl_5tokei5utils2fs12get_filename
+     0.14%           678  tokei    [unknown]              [k] 0xffffae20f94554f0
+     0.13%           663  tokei    [unknown]              [k] 0xffffae20f94916ec
+     0.13%           662  tokei    [unknown]              [k] 0xffffae20f9491450
+     0.13%           642  tokei    [unknown]              [k] 0xffffae20f80db648
+     0.13%           630  tokei    [unknown]              [k] 0xffffae20f947f720
+     0.12%           603  tokei    [unknown]              [k] 0xffffae20f83a60cc
+     0.12%           589  tokei    tokei                  [.] _RNvMs_NtCs5VPy2gDIw9D_6ignore3dirNtB4_6Ignore17matched_dir_entry
+     0.12%           589  tokei    [unknown]              [k] 0xffffae20f886211c
+     0.12%           582  tokei    [unknown]              [k] 0xffffae20f819b3dc
+     0.12%           577  tokei    tokei                  [.] _RINvXs0_NtNtCs6zurwb5iyfg_5rayon4iter10par_bridgeRINtB6_20IterParallelProducerNtNtCsasJMnK1s4Xg_13grep_searcher5lines8LineIterENtNtB8_8plumbing17UnindexedProducer9fold_withINtNtB8_3map9MapFolderINtNtB8_6reduce12ReduceFolderNCNCINvMs_NtNtCsf67V95n9PEl_5tokei8language13language_typeNtB3J_12LanguageType16parse_from_sliceINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEs0_0s0_0TjjjEENCB3B_0EEB3N_
+     0.12%           567  tokei    libc.so.6              [.] 0x00000000000a3404
+     0.11%           562  tokei    libc.so.6              [.] 0x0000000000095344
+     0.11%           557  tokei    [unknown]              [k] 0xffffae20f948b894
+     0.11%           554  tokei    libc.so.6              [.] 0x0000000000143c20
+     0.11%           550  tokei    [unknown]              [k] 0xffffae20f82b8e48
+     0.11%           541  tokei    libc.so.6              [.] 0x00000000000a3414
+     0.11%           535  tokei    tokei                  [.] _RNvMsg_NtCs5VPy2gDIw9D_6ignore4walkNtB5_6Worker3run
+     0.11%           531  tokei    tokei                  [.] _RINvNtCsiJQpryS4dMO_3std2io19default_read_to_endINtCsfDnIkqGNjit_14encoding_rs_io17DecodeReaderBytesNtNtB4_2fs4FileINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECsf67V95n9PEl_5tokei
+     0.11%           519  tokei    [unknown]              [k] 0xffffae20f83b6bc0
+     0.10%           500  tokei    [unknown]              [k] 0xffffae20f83b6b94
+     0.10%           496  tokei    [unknown]              [k] 0xffffae20f835ede0
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#
