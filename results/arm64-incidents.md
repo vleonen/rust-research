@@ -318,3 +318,54 @@ same `profile-use` pathology family, and ruff hits the hang on every
 recipe shape tried. ruff `lto-pgo` stays permanently blocked on
 rustc 1.94.1-dev aarch64. Log: `logs/cargo-ruff-lto-pgo-attempt5.log`
 (markers `logs/A5-STARTED`, `logs/A5-EXIT-124`).
+## 2026-12-03 10:02 MSK — ruff/lto-pgo sixth launch (final attempt): dropped by coordinator while in flight; ledger closed, 29/30 stands
+
+Attempt #6 (launched 2026-12-03 08:08:21 MSK) ran under the
+extended-resources directive. The recipe was attempt #5's conventional
+single-shot use pass on a fresh isolated target (container-internal
+`CARGO_TARGET_DIR=/tmp/t-ruff-a6`), fat-LTO + CGU=1 + `-Cprofile-use`,
+with two changes: `timeout 21600` (6 h) and `CARGO_BUILD_JOBS=16` on the
+12-core box (directed, mild oversubscription). The profile was reused
+again — `profiles/ruff/app.profdata`, the launch-4 generate-pass merge,
+same toolchain, train = test.
+
+The coordinator dropped the attempt while it was in flight. The 6 h
+timeout never fired — the drop came first. Extended wall time (6 h
+timeout) + `CARGO_BUILD_JOBS=16` did not reach a conclusion.
+
+Evidence at the drop (kill at 10:02:02 MSK; launch-to-kill 1 h 53 min):
+the cargo log held 325 `Compiling` lines. The last crate line was
+`pyproject-toml v0.13.5`. The log had stopped growing at 08:09:52 MSK.
+The attempt-#5 signature crates (`ty_module_resolver`,
+`ruff_python_formatter`, `tikv-jemallocator`) appeared as open
+`Compiling` lines. No stall determination was made before the drop —
+the attempt was terminated in flight, before that process ran. No gates
+were reached. No binary was produced. Poison guard confirmed: nothing
+exists at `artifacts/ruff/lto-pgo`.
+
+Post-drop evidence (the build agent's exit report): the cargo log froze
+91 s after launch at 325 `Compiling` lines — the same count as attempt
+#5 — and showed zero progress for the final 1 h 52 m. Over the 1 h 53 m
+41 s launch-to-kill window the container consumed 2 h 08 m 25 s of CPU
+(≈1.13 cores average). The 16 jobs ran in parallel for only the first
+91 s, so the frozen remainder is single-rustc-spin class (≈1 core), not
+an idle wait — the same class as stalls 1, 3, 4 and 5 (single-core CPU,
+no log progress). The drop preempted the formal stall-determination
+process, so launch 6 is not re-counted as a stall in the ledger. The
+objective freeze and spin evidence places it in the same pathology
+family. The last three `Compiling` lines were `ty_site_packages`,
+`ruff_python_formatter`, `pyproject-toml` — not byte-identical to
+attempt #5's tail (`ty_module_resolver`, `ruff_python_formatter`,
+`tikv-jemallocator`). The differing tail is attributable to the 16-way
+job count reordering tail emissions; `ruff_python_formatter` is the
+common element of both tails. The extended resources did not move the
+freeze point.
+
+Launch ledger: SIX launches total — four stalls (1, 3, 4, 5) + one
+external interruption (2) + one coordinator-directed drop (6). The ledger
+is CLOSED permanently. ruff `lto-pgo` final: blocked, cell skipped by
+directive. The opi6 final dataset stands at 28 live cells + 1 archived
+row = 29/30 shipped. Log:
+`logs/cargo-ruff-lto-pgo-attempt6.log` (markers `logs/A6-STARTED`,
+`logs/A6-EXIT-DROPPED`) (`A6-EXIT-DROPPED` is a hand-written marker; the
+launcher died with the container, so the log carries no exit line).

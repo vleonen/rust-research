@@ -172,11 +172,12 @@ hang is in rustc codegen of specific crates with `-Cprofile-use` active
 fresh-target log localizes it to crate codegen, believed the same site).
 A fifth launch (Dec 2, final per the stop rule) tried the conventional
 single-shot use pass on a fresh isolated target with the reused merged
-profile — same stall, exit 124 at
-the 3 h guard, same three-crate signature.
-Five launches, four stalls + one external interruption — permanently
-blocked. Single blocked cell —
-29/30 cells shipped.
+profile — same stall, exit 124 at the 3 h guard, same three-crate
+signature. A sixth (Dec 3, extended-resources directive: 6 h timeout,
+`CARGO_BUILD_JOBS=16`) froze at the same 325 `Compiling` lines and was
+dropped in flight by the coordinator before any stall determination. Six
+launches, four stalls + one external interruption + one coordinator-directed
+drop — permanently blocked. Single blocked cell — 29/30 cells shipped.
 
 ‡ ruff's `lto-pgo-bolt` keeps its historical Dec-1 measurement of a
 **pre-fix** binary (archived from commit a8e27ad after the 6-R rebuild; 30
@@ -192,11 +193,11 @@ not comparable to the x86 full-stack column. tokei and typst
 runtime-verified pgo-class instructions (58.16 G / 17.76 G), `.text`
 fingerprints matching their `lto-pgo` cells (±0.2%), and full-stack Δ
 within 0.8 pt of their `lto-pgo` cells. ruff itself hangs in rustc codegen
-of specific crates with `-Cprofile-use` active (five launches: four
-stalls + one external interruption; attempt #5 was the conventional
-single-shot use pass on a fresh isolated target with the reused merged
-profile, stalled on the same signature, and hit the 3 h guard at exit
-124) — the recipe cannot complete for ruff on this toolchain; ruff's
+of specific crates with `-Cprofile-use` active (six launches: four stalls +
+one external interruption + one coordinator-directed drop; attempt #5 was
+the conventional single-shot use pass on a fresh isolated target with the
+reused merged profile, stalled on the same signature, and hit the 3 h guard
+at exit 124) — the recipe cannot complete for ruff on this toolchain; ruff's
 `lto-pgo` cell is blocked final; see the † note and
 `results/arm64-incidents.md`.
 A perf-stat counter study (`results/perf-stat-analysis.md`, raw CSVs in
@@ -247,9 +248,9 @@ iTLB-miss/1K −59%); the rebuilt tokei/typst cells remove that deficit
   rebuilt `lto-pgo-bolt` = **−20.2%** (tokei) and **−17.7%** (typst), within
   0.82 pt of their `lto-pgo` cells; BOLT outputs counter-verified pgo-class
   (58.16 G / 17.76 G). ruff cannot complete the recipe — rustc hangs in
-  codegen of specific crates with `-Cprofile-use` active (five launches:
-  four stalls + one external interruption, blocked final; see
-  `results/arm64-incidents.md`) — so its
+  codegen of specific crates with `-Cprofile-use` active (six launches:
+  four stalls + one external interruption + one coordinator-directed
+  drop, blocked final; see `results/arm64-incidents.md`) — so its
   ‡ cell keeps the archived pre-fix measurement (−10.7%, fat-LTO + BOLT
   without effective PGO). ripgrep's input was audit-valid, and its
   full-stack results (−7.0…−7.3%) are the arm64 equivalent of x86's −6.0%
