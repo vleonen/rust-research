@@ -11,3 +11,4 @@ corpora/
 artifacts/
 profiles/
 results/raw/
+.opencode/

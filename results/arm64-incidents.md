@@ -24,7 +24,7 @@ MATRIX-EXIT marker, so the failure surfaced only as a vanished container.
   kept a poisoned binary that the `exists → skip` resume logic then preserved.
   Root cause fixed 2026-12-02 (build-variant.sh skips the copy for
   instrumented passes; AGENTS.md gotcha). Closure: ruff/pgo was deleted,
-  rebuilt (PGO-EXIT:0, 32.4 MB), re-benched Dec 2 09:33 MSK (30 runs,
+  rebuilt (PGO-EXIT:0, 32.4 MB), re-benched Dec 2 12:33 MSK (30 runs,
   CV 0.19%, −23.3%), and its input was symbol-audited (0 `__llvm_profile`
   symbols).
 ## 2026-12-01 17:42 MSK — hardware watchdog reset of the whole board (anomaly #2, machine-level)
@@ -274,7 +274,47 @@ Production verdicts (fingerprint + runtime gates before acceptance):
   report pipeline (`ARCHIVED_ROWS` in `scripts/60-report.py`, values
   verbatim from commit a8e27ad, disclosed in summary.md) — the published
   −10.7% stands with the corrected caveat.
-- Matrix state: **29/30 live measurements** — the archived ruff
+- Matrix state: **28 live cells re-measured + 1 archived row = 29/30
+  cells shipped** — the archived ruff
   `lto-pgo-bolt` row restores that cell's number (pre-fix binary), and ruff
   `lto-pgo` (†) remains the single unmeasured cell, both structural on this
   toolchain.
+## 2026-12-02 23:45 MSK — ruff/lto-pgo fifth launch (final per the stop rule): identical stall, cell stays blocked
+
+Attempt #5 (launched 2026-12-02 23:45:14 MSK) was the one construction
+never tried for ruff: the conventional
+cell recipe as a **single-shot use pass on a fresh isolated target**
+(`rm -rf apps/ruff/target`, container-internal
+`CARGO_TARGET_DIR=/tmp/t-ruff-a5`), fat-LTO + CGU=1 +
+`-Cprofile-use`, `timeout 10800` guard, image
+`rust-research-env:aarch64-v1.2` (a mirror of `build-variant.sh`'s lto-pgo
+use pass; the script was not modified). The branch was decided by probe
+A3-final-only's INERT verdict (final-crate-only application refuted;
+`results/pgo-relocs-research.md`), which left the conventional construction
+as the last untried shape.
+
+Recorded deviation: the profile was **reused**, not regenerated —
+`profiles/ruff/app.profdata` is the launch-4 generate-pass merge from this
+machine, same toolchain, train = test. This spends the 3 h box on the stall
+site instead of on a generate pass whose outcome would be identical. A first
+launcher invocation died in 1 s on a docker-run argument-quoting bug before
+any compile started (tooling, not counted as a launch; log line
+`A5 docker/cargo exit: 1 at 20:44:21Z`, i.e. 23:44:21 MSK).
+
+Outcome: identical stall. Cargo compiled 325 dependency/crate lines, then
+froze in late per-crate codegen — the log's last `Compiling` lines at the
+kill are the same three-crate signature as launches 3–4
+(`ty_module_resolver`, `ruff_python_formatter`, `tikv-jemallocator`;
+launch 4's freeze was verified zero-progress at +16 min and +3 h). Exit 124
+at exactly the 3 h guard (02:45:16 MSK, 2026-12-03). Poison guard
+confirmed: nothing
+exists at `artifacts/ruff/lto-pgo`.
+
+Launch ledger: five launches — four stalls (1, 3, 4, 5) and one external
+interruption (2). This was the final attempt per the stop rule. A
+fresh-target single-shot use pass is now also excluded: the fresh-deps
+inert-binding defect (Phase 6) and the codegen hang (this entry) are the
+same `profile-use` pathology family, and ruff hits the hang on every
+recipe shape tried. ruff `lto-pgo` stays permanently blocked on
+rustc 1.94.1-dev aarch64. Log: `logs/cargo-ruff-lto-pgo-attempt5.log`
+(markers `logs/A5-STARTED`, `logs/A5-EXIT-124`).

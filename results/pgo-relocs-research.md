@@ -29,7 +29,7 @@ Verdict engine (static + counters, `scripts/81-pgo-relocs-probe.sh`):
 | probe | flags | instr G | Δ% | verdict |
 |---|---|---|---|---|
 | T0-thin | no LTO | 3.70 | −28.1 vs A0* | (no-LTO anchor; *label n/a) |
-| A0-lto | fat LTO, CGU=1, no profile | 2.89/11.06† | anchor | inert |
+| A0-lto | fat LTO, CGU=1, no profile | 2.89/11.06/4.426† | anchor | inert |
 | A1-use-ss | + `-Cprofile-use`, single-shot | =A0 ±0.7 | **inert** |
 | A2-seq | generate → use, same target | −27.7 | **BOUND** |
 | B1-ss-relocs | use + relocs, single-shot | −0.0..−2.9 | **inert** (‡ status quo) |
@@ -39,9 +39,12 @@ Verdict engine (static + counters, `scripts/81-pgo-relocs-probe.sh`):
 | B5-lplto | + `-Clinker-plugin-lto` | build fail (link) | refuted |
 | B6-fuseld-ss | `-fuse-ld=lld` variant of B1 | −2.9 | inert |
 | B8-seq-relocs-strip | **B2 + STRIP=none (exact production flags)** | **−27.7** | **BOUND — the fix** |
+| A3-final-only | deps plain (no profile flags), then cargo rustc -- -Cprofile-use at the fat-LTO bin crate (same target, deps Fresh) | 4.30 | −2.8 | **inert** |
 
 † A0 anchor differs between runs because N differed (design refinement
-mid-research); verdicts are within-run relative to that run's A0.
+mid-research); the third value is the 2026-12-02 re-run (N=40M, RUNS=5,
+cv 0.0%) — the same-run anchor for the A3-final-only comparison. Verdicts
+are within-run relative to that run's A0.
 
 Earlier probe generations also refuted: manifest/config-layer `lto` (L1),
 target-scoped rustflags via `--config` (L2a/L2b), clean target dirs alone
@@ -81,6 +84,20 @@ last-wins ⇒ all target deps carried bitcode).
    −27.7% comes from profile-guided inlining/splitting/codegen, not ICP
    devirtualization; the dyn call served as a binding *detector*, not the
    win source.
+7. **Final-crate-only application refuted (A3-final-only, 2026-12-02)**:
+   the flag verifiably reached the bin crate's rustc line (`-C lto=fat -C
+   codegen-units=1 … -Cprofile-use`; step-2 `-v` log) with deps carrying no
+   profile flags (step-1 log), yet codegen stayed lto-class (−2.8%, no
+   `.cold`, blr unreduced; N=40M, RUNS=5, cv 0.0%, within-run A0 anchor
+   4.426 G; checksum identical to A0). Absolute G differs from older rows
+   (workload/anchor drift — see the † footnote); the verdict is within-run.
+   Binding still requires the primer generate→use sequence (B8); no
+   single-point construction binds on cargo 1.100.1 / rustc 1.94.1-dev
+   aarch64. Evidence (`results/pgo-probe/`): A0-lto has
+   `{txt,csv,disasm,-v.log}`; A3-final-only has
+   `{txt,csv,disasm,-v.log,-step1-v.log}`. The pre-A3 A0-lto evidence
+   survives in git history, e.g.
+   `git show a3160fa:results/pgo-probe/A0-lto.csv`.
 
 ## Production verdicts (Phase 6-R)
 
@@ -106,8 +123,11 @@ STRIP=1 TAGS="A0-lto B1-ss-relocs B8-seq-relocs-strip" \
   RUNS=5 scripts/81-pgo-relocs-probe.sh            # minimal fix demonstration
 ```
 Retained evidence: `results/pgo-probe/<tag>.{txt,csv,disasm,-v.log}` for
-**A0-lto, B1-ss-relocs, B8-seq-relocs-strip** (the other tags' files were
-not retained; the table above is the record of record). Caveats: the probe
+**A0-lto, B1-ss-relocs, B8-seq-relocs-strip**, plus
+`A3-final-only.{txt,csv,disasm,-v.log,-step1-v.log}` (the other tags'
+files were not retained; the table above is the record of record). The
+committed A0-lto files are the 2026-12-02 re-run — the same-run anchor
+for the A3 comparison. Caveats: the probe
 CSV headers omit N/SEED (N=40M was passed as the workload argument); the
 probe vehicle lives in the gitignored `apps/probe-pgo/` (3 crates plus
 `.probe-inner.sh`, which holds the flag matrix) — recreate that workspace

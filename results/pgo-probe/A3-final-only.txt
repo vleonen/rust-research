@@ -1,0 +1,14 @@
+[step1 plain build: no profile flags, deps+bin compile fresh]
+[step2 final crate: cargo rustc -Cprofile-use, deps stay fresh]
+[checksum]
+checksum: checksum 5862092770028656302 3515567276223925658 3515567276223925658
+[static]
+text: 225428
+symbols_total: 563
+symbols_hotlib: 3
+symbols_midlib: 0
+symbols_coldmix: 1
+symbols_coldsplit: 0
+blr: 137
+[perf x5]
+[probe A3-final-only done]

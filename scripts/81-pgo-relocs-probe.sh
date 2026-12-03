@@ -12,7 +12,8 @@
 #   LTO applied: symbols_total(A0) << symbols_total(T0-thin)
 #   correctness: checksum identical across all probes
 # Evidence: results/pgo-probe/<tag>.txt (static + build log path),
-#           <tag>.csv (perf raw), <tag>-v.log (cargo -v flag order).
+#           <tag>.csv (perf raw), <tag>-v.log (cargo -v flag order);
+#           <tag>-step1-v.log (FINALONLY probes: deps-pass flag order).
 set -euo pipefail
 . "$(dirname "$0")/env.sh"
 
@@ -22,7 +23,7 @@ PROJ="/work/apps/probe-pgo"
 RUNS="${RUNS:-5}"
 N="${N:-100000000}"
 SEED="${SEED:-24567}"
-TAGS="${TAGS:-T0-thin A0-lto A1-use-ss A2-seq B1-ss-relocs B2-seq-relocs B3-lldfeat-ss B4-lld-linkprof B5-lplto B6-fuseld-ss}"
+TAGS="${TAGS:-T0-thin A0-lto A1-use-ss A2-seq B1-ss-relocs B2-seq-relocs B3-lldfeat-ss B4-lld-linkprof B5-lplto B6-fuseld-ss A3-final-only}"
 ABS_PROF="/work/apps/probe-pgo/prof/merged.profdata"
 INNER="/work/apps/probe-pgo/.probe-inner.sh"           # container path
 INNER_HOST="$RSEARCH_ROOT/apps/probe-pgo/.probe-inner.sh"  # host path
@@ -47,12 +48,13 @@ docker run --rm --security-opt seccomp=unconfined -v "$RSEARCH_ROOT:/work" -w "$
   ' | tail -n 4
 
 probe() {
-  local tag=$1 thin=$2 twopass=$3 relocs=$4 useprof=$5 extra=$6
+  local tag=$1 thin=$2 twopass=$3 relocs=$4 useprof=$5 extra=$6 finalonly=${7:-0}
   echo "--- $tag"
-  echo "# tag=$tag thin=$thin twopass=$twopass relocs=$relocs runs=$RUNS" > "$OUT/$tag.csv"
+  echo "# tag=$tag thin=$thin twopass=$twopass relocs=$relocs runs=$RUNS finalonly=$finalonly" > "$OUT/$tag.csv"
   docker run --rm --security-opt seccomp=unconfined -v "$RSEARCH_ROOT:/work" -w "$PROJ" \
     -e TAG="$tag" -e THIN=$thin -e TWOPASS=$twopass -e RELOCS=$relocs \
     -e USE_PROF="$useprof" -e EXTRA="$extra" -e N=$N -e SEED=$SEED -e RUNS=$RUNS -e STRIP="${STRIP:-0}" \
+    -e FINALONLY=$finalonly \
     "$IMG" bash "$INNER" >> "$OUT/$tag.txt" 2>&1 || echo "    (probe exited nonzero — see $tag.txt)"
   grep -E "^\[|checksum|^text|^symbols" "$OUT/$tag.txt" | tail -n 13 || true
 }
@@ -64,6 +66,7 @@ for spec in $TAGS; do
     A0-lto)          probe "$spec" 0 0 0 "" "";;
     A1-use-ss)       probe "$spec" 0 0 0 "$ABS_PROF" "";;
     A2-seq)          probe "$spec" 0 1 0 "" "";;
+    A3-final-only)   probe "$spec" 0 0 0 "" "" 1;;
     B1-ss-relocs)    probe "$spec" 0 0 1 "$ABS_PROF" "";;
     B2-seq-relocs)   probe "$spec" 0 1 1 "" "";;
     B3-lldfeat-ss)   probe "$spec" 0 0 1 "$ABS_PROF" "-Zunstable-options -Clinker-features=+lld";;
@@ -104,7 +107,7 @@ for csv in glob.glob(os.path.join(out, "*.csv")):
         data[tag] = dict(n=len(instrs), instr=st.median(instrs),
                          cv=st.stdev(instrs)/st.median(instrs)*100 if len(instrs) > 1 else 0.0)
 anchor = data.get("A0-lto", {}).get("instr")
-canonical = "T0-thin A0-lto A1-use-ss A2-seq B1-ss-relocs B2-seq-relocs B3-lldfeat-ss B4-lld-linkprof B5-lplto B6-fuseld-ss B8-seq-relocs-strip".split()
+canonical = "T0-thin A0-lto A1-use-ss A2-seq A3-final-only B1-ss-relocs B2-seq-relocs B3-lldfeat-ss B4-lld-linkprof B5-lplto B6-fuseld-ss B8-seq-relocs-strip".split()
 order = [t for t in canonical if t in data] + sorted(set(data) - set(canonical))
 print(f"{'tag':<16}{'instrG':>8}{'dInstr%':>9}{'bound?':>8}{'cv%':>6}{'.text':>10}{'blr':>7}{'cold':>6}{'symT':>8}{'hot':>5}  ok")
 a0i = anchor

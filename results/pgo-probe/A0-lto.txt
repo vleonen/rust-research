@@ -1,6 +1,6 @@
 [build]
 [checksum]
-checksum: checksum 17299600724204393738 12678621337078009081 12678621337078009081
+checksum: checksum 5862092770028656302 3515567276223925658 3515567276223925658
 [static]
 text: 223412
 symbols_total: 644
@@ -9,5 +9,5 @@ symbols_midlib: 0
 symbols_coldmix: 1
 symbols_coldsplit: 0
 blr: 129
-[perf x3]
+[perf x5]
 [probe A0-lto done]

@@ -162,14 +162,20 @@ covers nearly the whole original. Not directly comparable to baseline.
 
 † ruff `lto-pgo` is blocked on arm64: the profile-use fat-LTO build stalled
 >3h49m in the final LTO link (frozen RSS, no progress) and was killed; a
-retry with a 3 h hard timeout hit the limit (exit 124); a Phase-6 attempt on
-an isolated **fresh** target stalled identically — the cargo log's last
+retry with a 3 h hard timeout hit the limit (exit 124); a Phase-6 attempt
+(launch 4: the generate→use primer recipe on an isolated **fresh** target)
+stalled identically — the cargo log's last
 three `Compiling` lines (`ty_module_resolver`, `ruff_python_formatter`,
 `tikv-jemallocator`) are byte-identical 2h44m apart, i.e. zero progress: the
 hang is in rustc codegen of specific crates with `-Cprofile-use` active
 (the Dec-1 "final LTO link" localization was CPU/RSS inference; the
 fresh-target log localizes it to crate codegen, believed the same site).
-Four launches, three stalls — permanently blocked. Single blocked cell —
+A fifth launch (Dec 2, final per the stop rule) tried the conventional
+single-shot use pass on a fresh isolated target with the reused merged
+profile — same stall, exit 124 at
+the 3 h guard, same three-crate signature.
+Five launches, four stalls + one external interruption — permanently
+blocked. Single blocked cell —
 29/30 cells shipped.
 
 ‡ ruff's `lto-pgo-bolt` keeps its historical Dec-1 measurement of a
@@ -186,9 +192,13 @@ not comparable to the x86 full-stack column. tokei and typst
 runtime-verified pgo-class instructions (58.16 G / 17.76 G), `.text`
 fingerprints matching their `lto-pgo` cells (±0.2%), and full-stack Δ
 within 0.8 pt of their `lto-pgo` cells. ruff itself hangs in rustc codegen
-of specific crates with `-Cprofile-use` active (four launches, three
-stalls + one signature-identical hang, killed) — the recipe cannot
-complete for ruff on this toolchain; see `results/arm64-incidents.md`.
+of specific crates with `-Cprofile-use` active (five launches: four
+stalls + one external interruption; attempt #5 was the conventional
+single-shot use pass on a fresh isolated target with the reused merged
+profile, stalled on the same signature, and hit the 3 h guard at exit
+124) — the recipe cannot complete for ruff on this toolchain; ruff's
+`lto-pgo` cell is blocked final; see the † note and
+`results/arm64-incidents.md`.
 A perf-stat counter study (`results/perf-stat-analysis.md`, raw CSVs in
 `results/raw-perf/`) documented the pre-fix state at counter level (the ‡
 inputs executed plain-LTO instruction counts — tokei 68.06 G vs 58.37 G for
@@ -211,6 +221,12 @@ iTLB-miss/1K −59%); the rebuilt tokei/typst cells remove that deficit
   + `libssl-dev` 3.5.9 and `pkg-config` (typst's `openssl-sys` needs the
     aarch64 headers); `env.sh` now derives the multiarch OpenSSL lib dir from
     `uname -m` instead of hardcoding the x86 path.
+- All 28 live cells were re-measured in one uniform session 2026-12-02
+  23:49 → 2026-12-03 00:48 UTC (30 runs/cell, CPUs 6,7); see
+  `results/re-measure-2026-12.md` for the cross-era stability table. The
+  uniform session ran host-side under the `performance` governor (the old
+  era was containerized under `schedutil`). The published table above keeps
+  its original-era numbers; per-variant deltas moved ≤1.64 pp.
 
 ### arm64 findings
 
@@ -231,8 +247,8 @@ iTLB-miss/1K −59%); the rebuilt tokei/typst cells remove that deficit
   rebuilt `lto-pgo-bolt` = **−20.2%** (tokei) and **−17.7%** (typst), within
   0.82 pt of their `lto-pgo` cells; BOLT outputs counter-verified pgo-class
   (58.16 G / 17.76 G). ruff cannot complete the recipe — rustc hangs in
-  codegen of specific crates with `-Cprofile-use` active (four launches,
-  three stalls + one signature-identical hang; see
+  codegen of specific crates with `-Cprofile-use` active (five launches:
+  four stalls + one external interruption, blocked final; see
   `results/arm64-incidents.md`) — so its
   ‡ cell keeps the archived pre-fix measurement (−10.7%, fat-LTO + BOLT
   without effective PGO). ripgrep's input was audit-valid, and its
