@@ -18,12 +18,12 @@
 #   annotate-<app>-<scen>-<variant>-{1,2,3}.txt   top-3 real report symbols
 #   hotspots-diff-<app>-<scen>-pgo-bolt.txt       perf diff, emitted at the
 #     end of the same invocation when both pgo and bolt were recorded.
-# REPS=N workloads inside one record (default 3; ~30k samples/rep at
-# -c 100000). A variant ending below 10000 samples aborts the run and
-# names the cell. Skip-existing per scenario: every expected artifact of
-# every requested variant (plus the diff when applicable) present -> skip;
-# any missing -> re-record all requested variants of that scenario and
-# regenerate its artifacts + diff.
+# REPS=N workloads inside one record (default 3; ~30k samples/rep literal,
+# ~50k/rep regex at -c 100000 — scenario-dependent). A variant ending below
+# 10000 samples aborts the run and names the cell. Skip-existing per
+# scenario: every expected artifact of every requested variant (plus the
+# diff when applicable) present -> skip; any missing -> re-record all
+# requested variants of that scenario and regenerate its artifacts + diff.
 set -euo pipefail
 . "$(dirname "$0")/env.sh"
 . "$(dirname "$0")/scenarios.sh"
@@ -96,7 +96,9 @@ for SCEN in $SCENS; do
     done
   done
   if [ "$HAVE_PGO" = true ] && [ "$HAVE_BOLT" = true ]; then
-    if [ ! -f "$OUT/hotspots-diff-$APP-$SCEN-pgo-bolt.txt" ]; then ALL=0; fi
+    # -s, not -f: a failed perf diff leaves an empty file that must not
+    # count as present
+    if [ ! -s "$OUT/hotspots-diff-$APP-$SCEN-pgo-bolt.txt" ]; then ALL=0; fi
   fi
   if [ "$ALL" = 1 ]; then
     echo "--- skip $APP/$SCEN (all artifacts exist)"
@@ -135,7 +137,7 @@ for SCEN in $SCENS; do
           S=\$(awk '$AWK_SAMPLES' \"\$CHOT\")
           N=\$(awk -v s=\"\$S\" '$AWK_GATE')
           if [ \"\$N\" -lt 10000 ]; then
-            echo \"perf-record $APP/$SCEN/\$V: too few samples (\${S:-none} < 10000, expect ~30k/rep) - aborting\" >&2
+            echo \"perf-record $APP/$SCEN/\$V: too few samples (\${S:-none} < 10000, expect ~30k/rep literal, ~50k/rep regex) - aborting\" >&2
             exit 1
           fi
 
