@@ -327,12 +327,34 @@ regex vs `lto-pgo-bolt`). ruff's sibling comparison runs against the
 without effective PGO, see ‡ above) — the −14.79% figure carries that
 caveat. It is not a comparison against true LTO+PGO+BOLT.
 
-Cross-arch note: bz-vl's `pgo-bolt` column is pending relay from the
-coordinator; bz-vl runs its own track. No bz-vl `pgo-bolt` numbers are
-published here. Context only (shared session store, provenance-disclosed):
-bz-vl's tokei `pgo-bolt` run reused shared state dirs
-(`profiles/tokei/bolt/`, `artifacts/tokei/bolt-src`) and overwrote its bolt
-input — a deliberate deviation from opi6's isolated `pgo-bolt-src` layout.
+Cross-arch relay (bz-vl): bz-vl ran the same `pgo-bolt` recipe (x86_64-v1.0
+container era; 30 runs; pins 12,15; cv ≤ 1.39%; behavioral-output gate 5/5
+VALID — outputs identical to the `pgo` siblings, exit 0, instruction counts
+within ±1.7% of the `pgo` siblings). Record: `results/pgo-bolt-x86.md`
+(bz-vl commit ceb9f2a) — synced to this tree by the coordinator.
+
+bz-vl medians, Δ vs each cell's own baseline. Cross-arch comparisons are
+percent-vs-own-baseline only — never compare raw ms across machines.
+rg-literal 426.8 ms (−3.0%); rg-regex 777.0 ms (−6.3%); ruff-check
+4390.5 ms (−23.1%); tokei-kernel 1654.2 ms (−28.1%); typst-compile
+1448.3 ms (−18.4%).
+
+- **Tokei convergence:** `pgo-bolt` is the best tokei cell on BOTH
+  machines. opi6: −25.89% vs baseline, and 6.47% ahead of
+  `lto-pgo-bolt`. bz-vl: −28.1%, with `lto-pgo-bolt` ~14% worse than
+  `pgo-bolt`. The cross-arch direction agrees: LTO hurts the pgo+bolt
+  stack for tokei-class workloads.
+- **Ruff localization:** ruff/`pgo-bolt` completed on bz-vl too (~23 min,
+  no hang). Together with opi6's completion, the structural ruff hang is
+  localized to fat-LTO × profile-use (the `lto-pgo` shape) on both
+  architectures. The non-LTO(-env) profile-use shape completes on both.
+- **Mechanism correlate:** both arches show a cold-text split footprint
+  win at approximately equal instruction counts.
+
+Context (shared session store, provenance-disclosed, still true): bz-vl's
+tokei `pgo-bolt` run reused shared state dirs (`profiles/tokei/bolt/`,
+`artifacts/tokei/bolt-src`) and overwrote its bolt input — a deliberate
+deviation from opi6's isolated `pgo-bolt-src` layout.
 
 Matrix state: 35 cells (5 scenarios × 7 variants): 33 live + 1 archived
 (ruff `lto-pgo-bolt` ‡); 34 measured rows ship in `results.csv`, and only
