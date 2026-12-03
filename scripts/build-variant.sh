@@ -7,8 +7,9 @@
 #   PGO:  -Cprofile-generate -> training -> llvm-profdata merge -> -Cprofile-use
 #   BOLT: --emit-relocs link -> llvm-bolt --instrument -> training -> merge-fdata -> layout opt
 set -euo pipefail
-. "$(dirname "$0")/env.sh"
-. "$(dirname "$0")/scenarios.sh"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+. "$SCRIPT_DIR/env.sh"
+. "$SCRIPT_DIR/scenarios.sh"
 
 APP="${1:?app}"; VARIANT="${2:?variant}"
 case "$VARIANT" in
@@ -77,7 +78,7 @@ case "$VARIANT" in
     fi
 
     echo "--- [$APP/$VARIANT] training"
-    env LLVM_PROFILE_FILE="$P/raw/%p-%m.profraw" "$(dirname "$0")/train.sh" "$APP"
+    env LLVM_PROFILE_FILE="$P/raw/%p-%m.profraw" "$SCRIPT_DIR/train.sh" "$APP"
 
     echo "--- [$APP/$VARIANT] merging profraw"
     "$LLVM_BIN/llvm-profdata" merge -o "$P/app.profdata" "$P/raw"/*.profraw
@@ -97,31 +98,27 @@ case "$VARIANT" in
     if [ "$VARIANT" = bolt ]; then
       CARGO_PROFILE_RELEASE_STRIP=none cbuild "-Clink-arg=-Wl,--emit-relocs"
     else
-      if [ "$(uname -m)" = "aarch64" ]; then
-        # aarch64: single-shot -Cprofile-use binds INERTLY on fresh deps in
-        # fat-LTO builds (cargo 1.100.1 / rustc 1.94.1-dev): the profile loads
-        # silently but codegen stays lto-class (counter-verified; probe B1).
-        # A primer generate build in the same target dir re-enables binding
-        # (probe B8: -27.8% executed instructions, pgo-class) — see
-        # results/pgo-relocs-research.md. Relocs are NOT carried in the primer
-        # pass (arm64 linker limitation); they are final-link-only and ride
-        # the use pass freely (probe B2/B8).
-        PRIMER_RAW="$P/bolt/primer-raw"
-        rm -rf "$PRIMER_RAW"; mkdir -p "$PRIMER_RAW"
-        echo "--- [$APP/$VARIANT] primer generate build (profile binding)"
-        CARGO_PROFILE_RELEASE_STRIP=none CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 \
-          cbuild "-Cprofile-generate=$PRIMER_RAW"
-        echo "--- [$APP/$VARIANT] primer training run"
-        LLVM_PROFILE_FILE="$PRIMER_RAW/app-%p-%m.profraw" \
-          "$(dirname "$0")/train.sh" "$APP"
-        "$LLVM_BIN/llvm-profdata" merge -o "$P/bolt/primer.profdata" "$PRIMER_RAW"/*.profraw
-        echo "--- [$APP/$VARIANT] primer done: $P/bolt/primer.profdata"
-        CARGO_PROFILE_RELEASE_STRIP=none CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 \
-          cbuild "-Clink-arg=-Wl,--emit-relocs -Cprofile-use=$P/bolt/primer.profdata"
-      else
-        CARGO_PROFILE_RELEASE_STRIP=none CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 \
-          cbuild "-Clink-arg=-Wl,--emit-relocs -Cprofile-use=$P/app.profdata"
-      fi
+      # single-shot -Cprofile-use binds INERTLY on fresh deps in fat-LTO
+      # builds: the profile loads silently but codegen stays lto-class.
+      # Toolchain-wide, not aarch64-only (x86_64 bz-vl container; probe E8),
+      # so the primer recipe below runs unconditionally. A primer generate
+      # build in the same target dir re-enables binding
+      # (probe B8: -27.8% executed instructions, pgo-class) — see
+      # results/pgo-relocs-research.md. Relocs are NOT carried in the primer
+      # pass (arm64 linker limitation); they are final-link-only and ride
+      # the use pass freely (probe B2/B8).
+      PRIMER_RAW="$P/bolt/primer-raw"
+      rm -rf "$PRIMER_RAW"; mkdir -p "$PRIMER_RAW"
+      echo "--- [$APP/$VARIANT] primer generate build (profile binding)"
+      CARGO_PROFILE_RELEASE_STRIP=none CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 \
+        cbuild "-Cprofile-generate=$PRIMER_RAW"
+      echo "--- [$APP/$VARIANT] primer training run"
+      LLVM_PROFILE_FILE="$PRIMER_RAW/app-%p-%m.profraw" \
+        "$SCRIPT_DIR/train.sh" "$APP"
+      "$LLVM_BIN/llvm-profdata" merge -o "$P/bolt/primer.profdata" "$PRIMER_RAW"/*.profraw
+      echo "--- [$APP/$VARIANT] primer done: $P/bolt/primer.profdata"
+      CARGO_PROFILE_RELEASE_STRIP=none CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 \
+        cbuild "-Clink-arg=-Wl,--emit-relocs -Cprofile-use=$P/bolt/primer.profdata"
     fi
     cp "target/release/$BIN" "$SRC/$BIN"
 
@@ -131,7 +128,7 @@ case "$VARIANT" in
       --instrumentation-file-append-pid 2>&1 | tail -n 3
 
     echo "--- [$APP/$VARIANT] training (instrumented)"
-    "$(dirname "$0")/train.sh" "$APP" "$SRC/$BIN.boltinst" 10
+    "$SCRIPT_DIR/train.sh" "$APP" "$SRC/$BIN.boltinst" 10
 
     echo "--- [$APP/$VARIANT] merging fdata"
     "$LLVM_BIN/merge-fdata" "$P/bolt"/train*.fdata > "$P/bolt/merged.fdata"

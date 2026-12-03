@@ -1,0 +1,2300 @@
+Samples: 4K of event 'cycles', 100000 Hz, Event count (approx.): 434400000, [percent: local period]
+_RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4glueINtB2_10ReadByLineRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherINtCsjHr9AQ1jvYm_14encoding_rs_io17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB2P_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkB15_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE3runCshVIvWvfZS7R_2rg() /work/artifacts/ripgrep/pgo/rg
+Percent        
+               
+               
+              Disassembly of section .text:
+               
+              00000000001e0fa4 <<grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::run>:
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::run:
+              core: Core::new(searcher, matcher, write_to, false),
+              rdr: read_from,
+              }           
+              }           
+               
+              pub(crate) fn run(mut self) -> Result<(), S::Error> {
+                sub   sp, sp, #0xf0
+                stp   x29, x30, [sp, #144]
+                stp   x28, x27, [sp, #160]
+                stp   x26, x25, [sp, #176]
+                stp   x24, x23, [sp, #192]
+  0.05          stp   x22, x21, [sp, #208]
+  0.05          stp   x20, x19, [sp, #224]
+  0.07          add   x29, sp, #0x90
+              <&mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::begin:
+              (**self).binary_data(searcher, binary_byte_offset)
+              }           
+               
+              #[inline]   
+              fn begin(&mut self, searcher: &Searcher) -> Result<bool, S::Error> {
+              (**self).begin(searcher)
+                ldr   x20, [x0, #56]
+  0.02          mov   x9, #0x8000000000000001         // #-9223372036854775807
+                mov   x19, x0   
+              <core::option::Option<grep_printer::util::PrinterPath>>::is_some:
+              #[must_use = "if you intended to assert that this has a value, consider `.unwrap()` instead"]
+              #[inline]   
+              #[stable(feature = "rust1", since = "1.0.0")]
+              #[rustc_const_stable(feature = "const_option_basics", since = "1.48.0")]
+              pub const fn is_some(&self) -> bool {
+              matches!(*self, Some(_))
+  0.02          ldr   x10, [x20, #16]
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::begin:
+  0.02          ldr   x8, [x20, #176]
+              }           
+              Ok(true)    
+              }           
+               
+              fn begin(&mut self, _searcher: &Searcher) -> Result<bool, io::Error> {
+              if self.path.is_none() && self.summary.config.kind.requires_path() {
+  0.02          cmp   x10, x9   
+              ↓ b.eq  b70       
+              <core::cell::Cell<isize>>::get:
+              #[rustc_const_stable(feature = "const_cell", since = "1.88.0")]
+              #[rustc_should_not_be_called_on_const_items]
+              pub const fn get(&self) -> T {
+              // SAFETY: This can cause data races if called from a separate thread,
+              // but `Cell` is `!Sync` so this won't happen.
+              unsafe { *self.value.get() }
+          3c:   ldr   x9, [x8]  
+              core::cell::BorrowRefMut::new:
+              const fn new(borrow: &'b Cell<BorrowCounter>) -> Option<BorrowRefMut<'b>> {
+              // NOTE: Unlike BorrowRefMut::clone, new is called to create the initial
+              // mutable reference, and so there must currently be no existing
+              // references. Thus, while clone increments the mutable refcount, here
+              // we explicitly only allow going from UNUSED to UNUSED - 1.
+              match borrow.get() {
+  0.30        ↓ cbnz  x9, bb0   
+              <grep_printer::counter::CounterWriter<grep_cli::wtr::StandardStream>>::reset_count:
+              }           
+               
+              /// Resets the number of bytes written to `0`.
+              #[inline]   
+              pub(crate) fn reset_count(&mut self) {
+              self.total_count += self.count;
+  0.09          ldp   x9, x10, [x8, #72]
+                add   x9, x10, x9
+  0.02          stp   xzr, x9, [x8, #72]
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::begin:
+              "output kind {:?} requires a file path",
+              self.summary.config.kind,
+              )));        
+              }           
+              self.summary.wtr.borrow_mut().reset_count();
+              self.start_time = Instant::now();
+              → bl    std::time::Instant::now
+                mov   w27, #0x1                       // #1
+                adrp  x25, std::io::error::Error::kind+0x164
+                add   x25, x25, #0x460
+              self.match_count = 0;
+                str   xzr, [x20, #224]
+              self.start_time = Instant::now();
+                str   x0, [x20, #88]
+                str   w1, [x20, #96]
+              self.binary_byte_offset = None;
+                str   xzr, [x20]
+              <grep_searcher::line_buffer::LineBufferReader<encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>>::buffer:
+              self.line_buffer.fill(&mut self.rdr)
+              }           
+               
+              /// Return the contents of this buffer.
+              pub(crate) fn buffer(&self) -> &[u8] {
+              self.line_buffer.buffer()
+  0.12    70:   ldr   x21, [x19, #296]
+                mov   x0, x21   
+  0.07        → bl    <grep_searcher::line_buffer::LineBuffer
+              <grep_searcher::searcher::core::Core<&&grep_regex::matcher::RegexMatcher, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::pos:
+              }           
+              core        
+              }           
+               
+              pub(crate) fn pos(&self) -> usize {
+              self.pos    
+  0.05          ldr   x0, [x19, #64]
+              <core::ops::range::RangeFrom<usize> as core::slice::index::SliceIndex<[u8]>>::index:
+              unsafe { (self.start..slice.len()).get_unchecked_mut(slice) }
+              }           
+               
+              #[inline]   
+              fn index(self, slice: &[T]) -> &[T] {
+              if self.start > slice.len() {
+                cmp   x0, x1    
+              ↓ b.hi  9f4       
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::fill:
+              let consumed = self.core.pos();
+              self.rdr.consume(consumed);
+              }           
+               
+              fn fill(&mut self) -> Result<bool, S::Error> {
+              assert!(self.rdr.buffer()[self.core.pos()..].is_empty());
+                cmp   x1, x0    
+              ↓ b.ne  aa4       
+              <grep_searcher::line_buffer::LineBuffer>::binary_byte_offset:
+              }           
+               
+              /// If binary data was detected, then this returns the absolute byte offset
+              /// at which binary data was initially found.
+              fn binary_byte_offset(&self) -> Option<u64> {
+              self.binary_byte_offset
+                ldr   x8, [x21, #32]
+              <grep_searcher::line_buffer::LineBufferReader<encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>>::buffer:
+              self.line_buffer.buffer()
+                mov   x0, x21   
+                str   x8, [sp, #32]
+              → bl    <grep_searcher::line_buffer::LineBuffer
+                mov   x0, x21   
+  0.02          mov   x28, x1   
+              → bl    <grep_searcher::line_buffer::LineBuffer
+              <grep_searcher::searcher::core::Core<&&grep_regex::matcher::RegexMatcher, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::roll:
+              self.match_by_line_slow(buf)
+              }           
+              }           
+               
+              pub(crate) fn roll(&mut self, buf: &[u8]) -> usize {
+              let consumed = if self.config.max_context() == 0 {
+  0.02          ldr   x24, [x19, #32]
+              <grep_searcher::line_buffer::LineBufferReader<encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>>::buffer:
+                mov   x23, x0   
+                mov   x22, x1   
+              <grep_searcher::searcher::core::Core<&&grep_regex::matcher::RegexMatcher, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::roll:
+                mov   x0, x24   
+              → bl    <grep_searcher::searcher::Config
+  0.02          mov   x21, x22  
+              ↓ cbnz  x0, a04   
+              <grep_searcher::searcher::core::Core<&&grep_regex::matcher::RegexMatcher, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::count_lines:
+              self.sink.context_break(&self.searcher)
+              }           
+              }           
+               
+              fn count_lines(&mut self, buf: &[u8], upto: usize) {
+              if let Some(ref mut line_number) = self.line_number {
+          c8:   ldr   w8, [x19, #16]
+  0.02          cmp   w8, #0x1  
+              ↓ b.ne  e0        
+                ldr   x0, [x19, #80]
+                subs  x1, x21, x0
+              ↓ b.hi  b08       
+              <grep_searcher::searcher::core::Core<&&grep_regex::matcher::RegexMatcher, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::roll:
+              self.absolute_byte_offset += consumed as u64;
+  0.02    e0:   ldr   x8, [x19, #72]
+              <grep_searcher::line_buffer::LineBufferReader<encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>>::consume:
+              self.line_buffer.consume(amt);
+                ldr   x0, [x19, #296]
+              <grep_searcher::searcher::core::Core<&&grep_regex::matcher::RegexMatcher, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::roll:
+              self.set_pos(buf.len() - consumed);
+                sub   x9, x22, x21
+              <grep_searcher::line_buffer::LineBufferReader<encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>>::consume:
+  0.02          mov   x1, x21   
+              <grep_searcher::searcher::core::Core<&&grep_regex::matcher::RegexMatcher, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::roll:
+              self.last_line_visited = 0;
+                stp   xzr, xzr, [x19, #80]
+              self.absolute_byte_offset += consumed as u64;
+                add   x8, x8, x21
+  0.02          stp   x9, x8, [x19, #64]
+              <grep_searcher::line_buffer::LineBufferReader<encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>>::consume:
+              → bl    <grep_searcher::line_buffer::LineBuffer
+              <grep_searcher::line_buffer::LineBufferReader<encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>>::fill:
+              self.line_buffer.fill(&mut self.rdr)
+                ldr   x22, [x19, #296]
+              <grep_searcher::line_buffer::BinaryDetection>::is_quit:
+              match *self {
+                ldrb  w8, [x22, #24]
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+              /// governed by the buffer allocation strategy.
+              fn fill<R: io::Read>(&mut self, mut rdr: R) -> Result<bool, io::Error> {
+              // If the binary detection heuristic tells us to quit once binary data
+              // has been observed, then we no longer read new data and reach EOF
+              // once the current buffer has been consumed.
+              if self.config.binary.is_quit() && self.binary_byte_offset.is_some() {
+  0.07          cmp   w8, #0x1  
+              ↓ b.ne  118       
+  0.07          ldr   x8, [x22, #32]
+              ↓ cbnz  x8, 5cc   
+              return Ok(!self.buffer().is_empty());
+              }           
+               
+              self.roll();
+         118:   mov   x0, x22   
+  0.02        → bl    <grep_searcher::line_buffer::LineBuffer
+              assert_eq!(self.pos, 0);
+                mov   x1, x22   
+  0.02          ldr   x8, [x1, #72]!
+  0.16        ↓ cbnz  x8, abc   
+              loop {      
+              self.ensure_capacity()?;
+  0.12   12c:   mov   x0, x22   
+              → bl    <grep_searcher::line_buffer::LineBuffer
+  0.05        ↓ cbnz  x0, 86c   
+              let readlen = rdr.read(self.free_buffer().as_bytes_mut())?;
+  0.05          mov   x0, x22   
+  0.02        → bl    <grep_searcher::line_buffer::LineBuffer
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>::detect:
+  0.05          ldrb  w8, [x19, #289]
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+                mov   x23, x0   
+                mov   x24, x1   
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>::detect:
+              ↓ tbz   w8, #0, 33c
+              <core::option::Option<encoding_rs::Decoder>>::is_some:
+  0.07   150:   ldurb w8, [x19, #192]
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>> as std::io::Read>::read:
+                cmp   w8, #0xb  
+              ↓ b.ne  9b4       
+              <encoding_rs_io::util::BomPeeker<std::io::Take<&mut dyn std::io::Read>> as std::io::Read>::read:
+  0.05          ldr   x20, [x19, #176]
+                cmp   x20, #0x2 
+              ↓ b.ls  364       
+              <std::io::Take<&mut dyn std::io::Read> as std::io::Read>::read:
+               
+              #[stable(feature = "rust1", since = "1.0.0")]
+              impl<T: Read> Read for Take<T> {
+              fn read(&mut self, buf: &mut [u8]) -> Result<usize> {
+              // Don't call into inner reader at all at EOF because it may still block
+              if self.limit == 0 {
+  0.09   168:   ldr   x20, [x19, #168]
+  0.02        ↓ cbz   x20, a38  
+              <&mut dyn std::io::Read as std::io::Read>::read:
+               
+              #[stable(feature = "rust1", since = "1.0.0")]
+              impl<R: Read + ?Sized> Read for &mut R {
+              #[inline]   
+              fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+              (**self).read(buf)
+  0.02          ldp   x0, x8, [x19, #144]
+              <u64 as core::cmp::Ord>::min:
+              #[rustc_diagnostic_item = "cmp_ord_min"]
+              fn min(self, other: Self) -> Self
+              where       
+              Self: Sized + [const] Destruct,
+              {           
+              if other < self { other } else { self }
+                cmp   x20, x24  
+                csel  x2, x20, x24, cc        // cc = lo, ul, last
+              <&mut dyn std::io::Read as std::io::Read>::read:
+  0.05          ldr   x8, [x8, #24]
+  0.21          cmp   x8, x25   
+              ↓ b.ne  a40       
+              <&std::fs::File as std::io::Read>::read:
+              /// the future][changes].
+              ///         
+              /// [changes]: io#platform-specific-behavior
+              #[inline]   
+              fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+              self.inner.read(buf)
+  0.07          ldr   x0, [x0]  
+                mov   x1, x23   
+  0.09        → bl    std::sys::fs::unix::File::read
+              <&mut dyn std::io::Read as std::io::Read>::read:
+         194:   mov   x8, x0    
+  0.05          mov   x0, x1    
+              <core::result::Result<usize, std::io::error::Error> as core::ops::try_trait::Try>::branch:
+              Ok(output)  
+              }           
+               
+              #[inline]   
+              fn branch(self) -> ControlFlow<Self::Residual, Self::Output> {
+              match self {
+              ↓ tbnz  w8, #0, 86c
+              <std::io::Take<&mut dyn std::io::Read> as std::io::Read>::read:
+              return Ok(0);
+              }           
+               
+              let max = cmp::min(buf.len() as u64, self.limit) as usize;
+              let n = self.inner.read(&mut buf[..max])?;
+              assert!(n as u64 <= self.limit, "number of read bytes exceeds limit");
+  0.30          subs  x8, x20, x0
+              ↓ b.cc  ad8       
+              self.limit -= n as u64;
+  0.16          str   x8, [x19, #168]
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+  0.09   1ac:   ldr   x23, [x22, #88]
+              if readlen == 0 {
+  0.30        ↓ cbz   x0, 5c8   
+              <alloc::vec::Vec<u8>>::as_mut_slice:
+              //   borrow-check ensures that it is not possible to construct a reference to `self.buf`
+              //   within the returned lifetime.
+              unsafe {    
+              // normally this would use `slice::from_raw_parts_mut`, but it's
+              // instantiated often enough that avoiding the UB check is worth it
+              &mut *core::intrinsics::aggregate_raw_ptr::<*mut [T], _, _>(self.as_mut_ptr(), self.len)
+                ldr   x2, [x22, #64]
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+              // Get a mutable view into the bytes we've just read. These are
+              // the bytes that we do binary detection on, and also the bytes we
+              // search to find the last line terminator. We need a mutable slice
+              // in the case of binary conversion.
+              let oldend = self.end;
+              self.end += readlen;
+                adds  x1, x23, x0
+  0.07          str   x1, [x22, #88]
+              core::num::<impl usize>::checked_sub:
+              // Per PR#103299, there's no advantage to the `overflowing` intrinsic
+              // for *unsigned* subtraction and we just emit the manual check anyway.
+              // Thus, rather than using `overflowing_sub` that produces a wrapping
+              // subtraction, check it ourself so we can use an unchecked one.
+               
+              if self < rhs {
+  0.02        ↓ b.cs  9e4       
+  0.14          cmp   x1, x2    
+              ↓ b.hi  9e4       
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+              let newbytes = &mut self.buf[oldend..self.end];
+               
+              // Binary detection.
+              match self.config.binary {
+  0.05          ldrb  w8, [x22, #24]
+              <alloc::raw_vec::RawVecInner>::non_null::<u8>:
+              self.non_null::<T>().as_ptr()
+              }           
+               
+              #[inline]   
+              const fn non_null<T>(&self) -> NonNull<T> {
+              self.ptr.cast().as_non_null_ptr()
+  0.02          ldr   x26, [x22, #56]
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+                cmp   w8, #0x1  
+              core::slice::index::get_offset_len_mut_noubcheck::<u8>:
+              let ptr = unsafe { crate::intrinsics::offset(ptr, offset) };
+  0.02          add   x24, x26, x23
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+  0.02        ↓ b.ne  a4c       
+              BinaryDetection::None => {} // nothing to do
+              BinaryDetection::Quit(byte) => {
+  0.14          ldrb  w10, [x22, #25]
+              <memchr::arch::aarch64::neon::memchr::One>::find_raw:
+  0.02          cmp   x0, #0xf  
+              <*const u8>::add:
+              size: usize = size_of::<T>(),
+              ) => runtime_add_nowrap(this, count, size)
+              );          
+               
+              // SAFETY: the caller must uphold the safety contract for `offset`.
+              unsafe { intrinsics::offset(self, count) }
+  0.05          add   x8, x24, x0
+                mov   x9, x24   
+              <memchr::arch::aarch64::neon::memchr::One>::find_raw:
+              ↓ b.ls  2dc       
+              memchr::arch::aarch64::memchr::memchr_raw:
+                dup   v0.16b, w10
+              core::ptr::copy_nonoverlapping::<u8>:
+              }           
+              );          
+               
+              // SAFETY: the safety contract for `copy_nonoverlapping` must be
+              // upheld by the caller.
+              unsafe { crate::intrinsics::copy_nonoverlapping(src, dst, count) }
+  0.02          ldr   q1, [x24] 
+              core::core_arch::arm_shared::neon::generated::vceqq_u8:
+              #[cfg_attr( 
+              target_arch = "arm",
+              unstable(feature = "stdarch_arm_neon_intrinsics", issue = "111800")
+              )]          
+              pub fn vceqq_u8(a: uint8x16_t, b: uint8x16_t) -> uint8x16_t {
+              unsafe { simd_eq(a, b) }
+  0.14          cmeq  v1.16b, v0.16b, v1.16b
+              core::core_arch::arm_shared::neon::generated::vshrn_n_u16::<4>:
+              target_arch = "arm",
+              unstable(feature = "stdarch_arm_neon_intrinsics", issue = "111800")
+              )]          
+              pub fn vshrn_n_u16<const N: i32>(a: uint16x8_t) -> uint8x8_t {
+              static_assert!(N >= 1 && N <= 8);
+              unsafe { simd_cast(simd_shr(a, vdupq_n_u16(N as _))) }
+                shrn  v1.8b, v1.8h, #4
+              core::core_arch::arm_shared::neon::generated::vreinterpret_u64_u8:
+              unsafe { transmute(a) }
+                fmov  x9, d1    
+              <core::core_arch::arm_shared::neon::uint8x16_t as memchr::vector::Vector>::movemask:
+                ands  x9, x9, #0x8888888888888888
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::find_raw:
+              ↓ b.ne  928       
+              <*const u8>::add:
+  0.76          and   x9, x24, #0xfffffffffffffff0
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::find_raw:
+                cmp   x0, #0x40 
+              <*const u8>::add:
+  0.02          add   x9, x9, #0x10
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::find_raw:
+  0.02        ↓ b.cc  288       
+  0.02          sub   x10, x8, #0x40
+  0.02          cmp   x9, x10   
+              ↓ b.hi  288       
+                and   x9, x24, #0xf
+                sub   x9, x23, x9
+                add   x9, x26, x9
+  0.02          add   x9, x9, #0x20
+              core::ptr::copy_nonoverlapping::<u8>:
+  2.03   23c:   mov   x11, x9   
+  1.77          ldp   q2, q5, [x9]
+  8.24          ldr   q1, [x11, #-16]!
+  2.26          ldr   q6, [x9, #32]
+              core::core_arch::arm_shared::neon::generated::vceqq_u8:
+              unsafe { simd_eq(a, b) }
+  0.07          cmeq  v4.16b, v0.16b, v1.16b
+  4.10          cmeq  v3.16b, v0.16b, v2.16b
+  0.05          cmeq  v2.16b, v0.16b, v5.16b
+  2.19          cmeq  v1.16b, v0.16b, v6.16b
+              core::core_arch::arm_shared::neon::generated::vorrq_u8:
+              unsafe { simd_or(a, b) }
+  2.16          orr   v5.16b, v3.16b, v4.16b
+  0.23          orr   v6.16b, v2.16b, v1.16b
+  1.93          orr   v5.16b, v5.16b, v6.16b
+              core::core_arch::aarch64::neon::generated::vpmaxq_u8:
+              any(target_arch = "aarch64", target_arch = "arm64ec"),
+              link_name = "llvm.aarch64.neon.umaxp.v16i8"
+              )]          
+              fn _vpmaxq_u8(a: uint8x16_t, b: uint8x16_t) -> uint8x16_t;
+              }           
+              unsafe { _vpmaxq_u8(a, b) }
+                umaxp v5.16b, v5.16b, v5.16b
+              core::core_arch::arm_shared::neon::generated::vgetq_lane_u64::<0>:
+              ($x:expr, $idx:expr, $val:expr $(,)?) => {{ $crate::intrinsics::simd::simd_insert($x, const { $idx }, $val) }};
+              }           
+               
+              #[allow(unused)]
+              macro_rules! simd_extract {
+              ($x:expr, $idx:expr $(,)?) => {{ $crate::intrinsics::simd::simd_extract($x, const { $idx }) }};
+  2.33          fmov  x12, d5   
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::find_raw:
+              ↓ cbnz  x12, 964  
+ 55.82          add   x11, x11, #0x40
+  1.04          add   x9, x9, #0x40
+  1.89          cmp   x11, x10  
+              ↑ b.ls  23c       
+                sub   x9, x9, #0x10
+         288:   sub   x10, x8, #0x10
+                cmp   x9, x10   
+              ↓ b.hi  2b8       
+              core::ptr::copy_nonoverlapping::<u8>:
+         294:   ldr   q1, [x9]  
+              core::core_arch::arm_shared::neon::generated::vceqq_u8:
+              unsafe { simd_eq(a, b) }
+  0.02          cmeq  v1.16b, v0.16b, v1.16b
+              core::core_arch::arm_shared::neon::generated::vshrn_n_u16::<4>:
+              unsafe { simd_cast(simd_shr(a, vdupq_n_u16(N as _))) }
+  0.16          shrn  v1.8b, v1.8h, #4
+              core::core_arch::arm_shared::neon::generated::vreinterpret_u64_u8:
+              unsafe { transmute(a) }
+                fmov  x11, d1   
+              <core::core_arch::arm_shared::neon::uint8x16_t as memchr::vector::Vector>::movemask:
+                ands  x11, x11, #0x8888888888888888
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::find_raw:
+  0.05        ↓ b.ne  a14       
+              <*const u8>::add:
+  0.62          add   x9, x9, #0x10
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::find_raw:
+  0.05          cmp   x9, x10   
+              ↑ b.ls  294       
+  0.02   2b8:   cmp   x9, x8    
+  0.21        ↓ b.cs  2f4       
+              core::ptr::copy_nonoverlapping::<u8>:
+  0.21          ldur  q1, [x8, #-16]
+              core::core_arch::arm_shared::neon::generated::vceqq_u8:
+              unsafe { simd_eq(a, b) }
+                cmeq  v0.16b, v0.16b, v1.16b
+              core::core_arch::arm_shared::neon::generated::vshrn_n_u16::<4>:
+              unsafe { simd_cast(simd_shr(a, vdupq_n_u16(N as _))) }
+  0.09          shrn  v0.8b, v0.8h, #4
+              core::core_arch::arm_shared::neon::generated::vreinterpret_u64_u8:
+              unsafe { transmute(a) }
+                fmov  x9, d0    
+              <core::core_arch::arm_shared::neon::uint8x16_t as memchr::vector::Vector>::movemask:
+  0.02          ands  x9, x9, #0x8888888888888888
+              <core::option::Option<*const u8> as core::ops::try_trait::Try>::branch:
+              Some(output)
+              }           
+               
+              #[inline]   
+              fn branch(self) -> ControlFlow<Self::Residual, Self::Output> {
+              match self {
+              ↓ b.eq  2f4       
+              ↓ b     a24       
+              memchr::arch::generic::memchr::fwd_byte_by_byte::<<memchr::arch::aarch64::neon::memchr::One>::find_raw::{closure#0}>:
+  0.05   2dc:   ldrb  w11, [x9] 
+  0.37          cmp   w11, w10  
+              ↓ b.eq  934       
+              <*const u8>::offset:
+              unsafe { intrinsics::offset(self, count) }
+  0.12          add   x9, x9, #0x1
+              memchr::arch::generic::memchr::fwd_byte_by_byte::<<memchr::arch::aarch64::neon::memchr::One>::find_raw::{closure#0}>:
+  0.02          cmp   x9, x8    
+              ↑ b.cc  2dc       
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+              }           
+              }           
+              }           
+               
+              // Update our `last_lineterm` positions if we read one.
+              if let Some(i) = newbytes.rfind_byte(self.config.lineterm) {
+  0.41   2f4:   ldrb  w9, [x22, #26]
+              <memchr::arch::aarch64::neon::memchr::One>::rfind_raw:
+                cmp   x0, #0xf  
+              memchr::memchr::memrchr::{closure#0}:
+  0.05          add   x8, x24, x0
+              <memchr::arch::aarch64::neon::memchr::One>::rfind_raw:
+              ↓ b.ls  324       
+              memchr::arch::aarch64::memchr::memrchr_raw:
+  0.02          dup   v0.16b, w9
+              core::ptr::copy_nonoverlapping::<u8>:
+  0.02          ldur  q1, [x8, #-16]
+              core::core_arch::arm_shared::neon::generated::vceqq_u8:
+              unsafe { simd_eq(a, b) }
+                cmeq  v1.16b, v0.16b, v1.16b
+              core::core_arch::arm_shared::neon::generated::vshrn_n_u16::<4>:
+              unsafe { simd_cast(simd_shr(a, vdupq_n_u16(N as _))) }
+  0.05          shrn  v1.8b, v1.8h, #4
+              core::core_arch::arm_shared::neon::generated::vreinterpret_u64_u8:
+              unsafe { transmute(a) }
+                fmov  x9, d1    
+              <core::core_arch::arm_shared::neon::uint8x16_t as memchr::vector::Vector>::movemask:
+                ands  x9, x9, #0x8888888888888888
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::rfind_raw:
+              ↓ b.ne  530       
+  0.05        ↓ b     5e0       
+              memchr::arch::generic::memchr::rev_byte_by_byte::<<memchr::arch::aarch64::neon::memchr::One>::rfind_raw::{closure#0}>:
+  0.18   324:   cmp   x8, x24   
+              ↑ b.ls  12c       
+  0.05          ldrb  w10, [x8, #-1]!
+  0.09          cmp   w10, w9   
+              ↑ b.ne  324       
+              ↓ b     544       
+              <encoding_rs_io::util::BomPeeker<std::io::Take<&mut dyn std::io::Read>>>::peek_bom:
+         33c:   ldr   w8, [x19, #120]
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>::detect:
+                strb  w27, [x19, #289]
+              <encoding_rs_io::util::BomPeeker<std::io::Take<&mut dyn std::io::Read>>>::peek_bom:
+                cmp   w8, #0x1  
+              ↓ b.ne  380       
+                ldp   x20, x8, [x19, #128]
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>::detect:
+         350:   add   x0, sp, #0x30
+                stp   x20, x8, [sp, #48]
+              → bl    <encoding_rs_io::util::PossibleBom
+  0.05        ↑ cbz   x0, 150   
+              ↓ b     8b4       
+              <encoding_rs_io::util::BomPeeker<std::io::Take<&mut dyn std::io::Read>>>::peek_bom:
+         364:   ldur  w8, [x19, #120]
+                str   x21, [sp, #24]
+                mov   x21, x28  
+  0.02          cmp   w8, #0x1  
+              ↓ b.ne  430       
+                ldp   x28, x8, [x19, #128]
+  0.02        ↓ b     4dc       
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>> as std::io::Read>::read:
+  0.05   380:   str   x21, [sp, #24]
+  0.02          mov   x21, x25  
+                mov   x20, xzr  
+                ldp   x8, x25, [x19, #144]
+                stp   x28, x8, [sp, #8]
+  0.02          ldr   x28, [x19, #168]
+              <encoding_rs_io::util::BomPeeker<std::io::Take<&mut dyn std::io::Read>>>::peek_bom:
+                stp   x27, xzr, [x19, #120]
+  0.02          add   x26, sp, #0x40
+  0.02          mov   w27, #0x3                       // #3
+              <encoding_rs_io::util::PossibleBom>::new:
+                strb  wzr, [sp, #66]
+  0.07          strh  wzr, [sp, #64]
+              <encoding_rs_io::util::BomPeeker<std::io::Take<&mut dyn std::io::Read>>>::peek_bom:
+  0.05          stur  wzr, [x19, #135]
+              <std::io::Take<&mut dyn std::io::Read> as std::io::Read>::read:
+              if self.limit == 0 {
+         3b0: ↓ cbz   x28, 404  
+              <&mut dyn std::io::Read as std::io::Read>::read:
+                ldr   x8, [x25, #24]
+              <u64 as core::cmp::Ord>::min:
+  0.09          cmp   x28, x27  
+  0.14          csel  x2, x28, x27, cc        // cc = lo, ul, last
+              <&mut dyn std::io::Read as std::io::Read>::read:
+  0.02          cmp   x8, x21   
+              ↓ b.ne  e18       
+  0.02          ldr   x8, [sp, #16]
+              <&std::fs::File as std::io::Read>::read:
+                mov   x1, x26   
+                ldr   x0, [x8]  
+  0.02        → bl    std::sys::fs::unix::File::read
+              <core::result::Result<usize, std::io::error::Error> as core::ops::try_trait::Try>::branch:
+         3d8: ↓ tbnz  w0, #0, e28
+              <std::io::Take<&mut dyn std::io::Read> as std::io::Read>::read:
+              assert!(n as u64 <= self.limit, "number of read bytes exceeds limit");
+  0.62          subs  x28, x28, x1
+              ↓ b.cc  ad8       
+              self.limit -= n as u64;
+                str   x28, [x19, #168]
+              encoding_rs_io::util::read_full::<&mut std::io::Take<&mut dyn std::io::Read>>:
+  0.14        ↓ cbz   x1, 404   
+              <core::ops::range::RangeFrom<usize> as core::slice::index::SliceIndex<[u8]>>::index_mut:
+              }           
+              }           
+               
+              #[inline]   
+              fn index_mut(self, slice: &mut [T]) -> &mut [T] {
+              if self.start > slice.len() {
+  0.02          subs  x8, x27, x1
+  0.02        ↓ b.cc  af0       
+              encoding_rs_io::util::read_full::<&mut std::io::Take<&mut dyn std::io::Read>>:
+                add   x20, x20, x1
+              core::slice::index::get_offset_len_mut_noubcheck::<u8>:
+              let ptr = unsafe { crate::intrinsics::offset(ptr, offset) };
+  0.02          add   x26, x26, x1
+                mov   x27, x8   
+              encoding_rs_io::util::read_full::<&mut std::io::Take<&mut dyn std::io::Read>>:
+         400: ↑ cbnz  x27, 3b0  
+              <encoding_rs_io::util::BomPeeker<std::io::Take<&mut dyn std::io::Read>>>::peek_bom:
+  0.02   404:   ldrh  w8, [sp, #64]
+  0.12          ldrb  w9, [sp, #66]
+  0.02          mov   x25, x21  
+                ldr   x28, [sp, #8]
+                ldr   x21, [sp, #24]
+                mov   w27, #0x1                       // #1
+  0.02          sturh w8, [x19, #136]
+  0.16          sturb w9, [x19, #138]
+                ldur  x8, [x19, #136]
+  0.83          stp   x27, x20, [x19, #120]
+  0.02        ↑ b     350       
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>> as std::io::Read>::read:
+         430:   ldp   x9, x8, [x19, #144]
+                mov   x28, xzr  
+                ldr   x25, [x19, #168]
+              <encoding_rs_io::util::BomPeeker<std::io::Take<&mut dyn std::io::Read>>>::peek_bom:
+                stp   x27, xzr, [x19, #120]
+                add   x26, sp, #0x30
+                mov   w27, #0x3                       // #3
+              <encoding_rs_io::util::PossibleBom>::new:
+                strb  wzr, [sp, #50]
+                strh  wzr, [sp, #48]
+                stp   x8, x9, [sp, #8]
+              <encoding_rs_io::util::BomPeeker<std::io::Take<&mut dyn std::io::Read>>>::peek_bom:
+                stur  wzr, [x19, #135]
+              <std::io::Take<&mut dyn std::io::Read> as std::io::Read>::read:
+              if self.limit == 0 {
+         458: ↓ cbz   x25, 4b8  
+                ldr   x8, [sp, #8]
+              <u64 as core::cmp::Ord>::min:
+                cmp   x25, x27  
+              <&mut dyn std::io::Read as std::io::Read>::read:
+                adrp  x9, std::io::error::Error::kind+0x164
+                add   x9, x9, #0x460
+              <u64 as core::cmp::Ord>::min:
+                csel  x2, x25, x27, cc        // cc = lo, ul, last
+              <&mut dyn std::io::Read as std::io::Read>::read:
+                ldr   x8, [x8, #24]
+                cmp   x8, x9    
+              ↓ b.ne  e60       
+                ldr   x8, [sp, #16]
+              <&std::fs::File as std::io::Read>::read:
+                mov   x1, x26   
+                ldr   x0, [x8]  
+              → bl    std::sys::fs::unix::File::read
+              <core::result::Result<usize, std::io::error::Error> as core::ops::try_trait::Try>::branch:
+         48c: ↓ tbnz  w0, #0, e70
+              <std::io::Take<&mut dyn std::io::Read> as std::io::Read>::read:
+              assert!(n as u64 <= self.limit, "number of read bytes exceeds limit");
+                subs  x25, x25, x1
+              ↓ b.cc  ad8       
+              self.limit -= n as u64;
+                str   x25, [x19, #168]
+              encoding_rs_io::util::read_full::<&mut std::io::Take<&mut dyn std::io::Read>>:
+              ↓ cbz   x1, 4b8   
+              <core::ops::range::RangeFrom<usize> as core::slice::index::SliceIndex<[u8]>>::index_mut:
+              if self.start > slice.len() {
+                subs  x8, x27, x1
+              ↓ b.cc  af0       
+              encoding_rs_io::util::read_full::<&mut std::io::Take<&mut dyn std::io::Read>>:
+                add   x28, x28, x1
+              core::slice::index::get_offset_len_mut_noubcheck::<u8>:
+              let ptr = unsafe { crate::intrinsics::offset(ptr, offset) };
+                add   x26, x26, x1
+                mov   x27, x8   
+              encoding_rs_io::util::read_full::<&mut std::io::Take<&mut dyn std::io::Read>>:
+         4b4: ↑ cbnz  x27, 458  
+              <encoding_rs_io::util::BomPeeker<std::io::Take<&mut dyn std::io::Read>>>::peek_bom:
+         4b8:   ldrh  w8, [sp, #48]
+                ldrb  w9, [sp, #50]
+                mov   w27, #0x1                       // #1
+                adrp  x25, std::io::error::Error::kind+0x164
+                add   x25, x25, #0x460
+                stp   x27, x28, [x19, #120]
+                sturh w8, [x19, #136]
+                sturb w9, [x19, #138]
+                ldur  x8, [x19, #136]
+              <encoding_rs_io::util::BomPeeker<std::io::Take<&mut dyn std::io::Read>> as std::io::Read>::read:
+         4dc:   ldrb  w9, [x19, #184]
+                add   x0, sp, #0x40
+  0.02          stp   x28, x8, [sp, #64]
+                bic   w1, w27, w9
+              → bl    <encoding_rs_io::util::PossibleBom
+  0.02          subs  x8, x1, x20
+              ↓ b.ls  730       
+              <usize as core::cmp::Ord>::min:
+  0.39          cmp   x8, x24   
+              core::slice::index::get_offset_len_noubcheck::<u8>:
+              let ptr = unsafe { crate::intrinsics::offset(ptr, offset) };
+                add   x1, x0, x20
+              core::ptr::copy_nonoverlapping::<u8>:
+                mov   x0, x23   
+              <usize as core::cmp::Ord>::min:
+                csel  x24, x8, x24, cc        // cc = lo, ul, last
+              core::ptr::copy_nonoverlapping::<u8>:
+                mov   x2, x24   
+              → bl    memcpy@plt
+  0.02          mov   x0, x24   
+                mov   x8, xzr   
+              <encoding_rs_io::util::BomPeeker<std::io::Take<&mut dyn std::io::Read>> as std::io::Read>::read:
+                add   x9, x24, x20
+                str   x9, [x19, #176]
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+  0.07   520:   mov   x28, x21  
+  0.05          ldr   x21, [sp, #24]
+              <core::result::Result<usize, std::io::error::Error> as core::ops::try_trait::Try>::branch:
+  0.14   528: ↑ tbz   w8, #0, 1ac
+              ↓ b     86c       
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+  0.16   530:   clz   x9, x9    
+                lsr   x9, x9, #2
+  0.05   538:   eor   x9, x9, #0xf
+                add   x8, x8, x9
+                sub   x8, x8, #0x10
+              <*const u8>::offset_from:
+              unsafe { intrinsics::ptr_offset_from(self, origin) }
+  0.02   544:   sub   x8, x8, x24
+                mov   w20, #0x1                       // #1
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+              self.last_lineterm = oldend + i + 1;
+  0.02          add   x8, x23, x8
+                add   x8, x8, #0x1
+                str   x8, [x22, #80]
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::fill:
+  0.07   558:   ldr   x8, [sp, #32]
+              self.rdr.consume(consumed);
+              let didread = match self.rdr.fill() {
+              Err(err) => return Err(S::Error::error_io(err)),
+              Ok(didread) => didread,
+              };          
+              if !already_binary {
+  0.18        ↓ cbnz  x8, 56c   
+              <grep_searcher::line_buffer::LineBufferReader<encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>>::binary_byte_offset:
+              self.line_buffer.binary_byte_offset()
+  0.09          ldr   x9, [x19, #296]
+              <grep_searcher::line_buffer::LineBuffer>::binary_byte_offset:
+              self.binary_byte_offset
+  0.07          ldr   w8, [x9, #32]
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::fill:
+              if let Some(offset) = self.rdr.binary_byte_offset() {
+  0.21        ↓ tbnz  w8, #0, 744
+              if !self.core.binary_data(offset)? {
+              return Ok(false);
+              }           
+              }           
+              }           
+              if !didread || self.should_binary_quit() {
+  0.07   56c: ↓ tbz   w20, #0, 79c
+              <grep_searcher::line_buffer::LineBufferReader<encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>>::binary_byte_offset:
+              self.line_buffer.binary_byte_offset()
+         570:   ldr   x0, [x19, #296]
+              <grep_searcher::line_buffer::LineBuffer>::binary_byte_offset:
+              self.binary_byte_offset
+                ldr   x8, [x0, #32]
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::should_binary_quit:
+              }           
+              Ok(true)    
+              }           
+               
+              fn should_binary_quit(&self) -> bool {
+              self.rdr.binary_byte_offset().is_some()
+  0.02        ↓ cbnz  x8, 78c   
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::fill:
+              if consumed == 0 && old_buf_len == self.rdr.buffer().len() {
+         57c: ↓ cbnz  x21, 590  
+              <grep_searcher::line_buffer::LineBufferReader<encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>>::buffer:
+              self.line_buffer.buffer()
+              → bl    <grep_searcher::line_buffer::LineBuffer
+  0.02          ldr   x0, [x19, #296]
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::fill:
+  0.02          cmp   x28, x1   
+              ↓ b.eq  bbc       
+              <grep_searcher::line_buffer::LineBufferReader<encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>>::buffer:
+  0.05   590: → bl    <grep_searcher::line_buffer::LineBuffer
+                mov   x2, x0    
+                mov   x3, x1    
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::run:
+              if !self.core.match_by_line(self.rdr.buffer())? {
+  0.02          sub   x8, x29, #0x28
+                mov   x0, x19   
+                mov   x1, x2    
+                mov   x2, x3    
+              → bl    <grep_searcher::searcher::core::Core<&&grep_regex::matcher::RegexMatcher, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream
+              <core::result::Result<bool, std::io::error::Error> as core::ops::try_trait::Try>::branch:
+  0.05          ldurb w8, [x29, #-40]
+  0.16          cmp   w8, #0x1  
+              ↓ b.eq  bc8       
+              Ok(v) => ControlFlow::Continue(v),
+  0.18          ldurb w8, [x29, #-39]
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::run:
+  0.60        ↑ tbnz  w8, #0, 70
+              ↓ b     bd0       
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+              self.last_lineterm = self.end;
+  0.02   5c8:   str   x23, [x22, #80]
+         5cc:   mov   x0, x22   
+              → bl    <grep_searcher::line_buffer::LineBuffer
+              <[u8]>::is_empty:
+              #[rustc_const_stable(feature = "const_slice_is_empty", since = "1.39.0")]
+              #[rustc_no_implicit_autorefs]
+              #[inline]   
+              #[must_use] 
+              pub const fn is_empty(&self) -> bool {
+              self.len() == 0
+                cmp   x1, #0x0  
+                cset  w20, ne // ne = any
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+              ↑ b     558       
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::rfind_raw:
+  0.02   5e0:   and   x8, x8, #0xf
+                cmp   x0, #0x40 
+              <*const u8>::sub:
+              self        
+              } else {    
+              // SAFETY: the caller must uphold the safety contract for `offset`.
+              // Because the pointee is *not* a ZST, that means that `count` is
+              // at most `isize::MAX`, and thus the negation cannot overflow.
+              unsafe { intrinsics::offset(self, intrinsics::unchecked_sub(0, count as isize)) }
+                sub   x8, x0, x8
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::rfind_raw:
+              ↓ b.cc  63c       
+                cmp   x8, #0x40 
+              ↓ b.lt  63c       
+              <*const u8>::sub:
+         5f8:   add   x9, x24, x8
+              core::ptr::copy_nonoverlapping::<u8>:
+                ldp   q1, q2, [x9, #-64]
+                ldp   q3, q4, [x9, #-32]
+              core::core_arch::arm_shared::neon::generated::vceqq_u8:
+              unsafe { simd_eq(a, b) }
+                cmeq  v1.16b, v0.16b, v1.16b
+  0.02          cmeq  v2.16b, v0.16b, v2.16b
+                cmeq  v3.16b, v0.16b, v3.16b
+                cmeq  v4.16b, v0.16b, v4.16b
+              core::core_arch::arm_shared::neon::generated::vorrq_u8:
+              unsafe { simd_or(a, b) }
+                orr   v5.16b, v2.16b, v1.16b
+                orr   v6.16b, v3.16b, v4.16b
+                orr   v5.16b, v5.16b, v6.16b
+              core::core_arch::aarch64::neon::generated::vpmaxq_u8:
+                umaxp v5.16b, v5.16b, v5.16b
+              core::core_arch::arm_shared::neon::generated::vgetq_lane_u64::<0>:
+                fmov  x9, d5    
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::rfind_raw:
+              ↓ cbnz  x9, 688   
+  0.02          sub   x8, x8, #0x40
+                add   x9, x8, #0x40
+                cmp   x9, #0x80 
+              ↑ b.cs  5f8       
+         63c:   cmp   x8, #0xf  
+              ↓ b.le  10a0      
+              core::ptr::copy_nonoverlapping::<u8>:
+                add   x9, x24, x8
+                ldur  q1, [x9, #-16]
+              <*const u8>::sub:
+                sub   x9, x8, #0x10
+                mov   x8, x9    
+              core::core_arch::arm_shared::neon::generated::vceqq_u8:
+              unsafe { simd_eq(a, b) }
+                cmeq  v1.16b, v0.16b, v1.16b
+              core::core_arch::arm_shared::neon::generated::vshrn_n_u16::<4>:
+              unsafe { simd_cast(simd_shr(a, vdupq_n_u16(N as _))) }
+                shrn  v1.8b, v1.8h, #4
+              core::core_arch::arm_shared::neon::generated::vreinterpret_u64_u8:
+              unsafe { transmute(a) }
+                fmov  x10, d1   
+              <core::core_arch::arm_shared::neon::uint8x16_t as memchr::vector::Vector>::movemask:
+                ands  x10, x10, #0x8888888888888888
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::rfind_raw:
+              ↑ b.eq  63c       
+              memchr::arch::generic::memchr::search_slice_with_raw::<memchr::memchr::memrchr::{closure#0}>:
+                clz   x8, x10   
+                add   x10, x26, x23
+                mov   w27, #0x1                       // #1
+                lsr   x8, x8, #2
+                add   x9, x10, x9
+                eor   x8, x8, #0xf
+                add   x8, x9, x8
+              ↑ b     544       
+              core::core_arch::arm_shared::neon::generated::vshrn_n_u16::<4>:
+              unsafe { simd_cast(simd_shr(a, vdupq_n_u16(N as _))) }
+  0.02   688:   shrn  v0.8b, v4.8h, #4
+              core::core_arch::arm_shared::neon::generated::vreinterpret_u64_u8:
+              unsafe { transmute(a) }
+                fmov  x9, d0    
+              <core::core_arch::arm_shared::neon::uint8x16_t as memchr::vector::Vector>::movemask:
+                ands  x9, x9, #0x8888888888888888
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::rfind_raw:
+              ↓ b.ne  71c       
+              core::core_arch::arm_shared::neon::generated::vshrn_n_u16::<4>:
+              unsafe { simd_cast(simd_shr(a, vdupq_n_u16(N as _))) }
+  0.02          shrn  v0.8b, v3.8h, #4
+              core::core_arch::arm_shared::neon::generated::vreinterpret_u64_u8:
+              unsafe { transmute(a) }
+                fmov  x9, d0    
+              <core::core_arch::arm_shared::neon::uint8x16_t as memchr::vector::Vector>::movemask:
+                ands  x9, x9, #0x8888888888888888
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::rfind_raw:
+              ↓ b.ne  6d8       
+              core::core_arch::arm_shared::neon::generated::vshrn_n_u16::<4>:
+              unsafe { simd_cast(simd_shr(a, vdupq_n_u16(N as _))) }
+                shrn  v0.8b, v2.8h, #4
+              core::core_arch::arm_shared::neon::generated::vreinterpret_u64_u8:
+              unsafe { transmute(a) }
+                fmov  x9, d0    
+              <core::core_arch::arm_shared::neon::uint8x16_t as memchr::vector::Vector>::movemask:
+                ands  x9, x9, #0x8888888888888888
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::rfind_raw:
+              ↓ b.eq  6f8       
+              core::num::<impl u64>::leading_zeros:
+              return intrinsics::ctlz(self as $ActualT);
+                clz   x9, x9    
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::rfind_raw:
+                add   x10, x26, x23
+              <memchr::vector::aarch64neon::NeonMoveMask as memchr::vector::MoveMask>::last_offset:
+                lsr   x9, x9, #2
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::rfind_raw:
+                add   x8, x10, x8
+              <memchr::vector::aarch64neon::NeonMoveMask as memchr::vector::MoveMask>::last_offset:
+                eor   x9, x9, #0xf
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::rfind_raw:
+                add   x8, x8, x9
+                sub   x8, x8, #0x30
+              ↑ b     544       
+              core::num::<impl u64>::leading_zeros:
+         6d8:   clz   x9, x9    
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::rfind_raw:
+                add   x10, x26, x23
+              <memchr::vector::aarch64neon::NeonMoveMask as memchr::vector::MoveMask>::last_offset:
+                lsr   x9, x9, #2
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::rfind_raw:
+                add   x8, x10, x8
+              <memchr::vector::aarch64neon::NeonMoveMask as memchr::vector::MoveMask>::last_offset:
+                eor   x9, x9, #0xf
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::rfind_raw:
+                add   x8, x8, x9
+                sub   x8, x8, #0x20
+              ↑ b     544       
+              core::core_arch::arm_shared::neon::generated::vshrn_n_u16::<4>:
+              unsafe { simd_cast(simd_shr(a, vdupq_n_u16(N as _))) }
+         6f8:   shrn  v0.8b, v1.8h, #4
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::rfind_raw:
+  0.02          add   x10, x26, x23
+              core::core_arch::arm_shared::neon::generated::vreinterpret_u64_u8:
+              unsafe { transmute(a) }
+                fmov  x9, d0    
+              <core::core_arch::arm_shared::neon::uint8x16_t as memchr::vector::Vector>::movemask:
+                and   x9, x9, #0x8888888888888888
+              core::num::<impl u64>::leading_zeros:
+                clz   x9, x9    
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::rfind_raw:
+                sub   x9, x10, x9, lsr #2
+                add   x8, x9, x8
+                sub   x8, x8, #0x31
+              ↑ b     544       
+              core::num::<impl u64>::leading_zeros:
+  0.02   71c:   clz   x9, x9    
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::rfind_raw:
+                add   x10, x26, x23
+              <memchr::vector::aarch64neon::NeonMoveMask as memchr::vector::MoveMask>::last_offset:
+                lsr   x9, x9, #2
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::rfind_raw:
+                add   x8, x10, x8
+              <memchr::vector::aarch64neon::NeonMoveMask as memchr::vector::MoveMask>::last_offset:
+              ↑ b     538       
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+         730:   mov   x28, x21  
+                ldr   x21, [sp, #24]
+                mov   w8, #0x3                        // #3
+              <encoding_rs_io::util::BomPeeker<std::io::Take<&mut dyn std::io::Read>> as std::io::Read>::read:
+                str   x8, [x19, #176]
+              ↑ b     168       
+              <grep_searcher::searcher::core::Core<&&grep_regex::matcher::RegexMatcher, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::binary_data:
+              self.sink.binary_data(&self.searcher, binary_byte_offset)
+         744:   ldp   x10, x8, [x19, #48]
+              <grep_searcher::line_buffer::LineBuffer>::binary_byte_offset:
+              self.binary_byte_offset
+                ldr   x9, [x9, #40]
+                str   x9, [sp, #40]
+              <grep_searcher::searcher::BinaryDetection>::quit_byte:
+               
+              /// If this binary detection uses the "quit" strategy, then this returns
+              /// the byte that will cause a search to quit. In any other case, this
+              /// returns `None`.
+              pub fn quit_byte(&self) -> Option<u8> {
+              match self.0 {
+                ldrb  w10, [x10, #74]
+                cmp   w10, #0x1 
+              ↓ b.ne  780       
+                ldr   x9, [x8, #16]
+                mov   x10, #0x8000000000000001        // #-9223372036854775807
+                cmp   x9, x10   
+              ↓ b.eq  780       
+              core::sync::atomic::atomic_load::<usize>:
+              #[cfg_attr(miri, track_caller)] // even without panics, this helps for Miri backtraces
+              unsafe fn atomic_load<T: Copy>(dst: *const T, order: Ordering) -> T {
+              // SAFETY: the caller must uphold the safety contract for `atomic_load`.
+              unsafe {    
+              match order {
+              Relaxed => intrinsics::atomic_load::<T, { AO::Relaxed }>(dst),
+                adrp  x9, anon.f37806f5d459a717297d4c464095e073.14.llvm.11703957956925264707+0x148
+                ldr   x9, [x9, #3784]
+                ldr   x9, [x9]  
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::binary_data:
+              log::debug!(
+                cmp   x9, #0x4  
+              ↓ b.cs  11c8      
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::fill:
+         780:   mov   w27, #0x1                       // #1
+              if !self.core.binary_data(offset)? {
+              ↑ cbnz  w20, 570  
+              ↓ b     79c       
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::should_binary_quit:
+              && self.config.binary.quit_byte().is_some()
+         78c:   ldr   x8, [x19, #304]
+              <grep_searcher::searcher::BinaryDetection>::quit_byte:
+                ldrb  w8, [x8, #74]
+                cmp   w8, #0x1  
+              ↑ b.ne  57c       
+              <grep_searcher::line_buffer::LineBufferReader<encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>>::absolute_byte_offset:
+              self.line_buffer.absolute_byte_offset()
+         79c:   ldr   x8, [x19, #296]
+                mov   w21, #0xca00                    // #51712
+              <&mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::finish:
+              fn finish(  
+              &mut self,  
+              searcher: &Searcher,
+              sink_finish: &SinkFinish,
+              ) -> Result<(), S::Error> {
+              (**self).finish(searcher, sink_finish)
+                ldp   x19, x20, [x19, #48]
+  0.02          movk  w21, #0x3b9a, lsl #16
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::finish:
+              &mut self,  
+              searcher: &Searcher,
+              finish: &SinkFinish,
+              ) -> Result<(), io::Error> {
+              self.binary_byte_offset = finish.binary_byte_offset();
+              if let Some(ref mut stats) = self.stats {
+                ldr   w9, [x20, #160]
+              <grep_searcher::line_buffer::LineBuffer>::binary_byte_offset:
+              self.binary_byte_offset
+  0.09          ldr   q0, [x8, #32]
+              <grep_searcher::line_buffer::LineBuffer>::absolute_byte_offset:
+              self.absolute_byte_offset
+  0.05          ldr   x22, [x8, #96]
+              <grep_searcher::line_buffer::LineBuffer>::binary_byte_offset:
+              self.binary_byte_offset
+  0.05          ldr   x8, [x8, #32]
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::finish:
+                cmp   w9, w21   
+              self.binary_byte_offset = finish.binary_byte_offset();
+                str   q0, [x20] 
+              if let Some(ref mut stats) = self.stats {
+              ↓ b.eq  844       
+              stats.add_elapsed(self.start_time.elapsed());
+  0.05          add   x0, x20, #0x58
+              → bl    std::time::Instant::elapsed
+                mov   x2, x0    
+                mov   w3, w1    
+              if let Some(ref mut stats) = self.stats {
+                add   x0, x20, #0x68
+              stats.add_elapsed(self.start_time.elapsed());
+                mov   x1, x2    
+                mov   w2, w3    
+              → bl    <grep_printer::stats::Stats
+              <grep_printer::stats::Stats>::add_searches:
+              self.elapsed.0 += duration;
+              }           
+               
+              /// Add to the number of searches executed.
+              pub fn add_searches(&mut self, n: u64) {
+              self.searches += n;
+                ldr   x8, [x20, #104]
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::finish:
+              stats.add_searches(1);
+              if self.match_count > 0 {
+                ldr   x9, [x20, #224]
+              <grep_printer::stats::Stats>::add_searches:
+                add   x8, x8, #0x1
+                str   x8, [x20, #104]
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::finish:
+              ↓ cbnz  x9, 88c   
+              <grep_printer::stats::Stats>::add_bytes_searched:
+              self.searches_with_match += n;
+              }           
+               
+              /// Add to the total number of bytes searched.
+              pub fn add_bytes_searched(&mut self, n: u64) {
+              self.bytes_searched += n;
+         7fc:   ldr   x8, [x20, #120]
+                mov   x10, #0x7fffffffffffffff        // #9223372036854775807
+                add   x9, x8, x22
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::finish:
+              stats.add_searches_with_match(1);
+              }           
+              stats.add_bytes_searched(finish.byte_count());
+              stats.add_bytes_printed(self.summary.wtr.borrow().count());
+  0.02          ldr   x8, [x20, #176]
+              <grep_printer::stats::Stats>::add_bytes_searched:
+                str   x9, [x20, #120]
+              <core::cell::Cell<isize>>::get:
+              unsafe { *self.value.get() }
+  0.02          ldr   x9, [x8]  
+              core::cell::BorrowRef::new:
+              if !is_reading(b) {
+                cmp   x9, x10   
+              ↓ b.cs  be0       
+              core::num::<impl isize>::wrapping_add:
+              #[rustc_const_stable(feature = "const_int_methods", since = "1.32.0")]
+              #[must_use = "this returns the result of the operation, \
+              without modifying the original"]
+              #[inline(always)]
+              pub const fn wrapping_add(self, rhs: Self) -> Self {
+              intrinsics::wrapping_add(self, rhs)
+  0.02          add   x9, x9, #0x1
+              core::mem::replace::<isize>:
+              // `ptr` methods introduces two unnecessary UbChecks, so until we can
+              // remove those for pointers that come from references, this uses the
+              // intrinsics instead so this stays very cheap in MIR (and debug).
+               
+              let result = crate::intrinsics::read_via_copy(dest);
+              crate::intrinsics::write_via_move(dest, src);
+                str   x9, [x8]  
+              <grep_printer::counter::CounterWriter<grep_cli::wtr::StandardStream>>::count:
+              self.count  
+                ldr   x9, [x8, #72]
+              <grep_printer::stats::Stats>::add_bytes_printed:
+              }           
+               
+              /// Add to the total number of bytes printed.
+              pub fn add_bytes_printed(&mut self, n: u64) {
+              self.bytes_printed += n;
+  0.02          ldr   x10, [x20, #128]
+                add   x9, x10, x9
+                str   x9, [x20, #128]
+              <core::cell::Cell<isize>>::get:
+              unsafe { *self.value.get() }
+                ldr   x9, [x8]  
+              <core::cell::BorrowRef as core::ops::drop::Drop>::drop:
+              self.borrow.replace(borrow - 1);
+                sub   x9, x9, #0x1
+              core::mem::replace::<isize>:
+                str   x9, [x8]  
+              <core::option::Option<u64>>::is_some:
+              matches!(*self, Some(_))
+                ldr   x8, [x20] 
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::finish:
+              // Count might not print it at all because of binary data.
+              //          
+              // It's not possible to fix this without also potentially significantly
+              // impacting the performance of QuietWithMatch or PathWithMatch, so we
+              // accept the bug.
+              if self.binary_byte_offset.is_some()
+  0.02   844: ↓ cbnz  x8, 89c   
+              self.match_count = 0;
+              return Ok(());
+              }           
+               
+              let show_count =
+              !self.summary.config.exclude_zero || self.match_count > 0;
+         848:   ldr   x8, [x20, #176]
+  0.02          ldrb  w9, [x8, #186]
+              ↓ tbz   w9, #0, bec
+              match self.summary.config.kind {
+                ldrb  w9, [x8, #104]
+              !self.summary.config.exclude_zero || self.match_count > 0;
+                ldr   x8, [x20, #224]
+              match self.summary.config.kind {
+  0.02          cmp   w9, #0x1  
+              ↓ b.ne  d14       
+              self.write(self.match_count.to_string().as_bytes())?;
+              self.write_line_term(searcher)?;
+              }           
+              }           
+              SummaryKind::CountMatches => {
+              if show_count {
+              ↓ cbnz  x8, c04   
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::run:
+         868:   mov   x0, xzr   
+              }           
+         86c:   ldp   x20, x19, [sp, #224]
+  0.02          ldp   x22, x21, [sp, #208]
+                ldp   x24, x23, [sp, #192]
+  0.02          ldp   x26, x25, [sp, #176]
+  0.02          ldp   x28, x27, [sp, #160]
+  0.02          ldp   x29, x30, [sp, #144]
+                add   sp, sp, #0xf0
+              ← ret             
+              <grep_printer::stats::Stats>::add_searches_with_match:
+              self.searches_with_match += n;
+         88c:   ldr   x8, [x20, #112]
+                add   x8, x8, #0x1
+                str   x8, [x20, #112]
+              ↑ b     7fc       
+              <grep_searcher::searcher::BinaryDetection>::quit_byte:
+         89c:   ldrb  w8, [x19, #74]
+                cmp   w8, #0x1  
+              ↑ b.ne  848       
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::finish:
+                mov   x0, xzr   
+              self.match_count = 0;
+                str   xzr, [x20, #224]
+              ↑ b     86c       
+              <&encoding_rs::Encoding as core::cmp::PartialEq>::eq:
+              where       
+              A: [const] PartialEq<B>,
+              {           
+              #[inline]   
+              fn eq(&self, other: &&B) -> bool {
+              PartialEq::eq(*self, *other)
+         8b4:   adrp  x20, anon.f37806f5d459a717297d4c464095e073.14.llvm.11703957956925264707+0x148
+                ldr   x20, [x20, #3296]
+                ldr   x8, [x20] 
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>::detect:
+                cmp   x0, x8    
+              ↓ b.ne  8d0       
+                ldrb  w8, [x19, #288]
+              ↑ tbnz  w8, #0, 150
+              <encoding_rs::Encoding>::new_decoder_with_bom_removal:
+         8d0:   sub   x8, x29, #0x28
+                mov   x26, x21  
+                mov   x21, x25  
+                mov   x25, x0   
+              → bl    _RNvMCscw1SVd1Pe7G_11encoding_rsNtB2_8Encoding19new_variant_decoder
+              <&encoding_rs::Encoding as core::cmp::PartialEq>::eq:
+                ldr   x9, [x20] 
+                mov   x8, x25   
+              <encoding_rs::Decoder>::new:
+                cmp   x25, x9   
+              ↓ b.eq  122c      
+              <&encoding_rs::Encoding as core::cmp::PartialEq>::eq:
+                adrp  x9, anon.f37806f5d459a717297d4c464095e073.14.llvm.11703957956925264707+0x148
+                ldr   x9, [x9, #3584]
+                ldr   x9, [x9]  
+              <encoding_rs::Decoder>::new:
+                cmp   x8, x9    
+              ↓ b.eq  1234      
+              <&encoding_rs::Encoding as core::cmp::PartialEq>::eq:
+                adrp  x9, anon.f37806f5d459a717297d4c464095e073.14.llvm.11703957956925264707+0x148
+                mov   w10, #0x3                       // #3
+                ldr   x9, [x9, #3760]
+                ldr   x9, [x9]  
+              <encoding_rs::Decoder>::new:
+                cmp   x8, x9    
+                mov   w9, #0x9                        // #9
+                csel  w9, w10, w9, eq // eq = none
+              ↓ b     1238      
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+         928:   rbit  x8, x9    
+                clz   x8, x8    
+                add   x9, x24, x8, lsr #2
+              <*const u8>::offset_from:
+              unsafe { intrinsics::ptr_offset_from(self, origin) }
+         934:   sub   x8, x9, x24
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+              Some(self.absolute_byte_offset + self.end as u64);
+                ldr   x9, [x22, #96]
+              return Ok(self.pos < self.end);
+                ldr   x10, [x22, #72]
+              self.end = oldend + i;
+                add   x8, x8, x23
+                mov   w11, #0x1                       // #1
+                mov   w27, #0x1                       // #1
+              Some(self.absolute_byte_offset + self.end as u64);
+                add   x9, x9, x8
+              return Ok(self.pos < self.end);
+                cmp   x10, x8   
+              self.end = oldend + i;
+                stp   x8, x8, [x22, #80]
+              self.binary_byte_offset =
+                stp   x11, x9, [x22, #32]
+              return Ok(self.pos < self.end);
+                cset  w20, cc // cc = lo, ul, last
+              ↑ b     558       
+              core::core_arch::arm_shared::neon::generated::vshrn_n_u16::<4>:
+              unsafe { simd_cast(simd_shr(a, vdupq_n_u16(N as _))) }
+         964:   shrn  v0.8b, v4.8h, #4
+              core::core_arch::arm_shared::neon::generated::vreinterpret_u64_u8:
+              unsafe { transmute(a) }
+                fmov  x8, d0    
+              <core::core_arch::arm_shared::neon::uint8x16_t as memchr::vector::Vector>::movemask:
+                ands  x8, x8, #0x8888888888888888
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::find_raw:
+              ↓ b.ne  1198      
+              core::core_arch::arm_shared::neon::generated::vshrn_n_u16::<4>:
+              unsafe { simd_cast(simd_shr(a, vdupq_n_u16(N as _))) }
+                shrn  v0.8b, v3.8h, #4
+              core::core_arch::arm_shared::neon::generated::vreinterpret_u64_u8:
+              unsafe { transmute(a) }
+                fmov  x8, d0    
+              <core::core_arch::arm_shared::neon::uint8x16_t as memchr::vector::Vector>::movemask:
+                ands  x8, x8, #0x8888888888888888
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::find_raw:
+              ↓ b.ne  11ac      
+              core::core_arch::arm_shared::neon::generated::vshrn_n_u16::<4>:
+              unsafe { simd_cast(simd_shr(a, vdupq_n_u16(N as _))) }
+                shrn  v0.8b, v2.8h, #4
+              core::core_arch::arm_shared::neon::generated::vreinterpret_u64_u8:
+              unsafe { transmute(a) }
+                fmov  x8, d0    
+              <core::core_arch::arm_shared::neon::uint8x16_t as memchr::vector::Vector>::movemask:
+                ands  x8, x8, #0x8888888888888888
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::find_raw:
+              ↓ b.ne  11b4      
+              core::core_arch::arm_shared::neon::generated::vshrn_n_u16::<4>:
+              unsafe { simd_cast(simd_shr(a, vdupq_n_u16(N as _))) }
+                shrn  v0.8b, v1.8h, #4
+              core::core_arch::arm_shared::neon::generated::vreinterpret_u64_u8:
+              unsafe { transmute(a) }
+                fmov  x8, d0    
+              <core::core_arch::arm_shared::neon::uint8x16_t as memchr::vector::Vector>::movemask:
+                and   x8, x8, #0x8888888888888888
+              core::num::<impl u64>::trailing_zeros:
+              return intrinsics::cttz(self);
+                rbit  x8, x8    
+                clz   x8, x8    
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::find_raw:
+                add   x8, x9, x8, lsr #2
+                add   x9, x8, #0x20
+              ↑ b     934       
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+         9b4:   mov   x1, xzr   
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>::transcode:
+              ↓ cbz   x24, dd8  
+                ldrb  w9, [x19, #290]
+                mov   x8, x1    
+              ↓ tbnz  w9, #0, ddc
+                add   x0, x19, #0xf8
+                mov   x1, x23   
+                mov   x2, x24   
+              → bl    _RNvXs_NtCsjHr9AQ1jvYm_14encoding_rs_io4utilNtB4_14TinyTranscoderNtNtCsiJQpryS4dMO_3std2io4Read4read
+              <core::result::Result<usize, std::io::error::Error> as core::ops::try_trait::Try>::branch:
+              match self {
+              ↓ tbz   w0, #0, de8
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+         9dc:   mov   w8, #0x1                        // #1
+              ↓ b     ddc       
+              <core::ops::range::Range<usize> as core::slice::index::SliceIndex<[u8]>>::index_mut:
+              slice_index_fail(self.start, self.end, slice.len())
+         9e4:   adrp  x3, __abi_tag+0x9108
+                add   x3, x3, #0x2f0
+                mov   x0, x23   
+              → bl    core::slice::index::slice_index_fail
+              <core::ops::range::RangeFrom<usize> as core::slice::index::SliceIndex<[u8]>>::index:
+              slice_index_fail(self.start, slice.len(), slice.len())
+         9f4:   adrp  x3, __abi_tag+0x9108
+                add   x3, x3, #0x3c8
+                mov   x2, x1    
+              → bl    core::slice::index::slice_index_fail
+              <grep_matcher::LineTerminator>::as_byte:
+              /// If the line terminator is CRLF, then this returns `\n`. This is
+              /// useful for routines that, for example, find line boundaries by treating
+              /// `\n` as a line terminator even when it isn't preceded by `\r`.
+              #[inline]   
+              pub fn as_byte(&self) -> u8 {
+              match self.0 {
+         a04:   ldrb  w8, [x24, #72]
+              ↓ tbz   w8, #0, b38
+                mov   w2, #0xa                        // #10
+              ↓ b     b3c       
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::fill:
+         a14:   rbit  x8, x11   
+         a18:   clz   x8, x8    
+                add   x9, x9, x8, lsr #2
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::find_raw:
+              ↑ b     934       
+              memchr::arch::generic::memchr::search_slice_with_raw::<memchr::memchr::memchr::{closure#0}>:
+         a24:   rbit  x9, x9    
+                clz   x9, x9    
+                add   x8, x8, x9, lsr #2
+                sub   x9, x8, #0x10
+              ↑ b     934       
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+         a38:   mov   x0, xzr   
+              <std::io::Take<&mut dyn std::io::Read> as std::io::Read>::read:
+              if self.limit == 0 {
+              ↑ b     1ac       
+              <&mut dyn std::io::Read as std::io::Read>::read:
+         a40:   mov   x1, x23   
+              → blr   x8        
+              ↑ b     194       
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+         a4c:   mov   x20, x25  
+                mov   x25, x0   
+              match self.config.binary {
+                cmp   w8, #0x2  
+              ↓ b.ne  b60       
+              replace_bytes(newbytes, byte, self.config.lineterm)
+                ldrb  w3, [x22, #26]
+                ldrb  w2, [x22, #25]
+                mov   x0, x24   
+                mov   x1, x25   
+              → bl    _RNvNtCs4Ux9Zvhdjnp_13grep_searcher11line_buffer13replace_bytes
+                mov   x8, x0    
+                mov   x0, x25   
+                mov   w27, #0x1                       // #1
+                mov   x25, x20  
+              if let Some(i) =
+              ↑ tbz   w8, #0, 2f4
+                ldr   x8, [x22, #32]
+              ↑ cbnz  x8, 2f4   
+              self.absolute_byte_offset
+                ldr   x8, [x22, #96]
+              + (oldend + i) as u64,
+                add   x9, x1, x23
+                mov   w10, #0x1                       // #1
+              self.absolute_byte_offset
+                add   x8, x9, x8
+              self.binary_byte_offset = Some(
+                stp   x10, x8, [x22, #32]
+              if self.binary_byte_offset.is_none() {
+              ↑ b     2f4       
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::fill:
+              assert!(self.rdr.buffer()[self.core.pos()..].is_empty());
+         aa4:   adrp  x0, anon.49b58d2da364552792c0d386487ef405.1.llvm.1619661176732842321+0x65
+                add   x0, x0, #0xecd
+                adrp  x2, __abi_tag+0x9108
+                add   x2, x2, #0x3b0
+                mov   w1, #0x41                       // #65
+              → bl    core::panicking::panic
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+              assert_eq!(self.pos, 0);
+         abc:   adrp  x2, compiler_builtins::int::specialized_div_rem::u128_div_rem+0x1b0
+                add   x2, x2, #0x188
+                adrp  x5, __abi_tag+0x9108
+                add   x5, x5, #0x308
+                mov   w0, wzr   
+                mov   x3, xzr   
+              → bl    core::panicking::assert_failed
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>> as std::io::Read>::read:
+         ad8:   adrp  x0, anon.d3af78ef406aab2e0f1f01b22cada4ed.14.llvm.4552382008419274886+0x12c
+                add   x0, x0, #0x348
+                adrp  x2, anon.5cd86f9b565d31799a0edce219f2520b.23.llvm.15308199376646497325+0x118
+                add   x2, x2, #0x290
+                mov   w1, #0x45                       // #69
+              → bl    core::panicking::panic_fmt
+         af0:   adrp  x3, __abi_tag+0x9108
+                add   x3, x3, #0x698
+                mov   x0, x1    
+                mov   x1, x27   
+                mov   x2, x27   
+              → bl    core::slice::index::slice_index_fail
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::fill:
+         b08:   mov   x20, x21  
+              <core::ops::range::Range<usize> as core::slice::index::SliceIndex<[u8]>>::index:
+              && self.end <= slice.len()
+                cmp   x22, x21  
+              ↓ b.cc  b24       
+              <grep_matcher::LineTerminator>::as_byte:
+                ldrb  w8, [x24, #72]
+              ↓ tbz   w8, #0, df4
+                mov   w2, #0xa                        // #10
+              ↓ b     df8       
+              <core::ops::range::Range<usize> as core::slice::index::SliceIndex<[u8]>>::index:
+              slice_index_fail(self.start, self.end, slice.len())
+         b24:   adrp  x3, __abi_tag+0x9108
+                add   x3, x3, #0xd80
+                mov   x1, x20   
+                mov   x2, x22   
+              → bl    core::slice::index::slice_index_fail
+              <grep_matcher::LineTerminator>::as_byte:
+              LineTerminatorImp::Byte(byte) => byte,
+         b38:   ldrb  w2, [x24, #73]
+              <grep_searcher::searcher::core::Core<&&grep_regex::matcher::RegexMatcher, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::roll:
+              self.config.before_context,
+         b3c:   ldr   x3, [x24, #56]
+              let context_start = lines::preceding(
+                mov   x0, x23   
+                mov   x1, x22   
+              → bl    _RNvNtCs4Ux9Zvhdjnp_13grep_searcher5lines9preceding
+              std::cmp::max(context_start, self.last_line_visited);
+                ldr   x8, [x19, #88]
+                mov   w27, #0x1                       // #1
+              <usize as core::cmp::Ord>::max:
+              if other < self { self } else { other }
+                cmp   x8, x0    
+                csel  x21, x8, x0, hi // hi = pmore
+              <grep_searcher::searcher::core::Core<&&grep_regex::matcher::RegexMatcher, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::roll:
+              let consumed = if self.config.max_context() == 0 {
+              ↑ b     c8        
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::run:
+         b60:   mov   x0, x25   
+                mov   w27, #0x1                       // #1
+                mov   x25, x20  
+              ↑ b     2f4       
+              <grep_printer::summary::SummaryKind>::requires_path:
+              match *self {
+         b70:   mov   x9, x8    
+                ldrb  w10, [x9, #104]!
+                and   w10, w10, #0x6
+                cmp   w10, #0x2 
+              ↑ b.ne  3c        
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::begin:
+              return Err(io::Error::error_message(format!(
+                adrp  x8, <grep_printer::summary::Config as core::clone::Clone
+                add   x8, x8, #0xb08
+              alloc::fmt::format::{closure#0}:
+              .write_fmt(args)
+              .expect("a formatting trait implementation returned an error when the underlying stream did not");
+              output      
+              }           
+               
+              args.as_str().map_or_else(|| format_inner(args), crate::borrow::ToOwned::to_owned)
+                adrp  x0, anon.10ce863acf85fb2d0d0630ba0ab0bfe6.128.llvm.18320938830583650866+0x174
+                add   x0, x0, #0x83a
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::begin:
+                stp   x9, x8, [sp, #64]
+              alloc::fmt::format::{closure#0}:
+                sub   x8, x29, #0x28
+                add   x1, sp, #0x40
+              → bl    alloc::fmt::format::format_inner
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::begin:
+                sub   x0, x29, #0x28
+              → bl    _RINvXNtCs4Ux9Zvhdjnp_13grep_searcher4sinkNtNtNtCsiJQpryS4dMO_3std2io5error5ErrorNtB3_9SinkError13error_messageNtNtCslCeoZNrCoNQ_5alloc6string6StringECshVIvWvfZS7R_2rg.llvm.17513277561275106074
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::run:
+              ↑ b     86c       
+              <core::cell::RefCell<grep_printer::counter::CounterWriter<grep_cli::wtr::StandardStream>>>::borrow_mut:
+              Err(err) => panic_already_borrowed(err),
+         bb0:   adrp  x0, anon.ee3a0b952b3d2cd091c1b66b8cdd2527.24.llvm.17513277561275106074+0x2ec8
+                add   x0, x0, #0xfb8
+              → bl    core::cell::panic_already_borrowed
+              <grep_searcher::line_buffer::LineBufferReader<encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>>::consume:
+              self.line_buffer.consume(amt);
+         bbc:   mov   x1, x28   
+              → bl    <grep_searcher::line_buffer::LineBuffer
+              ↑ b     79c       
+              <core::result::Result<bool, std::io::error::Error> as core::ops::try_trait::Try>::branch:
+              Err(e) => ControlFlow::Break(Err(e)),
+         bc8:   ldur  x0, [x29, #-32]
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::run:
+              ↑ b     86c       
+              <grep_searcher::searcher::core::Core<&&grep_regex::matcher::RegexMatcher, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::pos:
+              self.pos    
+         bd0:   ldr   x1, [x19, #64]
+              <grep_searcher::line_buffer::LineBufferReader<encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>>::consume:
+                ldr   x0, [x19, #296]
+              → bl    <grep_searcher::line_buffer::LineBuffer
+              ↑ b     79c       
+              <core::cell::RefCell<grep_printer::counter::CounterWriter<grep_cli::wtr::StandardStream>>>::borrow:
+              Err(err) => panic_already_mutably_borrowed(err),
+         be0:   adrp  x0, anon.ee3a0b952b3d2cd091c1b66b8cdd2527.24.llvm.17513277561275106074+0x2ec8
+                add   x0, x0, #0xfd0
+              → bl    core::cell::panic_already_mutably_borrowed
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::finish:
+              match self.summary.config.kind {
+         bec:   ldrb  w8, [x8, #104]
+                cmp   w8, #0x2  
+              ↓ b.gt  ea0       
+              ↓ cbz   w8, d24   
+                cmp   w8, #0x1  
+              ↓ b.ne  1088      
+              self.write_path_field()?;
+         c04:   mov   x0, x20   
+              → bl    <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream
+              <core::result::Result<(), std::io::error::Error> as core::ops::try_trait::Try>::branch:
+              match self {
+              ↑ cbnz  x0, 86c   
+              <core::option::Option<grep_printer::stats::Stats>>::as_ref:
+              match *self {
+                ldr   w8, [x20, #160]
+                cmp   w8, w21   
+              ↓ b.eq  10e0      
+              <grep_printer::stats::Stats>::matches:
+              self.matches
+                ldr   x0, [x20, #144]
+              <u64 as alloc::string::SpecToString>::spec_to_string:
+              fn spec_to_string(&self) -> String {
+              const SIZE: usize = $unsigned::MAX.ilog10() as usize + 1;
+              let mut buf = [core::mem::MaybeUninit::<u8>::uninit(); SIZE];
+               
+              // SAFETY: `buf` is always big enough to contain all the digits.
+              unsafe { self._fmt(&mut buf).to_string() }
+                sub   x1, x29, #0x28
+                mov   w2, #0x14                       // #20
+              → bl    core::fmt::num::imp::<impl usize>::_fmt
+                mov   x21, x1   
+              alloc::raw_vec::layout_array:
+               
+              #[inline]   
+              #[rustc_const_unstable(feature = "const_heap", issue = "79597")]
+              const fn layout_array(cap: usize, elem_layout: Layout) -> Result<Layout, TryReserveError> {
+              // FIXME(const-hack) return to using `map` and `map_err` once `const_closures` is implemented
+              match elem_layout.repeat(cap) {
+              ↓ tbnz  x1, #63, 10f8
+              <u64 as alloc::string::SpecToString>::spec_to_string:
+                mov   x23, x0   
+              <alloc::raw_vec::RawVecInner>::try_allocate_in:
+              if layout.size() == 0 {
+              ↓ cbz   x21, 1108 
+              → bl    __rustc::__rust_no_alloc_shim_is_unstable_v2
+              alloc::alloc::alloc:
+              unsafe {    
+              // Make sure we don't accidentally allow omitting the allocator shim in
+              // stable code until it is actually stabilized.
+              __rust_no_alloc_shim_is_unstable_v2();
+               
+              __rust_alloc(layout.size(), layout.align())
+                mov   x0, x21   
+                mov   w1, #0x1                        // #1
+                mov   w24, #0x1                       // #1
+              → bl    __rustc::__rust_alloc
+              <alloc::raw_vec::RawVecInner>::try_allocate_in:
+              let ptr = match result {
+              ↓ cbz   x0, 10fc  
+              <u8 as <[_]>::to_vec_in::ConvertVec>::to_vec::<alloc::alloc::Global>:
+                mov   x22, x0   
+                cmp   x21, #0x1 
+              ↓ b.ne  d00       
+              core::ptr::copy_nonoverlapping::<u8>:
+                ldrb  w8, [x23] 
+                strb  w8, [x22] 
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::finish:
+              let stats = self
+              .stats      
+              .as_ref()   
+              .expect("CountMatches should enable stats tracking");
+              self.write(stats.matches().to_string().as_bytes())?;
+         c68:   ldr   x23, [x20, #176]
+              <core::cell::Cell<isize>>::get:
+              unsafe { *self.value.get() }
+                ldr   x8, [x23] 
+              core::cell::BorrowRefMut::new:
+              match borrow.get() {
+              ↓ cbnz  x8, 1120  
+                mov   x8, #0xffffffffffffffff         // #-1
+              core::mem::replace::<isize>:
+                mov   x0, x23   
+                str   x8, [x0], #8
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>::write:
+              self.summary.wtr.borrow_mut().write_all(buf)
+                mov   x1, x22   
+                mov   x2, x21   
+              → bl    <grep_printer::counter::CounterWriter<grep_cli::wtr::StandardStream
+              <core::cell::Cell<isize>>::get:
+              unsafe { *self.value.get() }
+                ldr   x8, [x23] 
+              <core::cell::BorrowRefMut as core::ops::drop::Drop>::drop:
+              self.borrow.replace(borrow + 1);
+                add   x8, x8, #0x1
+              core::mem::replace::<isize>:
+                str   x8, [x23] 
+              <core::result::Result<(), std::io::error::Error> as core::ops::try_trait::Try>::branch:
+              ↓ cbnz  x0, 1130  
+              <alloc::raw_vec::RawVecInner>::deallocate:
+              if let Some((ptr, layout)) = unsafe { self.current_memory(elem_layout) } {
+              ↓ cbz   x21, cb0  
+              alloc::alloc::dealloc:
+              /// See [`GlobalAlloc::dealloc`].
+              #[stable(feature = "global_alloc", since = "1.28.0")]
+              #[inline]   
+              #[cfg_attr(miri, track_caller)] // even without panics, this helps for Miri backtraces
+              pub unsafe fn dealloc(ptr: *mut u8, layout: Layout) {
+              unsafe { __rust_dealloc(ptr, layout.size(), layout.align()) }
+                mov   x0, x22   
+                mov   x1, x21   
+                mov   w2, #0x1                        // #1
+              → bl    __rustc::__rust_dealloc
+              <grep_searcher::searcher::Searcher>::line_terminator:
+              /// output may be tailored based on how the searcher is configured.
+              impl Searcher {
+              /// Returns the line terminator used by this searcher.
+              #[inline]   
+              pub fn line_terminator(&self) -> LineTerminator {
+              self.config.line_term
+         cb0:   ldrb  w8, [x19, #72]
+                ldrb  w9, [x19, #73]
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>::write_line_term:
+              self.write(searcher.line_terminator().as_bytes())
+                ldr   x20, [x20, #176]
+              <grep_matcher::LineTerminator>::as_bytes:
+              /// `CRLF`, in which case, it returns `\r\n`.
+              ///         
+              /// The slice returned is guaranteed to have length at least `1`.
+              #[inline]   
+              pub fn as_bytes(&self) -> &[u8] {
+              match self.0 {
+                cmp   w8, #0x1  
+              <grep_searcher::searcher::Searcher>::line_terminator:
+                sturb w8, [x29, #-40]
+                sturb w9, [x29, #-39]
+              <grep_matcher::LineTerminator>::as_bytes:
+              ↓ b.eq  1150      
+              <core::cell::Cell<isize>>::get:
+              unsafe { *self.value.get() }
+                ldr   x8, [x20] 
+              core::cell::BorrowRefMut::new:
+              match borrow.get() {
+              ↓ cbnz  x8, 1168  
+                mov   x8, #0xffffffffffffffff         // #-1
+              core::mem::replace::<isize>:
+                mov   x0, x20   
+                sub   x9, x29, #0x28
+                str   x8, [x0], #8
+              <grep_searcher::searcher::Searcher>::line_terminator:
+                orr   x1, x9, #0x1
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>::write:
+              self.summary.wtr.borrow_mut().write_all(buf)
+                mov   w2, #0x1                        // #1
+              → bl    <grep_printer::counter::CounterWriter<grep_cli::wtr::StandardStream
+              <core::cell::Cell<isize>>::get:
+              unsafe { *self.value.get() }
+                ldr   x8, [x20] 
+              <core::cell::BorrowRefMut as core::ops::drop::Drop>::drop:
+              self.borrow.replace(borrow + 1);
+                add   x8, x8, #0x1
+              core::mem::replace::<isize>:
+                str   x8, [x20] 
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::finish:
+              let show_count =
+              ↑ b     86c       
+         d00:   cmp   x21, #0x2 
+              ↓ b.ne  110c      
+              core::ptr::copy_nonoverlapping::<u8>:
+                ldrh  w8, [x23] 
+                strh  w8, [x22] 
+              ↑ b     c68       
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::finish:
+              match self.summary.config.kind {
+         d14:   cmp   w9, #0x2  
+              ↓ b.gt  eb4       
+              ↓ cbnz  w9, 108c  
+              ↑ cbz   x8, 868   
+              self.write_path_field()?;
+         d24:   mov   x0, x20   
+              → bl    <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream
+              <core::result::Result<(), std::io::error::Error> as core::ops::try_trait::Try>::branch:
+              ↑ cbnz  x0, 86c   
+              <u64 as alloc::string::SpecToString>::spec_to_string:
+                ldr   x0, [x20, #224]
+                add   x1, sp, #0x40
+                mov   w2, #0x14                       // #20
+              → bl    core::fmt::num::imp::<impl usize>::_fmt
+                mov   x24, x0   
+                mov   x23, x1   
+              <alloc::raw_vec::RawVecInner>::with_capacity_in:
+              match Self::try_allocate_in(capacity, AllocInit::Uninitialized, alloc, elem_layout) {
+                sub   x8, x29, #0x28
+                mov   x0, x1    
+                mov   w1, wzr   
+                mov   w2, #0x1                        // #1
+                mov   w3, #0x1                        // #1
+              → bl    _RNvMs4_NtCslCeoZNrCoNQ_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCshVIvWvfZS7R_2rg
+                ldur  w8, [x29, #-40]
+                cmp   w8, #0x1  
+              ↓ b.eq  1260      
+              Ok(this) => {
+                ldp   x21, x22, [x29, #-32]
+              core::ptr::copy_nonoverlapping::<u8>:
+                mov   x1, x24   
+                mov   x2, x23   
+                mov   x0, x22   
+              → bl    memcpy@plt
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::finish:
+              self.write(self.match_count.to_string().as_bytes())?;
+                ldr   x0, [x20, #176]
+                mov   x1, x22   
+                mov   x2, x23   
+              → bl    _RNvMs5_NtCskpn9bfgcM4K_12grep_printer7summaryINtB5_11SummarySinkRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherNtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamE5writeCshVIvWvfZS7R_2rg.llvm.17513277561275106074
+                mov   x23, x0   
+              <alloc::raw_vec::RawVecInner>::deallocate:
+              if let Some((ptr, layout)) = unsafe { self.current_memory(elem_layout) } {
+              ↓ cbz   x21, da8  
+              alloc::alloc::dealloc:
+                mov   x0, x22   
+                mov   x1, x21   
+                mov   w2, #0x1                        // #1
+              → bl    __rustc::__rust_dealloc
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::finish:
+         da8:   mov   x0, x23   
+              <core::result::Result<(), std::io::error::Error> as core::ops::try_trait::Try>::branch:
+              ↑ cbnz  x23, 86c  
+              <grep_searcher::searcher::Searcher>::line_terminator:
+                ldrb  w8, [x19, #72]
+                ldrb  w9, [x19, #73]
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>::write_line_term:
+              self.write(searcher.line_terminator().as_bytes())
+                ldr   x0, [x20, #176]
+              <grep_matcher::LineTerminator>::as_bytes:
+                cmp   w8, #0x1  
+              <grep_searcher::searcher::Searcher>::line_terminator:
+                sturb w8, [x29, #-40]
+                sturb w9, [x29, #-39]
+              <grep_matcher::LineTerminator>::as_bytes:
+              ↓ b.ne  1174      
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>::write_line_term:
+                adrp  x1, anon.d016d1551d585353b4eb1bc1e8f14805.17.llvm.9661110662832418668+0x21ad7
+                add   x1, x1, #0xd9a
+              ↓ b     115c      
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::run:
+         dd8:   mov   x8, x1    
+         ddc:   mov   x0, x1    
+                mov   w27, #0x1                       // #1
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>> as std::io::Read>::read:
+              ↑ b     528       
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>::transcode:
+         de8: ↓ cbz   x1, edc   
+         dec:   mov   x8, xzr   
+              ↑ b     ddc       
+              <grep_matcher::LineTerminator>::as_byte:
+              LineTerminatorImp::Byte(byte) => byte,
+         df4:   ldrb  w2, [x24, #73]
+              core::slice::index::get_offset_len_noubcheck::<u8>:
+              let ptr = unsafe { crate::intrinsics::offset(ptr, offset) };
+         df8:   add   x0, x23, x0
+              <grep_searcher::searcher::core::Core<&&grep_regex::matcher::RegexMatcher, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::count_lines:
+              if self.last_line_counted >= upto {
+              return;     
+              }           
+              let slice = &buf[self.last_line_counted..upto];
+              let count = lines::count(slice, self.config.line_term.as_byte());
+              → bl    _RNvNtCs4Ux9Zvhdjnp_13grep_searcher5lines5count
+              *line_number += count;
+                ldr   x8, [x19, #24]
+                mov   w27, #0x1                       // #1
+                mov   x21, x20  
+                add   x8, x8, x0
+                str   x8, [x19, #24]
+              ↑ b     e0        
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::fill:
+         e18:   ldr   x0, [sp, #16]
+              <&mut dyn std::io::Read as std::io::Read>::read:
+                mov   x1, x26   
+              → blr   x8        
+              ↑ b     3d8       
+              encoding_rs_io::util::read_full::<&mut std::io::Take<&mut dyn std::io::Read>>:
+         e28:   mov   w8, #0x1                        // #1
+                mov   x0, x1    
+                str   x1, [sp]  
+                stp   x8, x1, [x29, #-40]
+              → bl    _ZN3std2io5error5Error4kind17hbc7ef61fbacfd47aE.llvm.5578491908862209373
+                and   w8, w0, #0xff
+                cmp   w8, #0x23 
+              ↓ b.ne  e58       
+                sub   x8, x29, #0x28
+                add   x0, x8, #0x8
+              → bl    _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtNtCsiJQpryS4dMO_3std2io5error5ErrorECshVIvWvfZS7R_2rg.llvm.5578491908862209373
+              ↑ b     400       
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>> as std::io::Read>::read:
+         e58:   ldr   x0, [sp]  
+              ↑ b     86c       
+         e60:   ldr   x0, [sp, #16]
+              <&mut dyn std::io::Read as std::io::Read>::read:
+                mov   x1, x26   
+              → blr   x8        
+              ↑ b     48c       
+              encoding_rs_io::util::read_full::<&mut std::io::Take<&mut dyn std::io::Read>>:
+         e70:   mov   w8, #0x1                        // #1
+                mov   x0, x1    
+                str   x1, [sp]  
+                stp   x8, x1, [x29, #-40]
+              → bl    _ZN3std2io5error5Error4kind17hbc7ef61fbacfd47aE.llvm.5578491908862209373
+                and   w8, w0, #0xff
+                cmp   w8, #0x23 
+              ↓ b.ne  ec4       
+                sub   x8, x29, #0x28
+                add   x0, x8, #0x8
+              → bl    _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtNtCsiJQpryS4dMO_3std2io5error5ErrorECshVIvWvfZS7R_2rg.llvm.5578491908862209373
+              ↑ b     4b4       
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::finish:
+              match self.summary.config.kind {
+         ea0:   sub   w8, w8, #0x4
+                cmp   w8, #0x2  
+              ↑ b.cc  868       
+              if self.match_count > 0 {
+              self.write_path_line(searcher)?;
+              }           
+              }           
+              SummaryKind::PathWithoutMatch => {
+              if self.match_count == 0 {
+                ldr   x8, [x20, #224]
+              ↓ b     ebc       
+              match self.summary.config.kind {
+         eb4:   cmp   w9, #0x3  
+              ↑ b.ne  868       
+              if self.match_count == 0 {
+         ebc: ↑ cbnz  x8, 868   
+              ↓ b     1090      
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::run:
+         ec4:   ldr   x0, [sp]  
+                mov   w8, #0x1                        // #1
+                mov   w27, #0x1                       // #1
+                adrp  x25, std::io::error::Error::kind+0x164
+                add   x25, x25, #0x460
+              ↑ b     520       
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>::transcode:
+         edc:   ldp   x8, x9, [x19, #272]
+                cmp   x8, x9    
+              ↓ b.cs  1184      
+         ee8:   cmp   x24, #0x3 
+              ↓ b.hi  fb8       
+              <core::option::Option<encoding_rs::Decoder>>::as_mut:
+              match *self {
+         ef0:   ldurb w8, [x19, #192]
+                cmp   w8, #0xb  
+              ↓ b.eq  f90       
+              <&mut alloc::vec::Vec<u8> as core::convert::AsMut<[u8]>>::as_mut:
+              where       
+              T: [const] AsMut<U>,
+              {           
+              #[inline]   
+              fn as_mut(&mut self) -> &mut U {
+              (*self).as_mut()
+                ldr   x9, [x19, #240]
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>::tiny_transcode:
+                ldp   x8, x1, [x19, #272]
+              <alloc::vec::Vec<u8>>::as_mut_slice:
+                ldr   x2, [x9, #16]
+              core::num::<impl usize>::checked_sub:
+              if self < rhs {
+                subs  x3, x1, x8
+              ↓ b.cc  f9c       
+                cmp   x1, x2    
+              ↓ b.hi  f9c       
+              <alloc::raw_vec::RawVecInner>::non_null::<u8>:
+              self.ptr.cast().as_non_null_ptr()
+                ldr   x9, [x9, #8]
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>::tiny_transcode:
+                add   x0, x19, #0xf8
+                add   x1, x19, #0xc0
+                mov   w4, wzr   
+              core::slice::index::get_offset_len_noubcheck::<u8>:
+                add   x2, x9, x8
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>::tiny_transcode:
+              → bl    _RNvMNtCsjHr9AQ1jvYm_14encoding_rs_io4utilNtB2_14TinyTranscoder9transcode
+                ldr   x8, [x19, #272]
+                add   x8, x8, x0
+                str   x8, [x19, #272]
+              ↓ cbnz  x1, f78   
+                add   x0, x19, #0x78
+              → bl    _RNvMs2_CsjHr9AQ1jvYm_14encoding_rs_ioINtB5_17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB11_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEE4fillCshVIvWvfZS7R_2rg.llvm.15387617658065760445
+              <core::result::Result<(), std::io::error::Error> as core::ops::try_trait::Try>::branch:
+              ↓ cbnz  x0, 1190  
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>::tiny_transcode:
+                ldr   x8, [x19, #280]
+              ↑ cbnz  x8, ef0   
+              <core::option::Option<encoding_rs::Decoder>>::as_mut:
+                ldurb w8, [x19, #192]
+                cmp   w8, #0xb  
+              ↓ b.eq  fac       
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>::tiny_transcode:
+                add   x0, x19, #0xf8
+                add   x1, x19, #0xc0
+                mov   w2, #0x1                        // #1
+                mov   x3, xzr   
+                mov   w4, #0x1                        // #1
+              → bl    _RNvMNtCsjHr9AQ1jvYm_14encoding_rs_io4utilNtB2_14TinyTranscoder9transcode
+         f78:   add   x0, x19, #0xf8
+                mov   x1, x23   
+                mov   x2, x24   
+              → bl    _RNvXs_NtCsjHr9AQ1jvYm_14encoding_rs_io4utilNtB4_14TinyTranscoderNtNtCsiJQpryS4dMO_3std2io4Read4read
+                mov   x8, x0    
+              ↑ b     ddc       
+              <core::option::Option<&mut encoding_rs::Decoder>>::unwrap:
+              None => unwrap_failed(),
+         f90:   adrp  x0, __abi_tag+0x9108
+                add   x0, x0, #0x1b0
+              → bl    core::option::unwrap_failed
+              <core::ops::range::Range<usize> as core::slice::index::SliceIndex<[u8]>>::index:
+              slice_index_fail(self.start, self.end, slice.len())
+         f9c:   adrp  x3, __abi_tag+0x9108
+                add   x3, x3, #0x1e0
+                mov   x0, x8    
+              → bl    core::slice::index::slice_index_fail
+              <core::option::Option<&mut encoding_rs::Decoder>>::unwrap:
+         fac:   adrp  x0, __abi_tag+0x9108
+                add   x0, x0, #0x1c8
+              → bl    core::option::unwrap_failed
+              <core::option::Option<encoding_rs::Decoder>>::as_mut:
+              match *self {
+         fb8:   ldurb w8, [x19, #192]
+                cmp   w8, #0xb  
+              ↓ b.eq  1060      
+              <&mut alloc::vec::Vec<u8> as core::convert::AsMut<[u8]>>::as_mut:
+                ldr   x8, [x19, #240]
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>::transcode:
+                ldp   x9, x1, [x19, #272]
+              <alloc::vec::Vec<u8>>::as_mut_slice:
+                ldr   x2, [x8, #16]
+              core::num::<impl usize>::checked_sub:
+                subs  x10, x1, x9
+              ↓ b.cc  106c      
+                cmp   x1, x2    
+              ↓ b.hi  106c      
+              <alloc::raw_vec::RawVecInner>::non_null::<u8>:
+                ldr   x11, [x8, #8]
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>::transcode:
+                sub   x8, x29, #0x28
+                add   x0, x19, #0xc0
+                mov   x2, x10   
+                mov   x3, x23   
+                mov   x4, x24   
+              core::slice::index::get_offset_len_noubcheck::<u8>:
+              let ptr = unsafe { crate::intrinsics::offset(ptr, offset) };
+                add   x1, x11, x9
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>::transcode:
+                mov   w5, wzr   
+              → bl    _RNvMs3_Cscw1SVd1Pe7G_11encoding_rsNtB5_7Decoder14decode_to_utf8
+                ldp   x9, x10, [x29, #-40]
+                ldr   x8, [x19, #272]
+                add   x8, x8, x9
+                str   x8, [x19, #272]
+              ↓ cbnz  x10, 10d8 
+                add   x0, x19, #0x78
+              → bl    _RNvMs2_CsjHr9AQ1jvYm_14encoding_rs_ioINtB5_17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB11_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEE4fillCshVIvWvfZS7R_2rg.llvm.15387617658065760445
+              <core::result::Result<(), std::io::error::Error> as core::ops::try_trait::Try>::branch:
+              ↓ cbnz  x0, 1190  
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>::transcode:
+                ldr   x8, [x19, #280]
+              ↑ cbnz  x8, fb8   
+              <core::option::Option<encoding_rs::Decoder>>::as_mut:
+                ldurb w8, [x19, #192]
+                cmp   w8, #0xb  
+              ↓ b.eq  107c      
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>::transcode:
+                sub   x8, x29, #0x28
+                add   x0, x19, #0xc0
+                mov   w1, #0x1                        // #1
+                mov   x2, xzr   
+                mov   x3, x23   
+                mov   x4, x24   
+                mov   w5, #0x1                        // #1
+              → bl    _RNvMs3_Cscw1SVd1Pe7G_11encoding_rsNtB5_7Decoder14decode_to_utf8
+                ldur  x1, [x29, #-32]
+              ↑ b     dec       
+              <core::option::Option<&mut encoding_rs::Decoder>>::unwrap:
+              None => unwrap_failed(),
+        1060:   adrp  x0, __abi_tag+0x9108
+                add   x0, x0, #0x240
+              → bl    core::option::unwrap_failed
+              <core::ops::range::Range<usize> as core::slice::index::SliceIndex<[u8]>>::index:
+              slice_index_fail(self.start, self.end, slice.len())
+        106c:   adrp  x3, __abi_tag+0x9108
+                add   x3, x3, #0x270
+                mov   x0, x9    
+              → bl    core::slice::index::slice_index_fail
+              <core::option::Option<&mut encoding_rs::Decoder>>::unwrap:
+        107c:   adrp  x0, __abi_tag+0x9108
+                add   x0, x0, #0x258
+              → bl    core::option::unwrap_failed
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::finish:
+              if self.match_count > 0 {
+        1088:   ldr   x8, [x20, #224]
+        108c: ↑ cbz   x8, 868   
+        1090:   mov   x0, x20   
+                mov   x1, x19   
+              → bl    _RNvMs5_NtCskpn9bfgcM4K_12grep_printer7summaryINtB5_11SummarySinkRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherNtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamE15write_path_lineCshVIvWvfZS7R_2rg.llvm.17513277561275106074
+              let show_count =
+              ↑ b     86c       
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::rfind_raw:
+        10a0:   cmp   x8, #0x0  
+                mov   w27, #0x1                       // #1
+              ↑ b.le  12c       
+              core::ptr::copy_nonoverlapping::<u8>:
+                ldr   q1, [x24] 
+              core::core_arch::arm_shared::neon::generated::vceqq_u8:
+              unsafe { simd_eq(a, b) }
+                cmeq  v0.16b, v0.16b, v1.16b
+              core::core_arch::arm_shared::neon::generated::vshrn_n_u16::<4>:
+              unsafe { simd_cast(simd_shr(a, vdupq_n_u16(N as _))) }
+                shrn  v0.8b, v0.8h, #4
+              core::core_arch::arm_shared::neon::generated::vreinterpret_u64_u8:
+              unsafe { transmute(a) }
+                fmov  x8, d0    
+              <core::core_arch::arm_shared::neon::uint8x16_t as memchr::vector::Vector>::movemask:
+                ands  x8, x8, #0x8888888888888888
+              <core::option::Option<*const u8> as core::ops::try_trait::Try>::branch:
+              match self {
+              ↑ b.eq  12c       
+              memchr::arch::generic::memchr::search_slice_with_raw::<memchr::memchr::memrchr::{closure#0}>:
+                clz   x8, x8    
+                lsr   x8, x8, #2
+                eor   x8, x8, #0xf
+                add   x8, x24, x8
+              ↑ b     544       
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::run:
+        10d8:   mov   x1, x10   
+              ↑ b     dec       
+              <core::option::Option<&grep_printer::stats::Stats>>::expect:
+              None => expect_failed(msg),
+        10e0:   adrp  x0, anon.ee3a0b952b3d2cd091c1b66b8cdd2527.23.llvm.17513277561275106074+0x13266
+                add   x0, x0, #0x228
+                adrp  x2, anon.ee3a0b952b3d2cd091c1b66b8cdd2527.24.llvm.17513277561275106074+0x2ec8
+                add   x2, x2, #0xfe8
+                mov   w1, #0x29                       // #41
+              → bl    core::option::expect_failed
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::finish:
+        10f8:   mov   x24, xzr  
+              <alloc::raw_vec::RawVecInner>::with_capacity_in:
+              Err(err) => handle_error(err),
+        10fc:   mov   x0, x24   
+                mov   x1, x21   
+              → bl    alloc::raw_vec::handle_error
+              <u8 as <[_]>::to_vec_in::ConvertVec>::to_vec::<alloc::alloc::Global>:
+        1108:   mov   w22, #0x1                       // #1
+              core::ptr::copy_nonoverlapping::<u8>:
+        110c:   mov   x0, x22   
+                mov   x1, x23   
+                mov   x2, x21   
+              → bl    memcpy@plt
+              ↑ b     c68       
+              <core::cell::RefCell<grep_printer::counter::CounterWriter<grep_cli::wtr::StandardStream>>>::borrow_mut:
+              Err(err) => panic_already_borrowed(err),
+        1120:   adrp  x0, anon.bc88545e22235976f33e6b7ef382d7f4.10.llvm.3870126932131230583+0x8bd0
+                add   x0, x0, #0x138
+              → bl    core::cell::panic_already_borrowed
+                brk   #0x1      
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::finish:
+        1130:   mov   x19, x0   
+              <alloc::raw_vec::RawVecInner>::deallocate:
+              if let Some((ptr, layout)) = unsafe { self.current_memory(elem_layout) } {
+              ↓ cbz   x21, 1148 
+              alloc::alloc::dealloc:
+                mov   x0, x22   
+                mov   x1, x21   
+                mov   w2, #0x1                        // #1
+              → bl    __rustc::__rust_dealloc
+              <alloc::raw_vec::RawVecInner>::deallocate:
+        1148:   mov   x0, x19   
+              ↑ b     86c       
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>::write_line_term:
+              self.write(searcher.line_terminator().as_bytes())
+        1150:   adrp  x1, anon.d016d1551d585353b4eb1bc1e8f14805.17.llvm.9661110662832418668+0x21ad7
+                add   x1, x1, #0xd9a
+                mov   x0, x20   
+        115c:   mov   w2, #0x2                        // #2
+        1160: → bl    _RNvMs5_NtCskpn9bfgcM4K_12grep_printer7summaryINtB5_11SummarySinkRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherNtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamE5writeCshVIvWvfZS7R_2rg.llvm.17513277561275106074
+              ↑ b     86c       
+              <core::cell::RefCell<grep_printer::counter::CounterWriter<grep_cli::wtr::StandardStream>>>::borrow_mut:
+        1168:   adrp  x0, anon.bc88545e22235976f33e6b7ef382d7f4.10.llvm.3870126932131230583+0x8bd0
+                add   x0, x0, #0x138
+              → bl    core::cell::panic_already_borrowed
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::finish:
+        1174:   sub   x8, x29, #0x28
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>::write_line_term:
+                mov   w2, #0x1                        // #1
+              <grep_searcher::searcher::Searcher>::line_terminator:
+                orr   x1, x8, #0x1
+              ↑ b     1160      
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>::transcode:
+        1184:   add   x0, x19, #0x78
+              → bl    _RNvMs2_CsjHr9AQ1jvYm_14encoding_rs_ioINtB5_17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB11_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEE4fillCshVIvWvfZS7R_2rg.llvm.15387617658065760445
+              <core::result::Result<(), std::io::error::Error> as core::ops::try_trait::Try>::branch:
+              ↑ cbz   x0, ee8   
+              <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+        1190:   mov   x1, x0    
+              ↑ b     9dc       
+              core::num::<impl u64>::trailing_zeros:
+              return intrinsics::cttz(self);
+        1198:   rbit  x8, x8    
+                clz   x8, x8    
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::find_raw:
+                add   x8, x9, x8, lsr #2
+                sub   x9, x8, #0x10
+              memchr::arch::generic::memchr::search_slice_with_raw::<memchr::memchr::memchr::{closure#0}>:
+              ↑ b     934       
+              core::num::<impl u64>::trailing_zeros:
+        11ac:   rbit  x8, x8    
+              ↑ b     a18       
+        11b4:   rbit  x8, x8    
+                clz   x8, x8    
+              <memchr::arch::generic::memchr::One<core::core_arch::arm_shared::neon::uint8x16_t>>::find_raw:
+                add   x8, x9, x8, lsr #2
+                add   x9, x8, #0x10
+              ↑ b     934       
+              <alloc::borrow::Cow<[u8]> as core::ops::deref::Deref>::deref:
+        11c8:   ldp   x9, x8, [x8, #24]
+                add   x10, sp, #0x30
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::binary_data:
+              log::debug!(
+                adrp  x0, anon.10ce863acf85fb2d0d0630ba0ab0bfe6.128.llvm.18320938830583650866+0x174
+                add   x0, x0, #0x32d
+                add   x1, sp, #0x40
+                sub   x3, x29, #0x28
+                mov   w2, #0x4                        // #4
+              std::path::Path::display:
+              #[stable(feature = "rust1", since = "1.0.0")]
+              #[must_use = "this does not display the path, \
+              it returns an object that can be displayed"]
+              #[inline]   
+              pub fn display(&self) -> Display<'_> {
+              Display { inner: self.inner.display() }
+                stp   x9, x8, [sp, #48]
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::binary_data:
+                adrp  x8, anon.f37806f5d459a717297d4c464095e073.14.llvm.11703957956925264707+0x148
+                adrp  x9, anon.f37806f5d459a717297d4c464095e073.14.llvm.11703957956925264707+0x148
+                ldr   x8, [x8, #3240]
+                stp   x10, x8, [sp, #64]
+                add   x8, sp, #0x28
+                ldr   x9, [x9, #3424]
+                stp   x8, x9, [sp, #80]
+                adrp  x8, anon.ee3a0b952b3d2cd091c1b66b8cdd2527.23.llvm.17513277561275106074+0x13266
+                add   x8, x8, #0x213
+                mov   w9, #0x15                       // #21
+                stp   x8, x9, [x29, #-40]
+                stp   x8, x9, [x29, #-24]
+                adrp  x8, anon.ee3a0b952b3d2cd091c1b66b8cdd2527.24.llvm.17513277561275106074+0x2ec8
+                add   x8, x8, #0xfa0
+                stur  x8, [x29, #-8]
+              → bl    _RINvNtCsiH1pe55SxJz_3log13___private_api3loguNtB2_12GlobalLoggerECshVIvWvfZS7R_2rg
+              ↑ b     780       
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::fill:
+        122c:   mov   w9, #0x1                        // #1
+              <encoding_rs::Decoder>::new:
+              ↓ b     1238      
+        1234:   mov   w9, #0x2                        // #2
+        1238:   ldur  q0, [x29, #-40]
+                ldur  q1, [x29, #-24]
+                mov   w27, #0x1                       // #1
+                mov   x25, x21  
+                mov   x21, x26  
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>::detect:
+                str   x8, [x19, #224]
+              <encoding_rs::Decoder>::new:
+                stp   q0, q1, [sp, #64]
+              <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>::detect:
+                stp   q0, q1, [x19, #192]
+                strb  w9, [x19, #232]
+              ↑ b     150       
+              <alloc::raw_vec::RawVecInner>::with_capacity_in:
+              Err(err) => handle_error(err),
+        1260:   ldp   x0, x1, [x29, #-32]
+              → bl    alloc::raw_vec::handle_error
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream> as grep_searcher::sink::Sink>::finish:
+              ↓ b     126c      
+        126c:   mov   x19, x0   
+              ↓ b     1298      
+              <core::cell::Cell<isize>>::get:
+              unsafe { *self.value.get() }
+                ldr   x8, [x20] 
+                mov   x19, x0   
+              <core::cell::BorrowRefMut as core::ops::drop::Drop>::drop:
+              self.borrow.replace(borrow + 1);
+                add   x8, x8, #0x1
+              core::mem::replace::<isize>:
+                str   x8, [x20] 
+              <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>::write:
+              fn write(&self, buf: &[u8]) -> io::Result<()> {
+              ↓ b     12ac      
+              <core::cell::Cell<isize>>::get:
+              unsafe { *self.value.get() }
+                ldr   x8, [x23] 
+                mov   x19, x0   
+              <core::cell::BorrowRefMut as core::ops::drop::Drop>::drop:
+              self.borrow.replace(borrow + 1);
+                add   x8, x8, #0x1
+              core::mem::replace::<isize>:
+                str   x8, [x23] 
+              <alloc::raw_vec::RawVecInner>::deallocate:
+              if let Some((ptr, layout)) = unsafe { self.current_memory(elem_layout) } {
+        1298: ↓ cbz   x21, 12ac 
+              alloc::alloc::dealloc:
+                mov   x0, x22   
+                mov   x1, x21   
+                mov   w2, #0x1                        // #1
+              → bl    __rustc::__rust_dealloc
+              <grep_searcher::searcher::glue::ReadByLine<&&grep_regex::matcher::RegexMatcher, encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::run:
+        12ac:   mov   x0, x19   
+              → bl    _Unwind_Resume@plt

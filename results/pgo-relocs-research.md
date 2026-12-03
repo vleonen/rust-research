@@ -145,3 +145,31 @@ matrix deletes the retained evidence — archive it first.
   `sed -E 's/^[[:space:]]*[0-9a-f]+:[[:space:]]+([0-9a-f]{2,8}[[:space:]]+)+//'`.
 - `-Clinker-features=+lld` is unstable on this toolchain: needs
   `RUSTC_BOOTSTRAP=1` **and** `-Zunstable-options`.
+
+## x86_64 addendum (bz-vl replication, 2026-12-03)
+
+The probe matrix was replicated on bz-vl (x86_64, i7-13700) natively and in
+the new `rust-research-env:x86_64-v1.0` container
+(`scripts/81-pgo-relocs-probe.sh` ports verbatim; a bz-vl-native wrapper
+variant was used for the E8 pass):
+
+- **E8 (native x86_64)**: A1/A2/B* ≈ A0 — the probe shows no binding on
+  x86_64 either. The defect is **toolchain-wide** (cargo 1.100.1 /
+  rustc 1.94.1-dev), not aarch64-specific.
+- **Container gate (production tokei bolt-input, bz-vl x86_64-v1.0)**:
+  attempt-1 single-shot reproduced the degraded class (bolt-src `.text`
+  2417.9 kB = 1.179× lto-pgo, DEGRADED stop); attempt-2 with the **primer
+  recipe** landed 2121.0 kB = **1.034×, PASS** — the primer binds on
+  x86_64-in-container too. `build-variant.sh`'s primer flow is therefore
+  **universal** (the `uname -m` guard was removed on both machines).
+- **Container-vs-native `.text` parity**: container baseline is
+  byte-identical to native, LTO +16 B, container lto-pgo *smaller* than
+  native while dynamically identical (64.49 vs 64.50 G instr on the probe
+  corpus; tokei cell .text class consistent). The only content-level
+  divergence found was the bolt-input inertness itself.
+
+Precision note carried from the bz-vl gate audit: `.bolt.org.text` is
+**size-exact** vs its input everywhere, but content-level byte-exactness did
+not reproduce (small patch clusters, 0.29–0.63%) — earlier records' wording
+"byte-exact" meant size-exact; wording corrected in AGENTS.md and the
+incidents file.

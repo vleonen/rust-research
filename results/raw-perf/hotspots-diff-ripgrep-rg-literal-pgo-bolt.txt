@@ -1,0 +1,428 @@
+# Event 'cycles'
+#
+# Baseline  Delta Abs  Shared Object          Symbol                                                                                                                                                                                                                                                                                                                                                                                                   
+# ........  .........  .....................  .........................................................................................................................................................................................................................................................................................................................................................................................................
+#
+     5.43%     -5.25%  rg                     [.] _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4glueINtB2_10ReadByLineRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherINtCsjHr9AQ1jvYm_14encoding_rs_io17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB2P_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkB15_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE3runCshVIvWvfZS7R_2rg
+               +4.72%  rg                     [.] _RINvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB6_10LineBuffer4fillQINtCsjHr9AQ1jvYm_14encoding_rs_io17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB24_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECshVIvWvfZS7R_2rg
+     1.87%     -1.76%  rg                     [.] _RNvMs_NtCsjEKy5Exz6Zd_6ignore3dirNtB4_6Ignore17matched_dir_entry
+    66.37%     -0.95%  [unknown]              [k] 0xffffae20f805b9cc
+               +0.83%  rg                     [.] _RNvMs_NtCsjEKy5Exz6Zd_6ignore3dirNtB4_6Ignore14matched_ignore.llvm.15037919684454015488
+               +0.62%  rg                     [.] _RNvMsf_CsdEPMWGEiab8_7globsetNtB5_16RegexSetStrategy12find_matches
+     9.27%     +0.55%  rg                     [.] _RNvNtNtCscsXEXgGuOqf_6memchr6memmem8searcher18searcher_kind_neon
+     0.96%     -0.53%  rg                     [.] _RNvMs4_CsdEPMWGEiab8_7globsetNtB5_7GlobSet22matches_candidate_into
+     0.41%     -0.31%  rg                     [.] _RINvMs6_NtCs4Ux9Zvhdjnp_13grep_searcher8searcherNtB6_8Searcher11search_pathRNtNtCsiJQpryS4dMO_3std4path4PathRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkB1I_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEECshVIvWvfZS7R_2rg
+               +0.31%  rg                     [.] _RINvMs_NtCsjEKy5Exz6Zd_6ignore9gitignoreNtB5_9Gitignore16matched_strippedRNtNtCsiJQpryS4dMO_3std4path4PathEB7_.llvm.18095639659436893247
+     0.36%     -0.30%  rg                     [.] _RNvMs3_NtCshVIvWvfZS7R_2rg6searchINtB5_12SearchWorkerNtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamE6searchB7_
+               +0.29%  rg                     [.] _RNvXs0_NtNtNtCs1PSvWdNe04r_4core4iter8adapters10filter_mapINtB5_9FilterMapNtNtCsjEKy5Exz6Zd_6ignore4walk4WalkNCNvCshVIvWvfZS7R_2rg5files0ENtNtNtB9_6traits8iterator8Iterator4nextB1N_
+     0.50%     -0.24%  rg                     [.] _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS7R_2rg
+     0.44%     -0.24%  rg                     [.] _RNvMse_CsdEPMWGEiab8_7globsetNtB5_25RequiredExtensionStrategy12matches_into
+               +0.22%  rg                     [.] _RINvYINtNtNtNtCs1PSvWdNe04r_4core4iter8adapters3rev3RevNtNtCsiJQpryS4dMO_3std4path10ComponentsENtNtNtBa_6traits8iterator8Iterator5eq_byB3_NCINvYB3_B1v_2eqB3_E0ECsjEKy5Exz6Zd_6ignore
+               +0.21%  rg                     [.] _RNvMs0_NtCsjHr9AQ1jvYm_14encoding_rs_io4utilINtB5_9BomPeekerINtNtCsiJQpryS4dMO_3std2io4TakeQDNtBZ_4ReadEL_EE8peek_bomCshVIvWvfZS7R_2rg
+               +0.21%  rg                     [.] _RNvMNtCshVIvWvfZS7R_2rg8haystackNtB2_15HaystackBuilder17build_from_result.llvm.431795207803649757
+               +0.20%  rg                     [.] _RINvMs_NtCsjEKy5Exz6Zd_6ignore9gitignoreNtB5_9Gitignore5stripNtNtCsiJQpryS4dMO_3std4path4PathEB7_.llvm.18095639659436893247
+               +0.20%  rg                     [.] _RNvMs0_NtNtCsbkT307sKeeg_14regex_automata4meta5regexNtB5_5Regex11search_half
+               +0.20%  rg                     [.] _RINvMs6_NtCs4Ux9Zvhdjnp_13grep_searcher8searcherNtB6_8Searcher18search_reader_implRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkB1i_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEECshVIvWvfZS7R_2rg.llvm.4984964892835376605
+               +0.17%  rg                     [.] _RNvXs1_NtCsjHr9AQ1jvYm_14encoding_rs_io4utilINtB5_9BomPeekerINtNtCsiJQpryS4dMO_3std2io4TakeQDNtBZ_4ReadEL_EEB1t_4readCshVIvWvfZS7R_2rg
+               +0.17%  rg                     [.] _RNvMs3_NtCshVIvWvfZS7R_2rg6searchINtB5_12SearchWorkerNtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamE11search_pathB7_
+               +0.16%  rg                     [.] _RNvNtCsdEPMWGEiab8_7globset8pathutil9file_name
+     0.25%     -0.16%  rg                     [.] _RNvMs8_CsdEPMWGEiab8_7globsetNtB5_9Candidate8from_cow
+               +0.13%  rg                     [.] _RINvMs3_NtCskpn9bfgcM4K_12grep_printer7summaryINtB6_7SummaryNtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamE14sink_with_pathRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherNtNtCsiJQpryS4dMO_3std4path4PathECshVIvWvfZS7R_2rg
+               +0.12%  rg                     [.] _RINvMs_NtNtCsbkT307sKeeg_14regex_automata4meta5regexNtB5_5Regex8is_matchRShECsdEPMWGEiab8_7globset
+               +0.12%  rg                     [.] _RNCNvNtCscsXEXgGuOqf_6memchr6memchr7memrchr0CsdEPMWGEiab8_7globset.llvm.17067329407032340043
+     0.11%     +0.12%  rg                     [.] _RINvNtNtCsbkT307sKeeg_14regex_automata3dfa6search20find_overlapping_fwdINtNtB4_5dense3DFAINtNtCslCeoZNrCoNQ_5alloc3vec3VecmEEEB6_
+     0.41%     -0.11%  rg                     [.] _RNvXs2_Cs28bj9WbWlD2_7walkdirNtB5_8IntoIterNtNtNtNtCs1PSvWdNe04r_4core4iter6traits8iterator8Iterator4next
+               +0.10%  rg                     [.] _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE3newCshVIvWvfZS7R_2rg
+               +0.09%  rg                     [.] _RNvYINtNtNtCsbkT307sKeeg_14regex_automata3dfa5dense3DFAINtNtCslCeoZNrCoNQ_5alloc3vec3VecmEENtNtB7_9automaton9Automaton19start_state_forwardB9_
+     0.46%     -0.08%  libc.so.6              [.] malloc
+               +0.08%  rg                     [.] _RNvXs0_CsjHr9AQ1jvYm_14encoding_rs_ioINtB5_17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB11_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEB1v_4readCshVIvWvfZS7R_2rg
+     4.65%     +0.07%  libc.so.6              [.] 0x000000000003a794
+               +0.07%  rg                     [.] _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE21after_context_by_lineCshVIvWvfZS7R_2rg
+     0.17%     -0.07%  rg                     [.] _RNvNtNtCsbkT307sKeeg_14regex_automata4util11determinize4next
+     0.15%     -0.06%  rg                     [.] _RNvCshVIvWvfZS7R_2rg3run
+               +0.06%  rg                     [.] _RNvMs3_Cs28bj9WbWlD2_7walkdirNtB5_8IntoIter12handle_entry
+               +0.06%  rg                     [.] _RNvXs3_NtNtCs1PSvWdNe04r_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCsbkT307sKeeg_14regex_automata.llvm.11416300280111458063
+     0.13%     -0.05%  rg                     [.] std::path::Components::parse_next_component_back
+     0.17%     +0.05%  rg                     [.] _RNvMsb_CsdEPMWGEiab8_7globsetNtB5_17ExtensionStrategy12matches_into
+               +0.05%  rg                     [.] _RNCNvNtCscsXEXgGuOqf_6memchr6memchr7memrchr0CsjEKy5Exz6Zd_6ignore.llvm.13263948394707813907
+     0.07%     -0.05%  rg                     [.] _RNvXs2_NtNtCsbkT307sKeeg_14regex_automata4meta8strategyNtB5_4CoreNtB5_8Strategy25which_overlapping_matches
+     0.42%     +0.05%  rg                     [.] _RINvNtNtCsbkT307sKeeg_14regex_automata3dfa6search8find_fwdRINtNtB4_5dense3DFAINtNtCslCeoZNrCoNQ_5alloc3vec3VecmEEEB6_
+               +0.05%  rg                     [.] _RNvXs6_NtCskpn9bfgcM4K_12grep_printer7summaryINtB5_11SummarySinkRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherNtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamENtNtCs4Ux9Zvhdjnp_13grep_searcher4sink4Sink6finishCshVIvWvfZS7R_2rg
+     0.01%     +0.05%  rg                     [.] _RNvNtNtCsbkT307sKeeg_14regex_automata4util11determinize15epsilon_closure
+               +0.04%  rg                     [.] _RINvNtCsjEKy5Exz6Zd_6ignore8pathutil12is_file_nameRNtNtCsiJQpryS4dMO_3std4path4PathEB4_
+     0.34%     +0.04%  libc.so.6              [.] cfree
+     0.09%     -0.04%  rg                     [.] _RNvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB5_10LineBuffer6buffer
+               +0.04%  rg                     [.] _RINvMs_CsjHr9AQ1jvYm_14encoding_rs_ioNtB5_24DecodeReaderBytesBuilder17build_with_bufferINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB1q_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEECshVIvWvfZS7R_2rg
+     0.15%     -0.03%  rg                     [.] _RNvMs_NtNtCsbkT307sKeeg_14regex_automata3dfa11determinizeNtB4_6Runner15maybe_add_state
+     0.04%     +0.03%  rg                     [.] _RNvMs2_NtCsjHr9AQ1jvYm_14encoding_rs_io4utilNtB5_11PossibleBom8as_slice
+               +0.03%  rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeINtNtNtCsbkT307sKeeg_14regex_automata4util4pool9PoolGuardINtNtCslCeoZNrCoNQ_5alloc3vec3VecjEFEB1B_EECsjEKy5Exz6Zd_6ignore
+     0.13%     +0.03%  libc.so.6              [.] open64
+     0.23%     -0.03%  rg                     [.] core::ffi::c_str::CStr::from_bytes_with_nul
+     0.05%     -0.03%  rg                     [.] _RNvMs1_NtCskpn9bfgcM4K_12grep_printer4utilNtB5_11PrinterPath11with_escape
+     0.07%     -0.03%  rg                     [.] _RNvMs4_NtCsjEKy5Exz6Zd_6ignore4walkNtB5_4Walk10skip_entry
+     0.24%     -0.03%  libc.so.6              [.] realloc
+     0.47%     -0.03%  rg                     [.] _RNvNtNtCsbkT307sKeeg_14regex_automata6hybrid6search20find_overlapping_fwd
+     0.00%     +0.03%  rg                     [.] _RINvYNtNtNtCsiJQpryS4dMO_3std4hash6random11RandomStateNtNtCs1PSvWdNe04r_4core4hash11BuildHasher8hash_oneRShECsbkT307sKeeg_14regex_automata
+               +0.02%  rg                     [.] _RNvMs8_NtNtCsbkT307sKeeg_14regex_automata4meta8wrappersNtB5_12HybridEngine29try_which_overlapping_matches
+               +0.02%  rg                     [.] _RNvYINtNtNtCsbkT307sKeeg_14regex_automata3dfa5dense3DFAINtNtCslCeoZNrCoNQ_5alloc3vec3VecmEENtNtB7_9automaton9Automaton29try_which_overlapping_matchesB9_
+     0.20%     -0.02%  libc.so.6              [.] statx
+               +0.02%  rg                     [.] _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer8standard12StandardSinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE4rollCshVIvWvfZS7R_2rg
+     0.05%     -0.02%  libc.so.6              [.] __close_nocancel
+     0.01%     +0.02%  rg                     [.] _RNvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB5_10LineBuffer7consume
+     0.02%     +0.02%  rg                     [.] _RNvNtCsjEKy5Exz6Zd_6ignore4walk14walkdir_is_dir
+     0.12%     +0.02%  libc.so.6              [.] readdir64
+     0.05%     +0.02%  rg                     [.] std::fs::OpenOptions::_open
+               +0.02%  rg                     [.] _RNvMs_NtCshVIvWvfZS7R_2rg8haystackNtB4_8Haystack4path
+     0.53%     -0.02%  rg                     [.] _RNvMsa_CsdEPMWGEiab8_7globsetNtB5_15LiteralStrategy12matches_into
+               +0.02%  rg                     [.] _RNvXso_NtCslCeoZNrCoNQ_5alloc3vecINtB5_3VecNtNtCsdEPMWGEiab8_7globset4glob4GlobENtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4dropCsjEKy5Exz6Zd_6ignore
+     0.01%     +0.02%  rg                     [.] _RNvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB5_10LineBuffer11free_buffer
+     0.12%     +0.02%  rg                     [.] _RNvXsf_NtNtCsbkT307sKeeg_14regex_automata4util6searchNtB5_14PatternSetIterNtNtNtNtCs1PSvWdNe04r_4core4iter6traits8iterator8Iterator4next
+     0.05%     -0.02%  libc.so.6              [.] __open64_nocancel
+     0.03%     +0.02%  rg                     [.] _RNvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB5_10LineBuffer4roll
+     0.03%     +0.02%  rg                     [.] _RNvMsn_NtCslCeoZNrCoNQ_5alloc4syncINtB5_3ArcNtNtCsjEKy5Exz6Zd_6ignore3dir11IgnoreInnerE9drop_slowBK_
+     0.03%     +0.02%  rg                     [.] _RNvMs2_NtCsjHr9AQ1jvYm_14encoding_rs_io4utilNtB5_11PossibleBom8encoding
+     0.02%     +0.02%  rg                     [.] _RNvMs_NtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4mmapNtB4_10MmapChoice4open
+     1.12%     -0.02%  [vdso]                 [.] __kernel_clock_gettime
+     0.04%     -0.01%  rg                     [.] std::sys::fs::metadata
+     0.04%     -0.01%  rg                     [.] _RINvNtCsjEKy5Exz6Zd_6ignore3dir16create_gitignoreReEB4_
+     0.04%     -0.01%  rg                     [.] __aarch64_ldadd8_rel
+     0.02%     -0.01%  rg                     [.] _RNvMsc_NtCsdEPMWGEiab8_7globset4globNtB5_6Parser10push_token
+     0.11%     +0.01%  rg                     [.] std::path::Path::components
+               +0.01%  rg                     [.] <&std::fs::File as std::io::Read>::read
+     0.02%     +0.01%  rg                     [.] _RNvXs0_NtNtCsbkT307sKeeg_14regex_automata4meta8strategyINtB5_3PreNtNtNtNtB9_4util9prefilter6memmem6MemmemENtB5_8Strategy11search_halfB9_
+     0.02%     -0.01%  rg                     [.] std::time::Instant::elapsed
+     0.01%     -0.01%  rg                     [.] open64@plt
+               +0.01%  rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeINtNtB4_6result6ResultNtNtCsiJQpryS4dMO_3std2fs8MetadataNtNtNtB16_2io5error5ErrorEECsjEKy5Exz6Zd_6ignore
+               +0.01%  rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeINtNtCslCeoZNrCoNQ_5alloc3vec3VecNtNtCsdEPMWGEiab8_7globset4glob5TokenEECsjEKy5Exz6Zd_6ignore.llvm.4407803272301614564
+     0.01%     -0.01%  rg                     [.] <std::sys::fs::unix::DirStream as core::ops::drop::Drop>::drop
+     0.07%     -0.01%  rg                     [.] _RNvNtNtCsbkT307sKeeg_14regex_automata4util11determinize14add_nfa_states
+     0.24%     -0.01%  rg                     [.] <std::path::Components as core::iter::traits::double_ended::DoubleEndedIterator>::next_back
+     0.08%     +0.01%  rg                     [.] alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle
+     0.02%     -0.01%  rg                     [.] _RNvCs3fKa0KJX3cO_7___rustc11___rdl_alloc
+     0.02%     -0.01%  libc.so.6              [.] __close
+     0.02%     -0.01%  rg                     [.] _RNvMs0_NtCsjEKy5Exz6Zd_6ignore9gitignoreNtB5_16GitignoreBuilder8add_line
+     0.02%     -0.01%  rg                     [.] _RNvMsb_NtCsdEPMWGEiab8_7globset4globNtB5_6Tokens15tokens_to_regex
+               +0.01%  rg                     [.] _RNvMs3_NtNtNtCsbkT307sKeeg_14regex_automata4util11determinize5stateNtB5_19StateBuilderMatches8into_nfa
+               +0.01%  rg                     [.] _RNvNtCsjEKy5Exz6Zd_6ignore4walk17should_skip_entry
+     0.01%     +0.01%  rg                     [.] __aarch64_ldadd8_relax
+     0.02%     -0.01%  rg                     [.] _RINvMs_NtCsjEKy5Exz6Zd_6ignore3dirNtB5_6Ignore9add_childRNtNtCsiJQpryS4dMO_3std4path4PathECshVIvWvfZS7R_2rg
+     0.02%     -0.01%  rg                     [.] bcmp@plt
+     0.01%     -0.01%  rg                     [.] memset@plt
+     0.00%     +0.01%  rg                     [.] strlen@plt
+     0.00%     +0.01%  rg                     [.] _RNvCs3fKa0KJX3cO_7___rustc35___rust_no_alloc_shim_is_unstable_v2
+     0.00%     +0.01%  rg                     [.] _RNvMs2_NtNtCs30gRKPDuRgJ_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE4charB9_
+     0.02%     +0.01%  libc.so.6              [.] __fstat64
+               +0.01%  rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtCsdEPMWGEiab8_7globset7GlobSetECsjEKy5Exz6Zd_6ignore
+               +0.01%  rg                     [.] _RNvMs3_NtNtCs30gRKPDuRgJ_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE19parse_with_commentsB9_.llvm.11241633300345956254
+               +0.01%  rg                     [.] _RNvMsn_NtCslCeoZNrCoNQ_5alloc4syncINtB5_3ArcShE9drop_slowCsbkT307sKeeg_14regex_automata
+     0.00%     +0.01%  rg                     [.] _RNvMs8_NtNtCsbkT307sKeeg_14regex_automata3dfa5denseINtB5_3DFAINtNtCslCeoZNrCoNQ_5alloc3vec3VecmEE7shuffle
+     0.00%     +0.01%  rg                     [.] _RNvMsa_CsdEPMWGEiab8_7globsetNtB5_15LiteralStrategy3add
+     0.00%     +0.01%  rg                     [.] _RNvXsm_NtCs30gRKPDuRgJ_12regex_syntax3hirNtB5_3HirNtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4drop
+     0.01%     +0.01%  rg                     [.] _RNvMs0_NtCsjEKy5Exz6Zd_6ignore9gitignoreNtB5_16GitignoreBuilder5build
+     0.01%     +0.01%  rg                     [.] _RNvMs3_Cs28bj9WbWlD2_7walkdirNtB5_8IntoIter4push
+     0.23%     -0.01%  rg                     [.] std::path::Path::_join
+     0.04%     -0.01%  ld-linux-aarch64.so.1  [.] 0x0000000000006a4c
+     0.04%     -0.01%  rg                     [.] std::sys::fs::unix::File::open_c
+     0.02%     -0.01%  rg                     [.] free@plt
+     0.14%     -0.01%  rg                     [.] <std::sys::fs::unix::ReadDir as core::iter::traits::iterator::Iterator>::next
+     0.01%     -0.01%  rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtCsjEKy5Exz6Zd_6ignore9gitignore16GitignoreBuilderEBK_
+     0.01%     -0.01%  rg                     [.] alloc::sync::Arc<T,A>::drop_slow
+     0.01%     -0.01%  rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtCs28bj9WbWlD2_7walkdir7DirListEBI_
+     0.01%     -0.01%  rg                     [.] _RNvMNtCsjEKy5Exz6Zd_6ignore4walkNtB2_8DirEntry4path
+     0.01%     -0.01%  rg                     [.] _RNvMsc_NtCskpn9bfgcM4K_12grep_printer9hyperlinkNtB5_13HyperlinkPath9from_path
+               +0.00%  rg                     [.] e843419@0012_000003bc_17c
+     0.00%     +0.00%  rg                     [.] _RNvCs3fKa0KJX3cO_7___rustc13___rdl_dealloc
+     0.00%     +0.00%  rg                     [.] core::str::converts::from_utf8
+     0.00%     +0.00%  rg                     [.] _RNvXNtNtCslCeoZNrCoNQ_5alloc3vec21spec_from_iter_nestedINtB4_3VecNtNtNtCsbkT307sKeeg_14regex_automata4util8alphabet4UnitEINtB2_18SpecFromIterNestedB11_NtB13_24ByteClassRepresentativesE9from_iterB17_
+     0.01%     +0.00%  rg                     [.] _RNvMs0_NtNtNtCsbkT307sKeeg_14regex_automata3nfa8thompson3nfaNtB5_5Inner8into_nfa
+     0.03%     -0.00%  rg                     [.] _RNvMs_NtNtCsbkT307sKeeg_14regex_automata3dfa5denseNtB4_7Builder14build_from_nfa
+     0.04%     +0.00%  rg                     [.] _RNvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB5_10LineBuffer15ensure_capacity
+     0.08%     -0.00%  rg                     [.] _ZN5alloc7raw_vec20RawVecInner$LT$A$GT$11finish_grow17h535aede3ada9d61dE.llvm.6279686882940318061
+     0.01%     -0.00%  rg                     [.] _RNvMs3_NtNtCsbkT307sKeeg_14regex_automata6hybrid3dfaNtB5_4Lazy16cache_next_state
+     0.01%     -0.00%  libc.so.6              [.] realpath
+     0.01%     -0.00%  rg                     [.] _RNvCs3fKa0KJX3cO_7___rustc12___rust_alloc
+     0.01%     -0.00%  rg                     [.] _RNvXsg_NtCscgl8EBlkIYp_9hashbrown3rawINtB5_8RawTableTINtNtCslCeoZNrCoNQ_5alloc3vec3VechEIBQ_jEEENtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4dropCsjEKy5Exz6Zd_6ignore
+     0.01%     -0.00%  rg                     [.] _RNvXso_NtCslCeoZNrCoNQ_5alloc3vecINtB5_3VecNtNtNtNtCsbkT307sKeeg_14regex_automata3nfa8thompson3nfa5StateENtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4dropBN_
+     0.01%     -0.00%  rg                     [.] core::fmt::write
+     0.00%     -0.00%  libc.so.6              [.] opendir
+     0.00%     -0.00%  rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtNtNtCsbkT307sKeeg_14regex_automata3nfa8thompson8compiler8CompilerEBO_
+     0.00%     -0.00%  rg                     [.] _RNvMs7_NtNtCsbkT307sKeeg_14regex_automata6hybrid3dfaNtB5_7Builder14build_from_nfa
+     0.00%     -0.00%  rg                     [.] _RNvXs2_NtNtCs30gRKPDuRgJ_12regex_syntax3hir9translateNtB5_11TranslatorINtNtNtB9_3ast7visitor7Visitor9visit_pre
+     0.12%     -0.00%  rg                     [.] _RNvMs_NtCsjEKy5Exz6Zd_6ignore3dirNtB4_6Ignore38add_child_path_with_found_ignore_files
+               +0.00%  libc.so.6              [.] __libc_calloc
+               +0.00%  rg                     [.] _RNvMs3_Cs28bj9WbWlD2_7walkdirNtB5_8IntoIter3pop
+               +0.00%  rg                     [.] _RNvMs4_NtCslCeoZNrCoNQ_5alloc7raw_vecNtB5_11RawVecInner11finish_growCsbkT307sKeeg_14regex_automata.llvm.7964676310387438220
+               +0.00%  rg                     [.] _RNvMsb_NtCsdEPMWGEiab8_7globset4globNtB5_6Tokens13to_regex_with
+     0.00%     +0.00%  rg                     [.] _RNvMs3_NtNtCs30gRKPDuRgJ_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE26parse_uncounted_repetitionB9_
+     0.00%     +0.00%  rg                     [.] _RNvMsi_NtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3mapINtB5_8BTreeMapNtNtNtCsbkT307sKeeg_14regex_automata4util10primitives7StateIDNtNtB7_7set_val9SetValZSTE6insertB1d_
+     0.06%     +0.00%  libc.so.6              [.] getdents64
+     0.01%     +0.00%  rg                     [.] _RNvMs_NtNtNtCsbkT307sKeeg_14regex_automata3nfa8thompson7builderNtB4_7Builder5build
+     0.01%     +0.00%  rg                     [.] _RNvXsa_NtCslCeoZNrCoNQ_5alloc3vecINtB5_3VecNtNtCsdEPMWGEiab8_7globset4glob5TokenENtNtCs1PSvWdNe04r_4core5clone5Clone5cloneBJ_
+     0.02%     +0.00%  rg                     [.] <std::fs::ReadDir as core::iter::traits::iterator::Iterator>::next
+     0.04%     -0.00%  rg                     [.] std::fs::DirEntry::file_type
+     0.02%     +0.00%  rg                     [.] _RNvMNtNtCsbkT307sKeeg_14regex_automata3dfa11determinizeNtB2_6Config3run
+     0.10%     -0.00%  libc.so.6              [.] memcmp
+     0.03%     -0.00%  rg                     [.] _ZN3std3sys3pal4unix4time8Timespec3now17h5160a477d9bcbd6eE.llvm.7587400899523161289
+     0.02%     -0.00%  rg                     [.] memcpy@plt
+     0.02%     -0.00%  rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtCsjEKy5Exz6Zd_6ignore9gitignore9GitignoreEBK_
+     0.02%     -0.00%  rg                     [.] alloc::ffi::c_str::<impl alloc::borrow::ToOwned for core::ffi::c_str::CStr>::to_owned
+     0.01%     -0.00%  rg                     [.] _RINvMNtNtCsbkT307sKeeg_14regex_automata3dfa8remapperNtB3_8Remapper5remapINtNtB5_5dense3DFAINtNtCslCeoZNrCoNQ_5alloc3vec3VecmEEEB7_
+     0.01%     -0.00%  rg                     [.] _RNvMsa_NtCsdEPMWGEiab8_7globset4globNtB5_11GlobBuilder5build
+     0.01%     -0.00%  rg                     [.] _RNvMs1_NtCscgl8EBlkIYp_9hashbrown3mapINtB5_7HashMapNtNtNtNtCsbkT307sKeeg_14regex_automata4util11determinize5state5StateNtNtBT_10primitives7StateIDNtNtNtCsiJQpryS4dMO_3std4hash6random11RandomStateE6insertBV_
+     0.01%     -0.00%  rg                     [.] std::sys::fs::read_dir
+     0.00%     -0.00%  rg                     [.] _RNvCs3fKa0KJX3cO_7___rustc14___rust_dealloc
+     0.00%     -0.00%  rg                     [.] std::path::Path::to_path_buf
+     0.00%     -0.00%  rg                     [.] <std::io::Guard as core::ops::drop::Drop>::drop
+     0.00%     -0.00%  rg                     [.] _RNvMNtNtCsbkT307sKeeg_14regex_automata4util4poolINtB2_4PoolINtNtCslCeoZNrCoNQ_5alloc3vec3VecjEE35with_available_parallelism_capacityCsjEKy5Exz6Zd_6ignore
+     0.00%     -0.00%  rg                     [.] _RNvMs2_NtCs30gRKPDuRgJ_12regex_syntax3hirNtB5_3Hir10into_parts
+               +0.00%  libc.so.6              [.] dirfd
+               +0.00%  rg                     [.] _RINvMsa_NtCskpn9bfgcM4K_12grep_printer9hyperlinkNtB6_12Interpolator5beginQINtNtB8_7counter13CounterWriterNtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEECshVIvWvfZS7R_2rg
+               +0.00%  rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtCs30gRKPDuRgJ_12regex_syntax3ast3AstEBK_.llvm.18107970662946069036
+               +0.00%  rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtNtCsbkT307sKeeg_14regex_automata4meta8strategy4CoreEBM_
+               +0.00%  rg                     [.] _RINvNtNtNtNtCs1PSvWdNe04r_4core5slice4sort6stable9quicksort9quicksortNtNtCsjEKy5Exz6Zd_6ignore5types11FileTypeDefNCINvMNtCslCeoZNrCoNQ_5alloc5sliceSB15_7sort_byNCNvMs2_B17_NtB17_12TypesBuilder11definitions0E0EB19_
+               +0.00%  rg                     [.] _RINvNvMs2_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECsjEKy5Exz6Zd_6ignore
+               +0.00%  rg                     [.] _RINvYNtNtNtCsiJQpryS4dMO_3std4hash6random11RandomStateNtNtCs1PSvWdNe04r_4core4hash11BuildHasher8hash_oneRNtNtCslCeoZNrCoNQ_5alloc6string6StringECsjEKy5Exz6Zd_6ignore
+               +0.00%  rg                     [.] _RNvMs2_NtNtCs30gRKPDuRgJ_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE10push_groupB9_
+               +0.00%  rg                     [.] _RNvMs3_CsjEKy5Exz6Zd_6ignoreNtB5_19PartialErrorBuilder20maybe_push_ignore_io
+               +0.00%  rg                     [.] _RNvMs3_NtNtCs30gRKPDuRgJ_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE21parse_set_class_rangeB9_
+               +0.00%  rg                     [.] _RNvMs4_NtCslCeoZNrCoNQ_5alloc7raw_vecNtB5_11RawVecInner11finish_growCsjEKy5Exz6Zd_6ignore.llvm.3815157373959761050
+               +0.00%  rg                     [.] _RNvMs4_NtNtCsbkT307sKeeg_14regex_automata4meta8wrappersNtB5_7OnePass3new
+               +0.00%  rg                     [.] _RNvMs5_NtCskpn9bfgcM4K_12grep_printer7summaryINtB5_11SummarySinkRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherNtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamE10write_pathCshVIvWvfZS7R_2rg
+               +0.00%  rg                     [.] _RNvMs5_NtCskpn9bfgcM4K_12grep_printer7summaryINtB5_11SummarySinkRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherNtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamE16write_path_fieldCshVIvWvfZS7R_2rg
+               +0.00%  rg                     [.] _RNvMs6_NtNtCsbkT307sKeeg_14regex_automata6hybrid3dfaNtB5_6Config21byte_classes_from_nfa
+               +0.00%  rg                     [.] _RNvMs9_NtCsdEPMWGEiab8_7globset4globNtB5_4Glob15basename_tokens
+               +0.00%  rg                     [.] _RNvMsj_NtNtCsbkT307sKeeg_14regex_automata4meta5regexNtB5_7Builder9configure
+               +0.00%  rg                     [.] readdir64@plt
+     0.00%     +0.00%  libc.so.6              [.] malloc@plt
+     0.00%     +0.00%  rg                     [.] _RNvMs8_NtNtCsbkT307sKeeg_14regex_automata3dfa5denseINtB5_3DFAINtNtCslCeoZNrCoNQ_5alloc3vec3VecmEE15set_pattern_map
+     0.00%     +0.00%  rg                     [.] close@plt
+     0.00%     +0.00%  libc.so.6              [.] readlink
+     0.00%     +0.00%  rg                     [.] _RINvMs0_NtCsjEKy5Exz6Zd_6ignore9gitignoreNtB6_16GitignoreBuilder3addNtNtCsiJQpryS4dMO_3std4path7PathBufEB8_
+     0.00%     +0.00%  rg                     [.] _RNvCs30gRKPDuRgJ_12regex_syntax11escape_into
+     0.00%     +0.00%  rg                     [.] _RNvMs1_NtCs4Ux9Zvhdjnp_13grep_searcher8searcherNtB5_6Config11max_context
+     0.00%     +0.00%  rg                     [.] _RNvMs2_NtCsjEKy5Exz6Zd_6ignore5typesNtB5_12TypesBuilder3add
+     0.00%     +0.00%  rg                     [.] _RINvNtNtCs30gRKPDuRgJ_12regex_syntax3ast7visitor5visitINtNtB4_5parse11NestLimiterQNtBT_6ParserEEB6_
+     0.01%     +0.00%  libc.so.6              [.] __errno_location
+     0.01%     +0.00%  rg                     [.] _RNvXs2_NtNtCs30gRKPDuRgJ_12regex_syntax3hir9translateNtB5_11TranslatorINtNtNtB9_3ast7visitor7Visitor10visit_post
+     0.01%     +0.00%  libc.so.6              [.] read
+     0.01%     +0.00%  rg                     [.] _RINvMs6_NtCscgl8EBlkIYp_9hashbrown3rawINtB6_8RawTableTNtNtNtNtCsbkT307sKeeg_14regex_automata4util11determinize5state5StateNtNtNtBY_6hybrid2id11LazyStateIDEE14reserve_rehashNCINvNtB8_3map11make_hasherBQ_B1W_NtNtNtCsiJQpryS4dMO_3std4hash6random11RandomStateE0EBY_
+     0.01%     +0.00%  rg                     [.] clock_gettime@plt
+     0.04%     -0.00%  rg                     [.] _RNvCs3fKa0KJX3cO_7___rustc13___rdl_realloc
+     0.03%     +0.00%  rg                     [.] _ZN3std3sys2fs4unix9try_statx17h62c04ffb772d4d49E.llvm.16436653090478905722
+     0.01%     -0.00%  rg                     [.] _RNvMs6_CsdEPMWGEiab8_7globsetNtB5_14GlobSetBuilder5build
+     0.01%     -0.00%  libc.so.6              [.] free@plt
+     0.01%     -0.00%  rg                     [.] core::slice::memchr::memchr_aligned
+     0.01%     -0.00%  rg                     [.] read@plt
+     0.00%     -0.00%  rg                     [.] std::time::Instant::now
+     0.00%     -0.00%  rg                     [.] <alloc::string::String as core::clone::Clone>::clone
+     0.00%     -0.00%  rg                     [.] _RINvMsi_NtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3mapINtB6_8BTreeMapNtNtNtCsbkT307sKeeg_14regex_automata4util10primitives7StateIDNtNtNtB1e_3dfa5accel5AccelE6removeB18_EB1e_
+     0.00%     -0.00%  rg                     [.] _RINvNvMs2_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECsbkT307sKeeg_14regex_automata
+     0.00%     -0.00%  rg                     [.] _RNvXsa_NtCslCeoZNrCoNQ_5alloc3vecINtB5_3VecNtNtCsjEKy5Exz6Zd_6ignore9gitignore4GlobENtNtCs1PSvWdNe04r_4core5clone5Clone5cloneBJ_
+     0.00%     -0.00%  rg                     [.] memmove@plt
+     0.00%     -0.00%  libc.so.6              [.] getcwd
+     0.00%     -0.00%  rg                     [.] _RNvMs0_NtNtNtCsbkT307sKeeg_14regex_automata3nfa8thompson8compilerNtB5_8Compiler3new
+     0.00%     -0.00%  rg                     [.] _RNvMs1_NtNtNtCsbkT307sKeeg_14regex_automata4util4pool5innerINtB5_4PoolINtNtCslCeoZNrCoNQ_5alloc3vec3VecjEFEB16_E13with_capacityCsjEKy5Exz6Zd_6ignore
+     0.00%     -0.00%  rg                     [.] _RNvMs3_NtNtCs30gRKPDuRgJ_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE11parse_flagsB9_
+     0.00%     -0.00%  rg                     [.] _RNvMs3_NtNtCs30gRKPDuRgJ_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE12parse_escapeB9_
+     0.00%     -0.00%  rg                     [.] _RNvMsj_NtNtCsbkT307sKeeg_14regex_automata4meta5regexNtB5_7Builder5build
+     0.00%     -0.00%  rg                     [.] _RNvMsn_NtCslCeoZNrCoNQ_5alloc4syncINtB5_3ArcNtNtNtCsbkT307sKeeg_14regex_automata4util8captures14GroupInfoInnerE9drop_slowBM_
+               +0.00%  libc.so.6              [.] brk
+               +0.00%  libc.so.6              [.] posix_memalign
+               +0.00%  libc.so.6              [.] strspn
+               +0.00%  rg                     [.] _RINvMNtNtNtCslCeoZNrCoNQ_5alloc11collections5btree6removeINtNtB5_4node6HandleINtBW_7NodeRefNtNtBW_6marker3MutNtNtNtCsbkT307sKeeg_14regex_automata4util10primitives7StateIDNtNtNtB1P_3dfa5accel5AccelNtB1t_14LeafOrInternalENtB1t_2KVE18remove_kv_trackingNCNvMs7_NtNtB5_3map5entryINtB47_13OccupiedEntryB1J_B2I_E9remove_kv0NtNtB9_5alloc6GlobalEB1P_
+               +0.00%  rg                     [.] _RINvMsN_NtNtNtCslCeoZNrCoNQ_5alloc11collections5btree4nodeINtB6_6HandleINtB6_7NodeRefNtNtB6_6marker3MutNtNtNtCsbkT307sKeeg_14regex_automata4util10primitives7StateIDNtNtB8_7set_val9SetValZSTNtB1n_4LeafENtB1n_4EdgeE16insert_recursingNtNtBc_5alloc6GlobalNCNvMs6_NtNtB8_3map5entryINtB49_11VacantEntryB1D_B2C_E12insert_entry0EB1J_
+               +0.00%  rg                     [.] _RINvMs_NtCsjEKy5Exz6Zd_6ignore3dirNtB5_6Ignore22add_child_with_entriesRNtNtCsiJQpryS4dMO_3std4path4PathECshVIvWvfZS7R_2rg
+               +0.00%  rg                     [.] _RINvMsj_NtCslCeoZNrCoNQ_5alloc3vecINtB6_3VecNtNtCs30gRKPDuRgJ_12regex_syntax3ast8ClassSetE14extend_trustedINtNtNtNtCs1PSvWdNe04r_4core4iter8adapters3map3MapINtNtB6_5drain5DrainNtBI_12ClassSetItemENcNtBG_4Item0EEBK_
+               +0.00%  rg                     [.] _RINvMsj_NtCslCeoZNrCoNQ_5alloc3vecINtB6_3VecNtNtCs30gRKPDuRgJ_12regex_syntax3hir3HirE14extend_trustedINtNtB6_5drain5DrainBG_EEBK_
+               +0.00%  rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeINtNtNtNtCsbkT307sKeeg_14regex_automata4util4pool5inner9CacheLineINtNtNtNtCsiJQpryS4dMO_3std4sync6poison5mutex5MutexINtNtCslCeoZNrCoNQ_5alloc3vec3VecINtNtB2D_5boxed3BoxNtNtNtBP_4meta5regex5CacheEEEEECsjEKy5Exz6Zd_6ignore
+               +0.00%  rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtCsdEPMWGEiab8_7globset20GlobSetMatchStrategyECsjEKy5Exz6Zd_6ignore.llvm.4407803272301614564
+               +0.00%  rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtCs30gRKPDuRgJ_12regex_syntax3ast3AstEBK_
+               +0.00%  rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtCs30gRKPDuRgJ_12regex_syntax3ast3AstECsbkT307sKeeg_14regex_automata.llvm.1640012980262213029
+               +0.00%  rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtCs30gRKPDuRgJ_12regex_syntax3ast8ClassSetEBK_
+               +0.00%  rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtNtCsbkT307sKeeg_14regex_automata4meta5regex5CacheECsjEKy5Exz6Zd_6ignore
+               +0.00%  rg                     [.] _RINvNtNtNtNtCs1PSvWdNe04r_4core5slice4sort6shared9smallsort25insertion_sort_shift_leftNtNtCslCeoZNrCoNQ_5alloc6string6StringNvYB1m_NtNtBa_3cmp10PartialOrd2ltECsjEKy5Exz6Zd_6ignore
+               +0.00%  rg                     [.] _RNCINvMs0_NtNtCsiJQpryS4dMO_3std4sync4onceNtB8_4Once15call_once_forceNCINvMNtBa_9once_lockINtB1b_8OnceLockNtNtNtCshVIvWvfZS7R_2rg5flags5parse6ParserE10initializeNCINvB1a_11get_or_initNCNvMs_B1I_B1G_3new0E0zE0E0B1M_.llvm.3962125952506538411
+               +0.00%  rg                     [.] _RNCINvMsj_NtNtCsbkT307sKeeg_14regex_automata4meta5regexNtB8_7Builder19build_many_from_hirNtNtCs30gRKPDuRgJ_12regex_syntax3hir3HirEs_0Bc_
+               +0.00%  rg                     [.] _RNvCs3fKa0KJX3cO_7___rustc18___rdl_alloc_zeroed
+               +0.00%  rg                     [.] _RNvMNtNtCsbkT307sKeeg_14regex_automata3dfa7specialNtB2_7Special8validate
+               +0.00%  rg                     [.] _RNvMNtNtCsbkT307sKeeg_14regex_automata4util10sparse_setNtB2_10SparseSets3new
+               +0.00%  rg                     [.] _RNvMNtNtCsbkT307sKeeg_14regex_automata4util8capturesNtB2_8Captures3all
+               +0.00%  rg                     [.] _RNvMs0_NtCskpn9bfgcM4K_12grep_printer7summaryNtB5_14SummaryBuilder9hyperlink
+               +0.00%  rg                     [.] _RNvMs0_NtNtCs30gRKPDuRgJ_12regex_syntax3hir8intervalINtB5_11IntervalSetNtB7_17ClassUnicodeRangeE12canonicalizeB9_.llvm.12275898989546746758
+               +0.00%  rg                     [.] _RNvMs0_NtNtCsbkT307sKeeg_14regex_automata6hybrid3dfaNtB5_3DFA13match_pattern
+               +0.00%  rg                     [.] _RNvMs1_NtCscgl8EBlkIYp_9hashbrown3mapINtB5_7HashMapINtNtCslCeoZNrCoNQ_5alloc3vec3VechEIBO_TjNtNtNtCsbkT307sKeeg_14regex_automata4meta5regex5RegexEEINtNtCs1PSvWdNe04r_4core4hash18BuildHasherDefaultNtNtCsdEPMWGEiab8_7globset3fnv6HasherEE6insertB3c_
+               +0.00%  rg                     [.] _RNvMs1_NtCskpn9bfgcM4K_12grep_printer4utilNtB5_11PrinterPath12as_hyperlink
+               +0.00%  rg                     [.] _RNvMs1_NtNtCsbkT307sKeeg_14regex_automata4meta8wrappersNtB5_18BoundedBacktracker3new
+               +0.00%  rg                     [.] _RNvMs2_NtNtCs30gRKPDuRgJ_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE12pop_class_opB9_
+               +0.00%  rg                     [.] _RNvMs2_NtNtNtCsbkT307sKeeg_14regex_automata4util4pool5innerINtB5_4PoolINtNtCslCeoZNrCoNQ_5alloc3vec3VecjEFEB16_E8get_slowCsjEKy5Exz6Zd_6ignore
+               +0.00%  rg                     [.] _RNvMs2_NtNtNtCsbkT307sKeeg_14regex_automata4util4pool5innerINtB5_4PoolNtNtB9_6search10PatternSetINtNtCslCeoZNrCoNQ_5alloc5boxed3BoxDINtNtNtCs1PSvWdNe04r_4core3ops8function2FnuEp6OutputB16_NtNtB2d_6marker4SendNtNtNtB2d_5panic11unwind_safe13RefUnwindSafeNtB3m_10UnwindSafeNtB32_4SyncEL_EE8get_slowCsdEPMWGEiab8_7globset
+               +0.00%  rg                     [.] _RNvMs2_NtNtNtCsbkT307sKeeg_14regex_automata4util4pool5innerINtB5_4PoolNtNtNtBb_4meta5regex5CacheINtNtCslCeoZNrCoNQ_5alloc5boxed3BoxDINtNtNtCs1PSvWdNe04r_4core3ops8function2FnuEp6OutputB16_NtNtB2d_6marker4SendNtNtNtB2d_5panic11unwind_safe13RefUnwindSafeNtB3m_10UnwindSafeNtB32_4SyncEL_EE8get_slowCsdEPMWGEiab8_7globset
+               +0.00%  rg                     [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecNtNtCsdEPMWGEiab8_7globset4glob4GlobE8grow_oneBQ_
+               +0.00%  rg                     [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecTNtNtNtCsbkT307sKeeg_14regex_automata4util10primitives7StateIDNtNtNtBT_3dfa7onepass8EpsilonsEE8grow_oneBT_
+               +0.00%  rg                     [.] _RNvMs3_NtNtCs30gRKPDuRgJ_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE11parse_groupB9_
+               +0.00%  rg                     [.] _RNvMs3_NtNtCsbkT307sKeeg_14regex_automata6hybrid3dfaNtB5_4Lazy17cache_start_group
+               +0.00%  rg                     [.] _RNvMs4_NtCslCeoZNrCoNQ_5alloc7raw_vecNtB5_11RawVecInner11finish_growCsdEPMWGEiab8_7globset.llvm.15901136127909360888
+               +0.00%  rg                     [.] _RNvMs4_NtNtCs30gRKPDuRgJ_12regex_syntax3ast5parseINtB5_11NestLimiterQNtB5_6ParserE5checkB9_
+               +0.00%  rg                     [.] _RNvMs6_CsdEPMWGEiab8_7globsetNtB5_14GlobSetBuilder3add
+               +0.00%  rg                     [.] _RNvMs6_NtNtNtCsbkT307sKeeg_14regex_automata4util11determinize5stateNtB5_4Repr17match_pattern_ids.llvm.3441106024252473419
+               +0.00%  rg                     [.] _RNvMs7_NtNtCsbkT307sKeeg_14regex_automata6hybrid3dfaNtB5_7Builder9configure
+               +0.00%  rg                     [.] _RNvMs8_NtNtCsbkT307sKeeg_14regex_automata3dfa5denseINtB5_3DFAINtNtCslCeoZNrCoNQ_5alloc3vec3VecmEE11swap_states
+               +0.00%  rg                     [.] _RNvMsb_NtCs30gRKPDuRgJ_12regex_syntax3astNtB5_6Concat8into_ast
+               +0.00%  rg                     [.] _RNvMsj_NtNtCsbkT307sKeeg_14regex_automata4meta5regexNtB5_7Builder6syntax
+               +0.00%  rg                     [.] _RNvMsk_NtCs30gRKPDuRgJ_12regex_syntax3astNtB5_13ClassSetUnion4push
+               +0.00%  rg                     [.] _RNvMsn_NtCslCeoZNrCoNQ_5alloc4syncINtB5_3ArcINtNtNtCsbkT307sKeeg_14regex_automata4util4pool4PoolNtNtBL_6search10PatternSetINtNtB7_5boxed3BoxDINtNtNtCs1PSvWdNe04r_4core3ops8function2FnuEp6OutputB1w_NtNtB2m_6marker4SendNtNtNtB2m_5panic11unwind_safe13RefUnwindSafeNtB3v_10UnwindSafeNtB3b_4SyncEL_EEE9drop_slowCsdEPMWGEiab8_7globset
+               +0.00%  rg                     [.] _RNvMsn_NtNtCsbkT307sKeeg_14regex_automata3dfa5denseINtB5_11MatchStatesINtNtCslCeoZNrCoNQ_5alloc3vec3VecmEE14match_state_idB9_
+               +0.00%  rg                     [.] _RNvMsz_NtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3mapINtB5_8IntoIterNtNtNtCsbkT307sKeeg_14regex_automata4util10primitives7StateIDINtNtBb_3vec3VecNtB19_9PatternIDEE10dying_nextB1d_.llvm.18099163573084396210
+               +0.00%  rg                     [.] _RNvMsz_NtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3mapINtB5_8IntoIterNtNtNtCsbkT307sKeeg_14regex_automata4util10primitives7StateIDNtNtB7_7set_val9SetValZSTE10dying_nextB1d_.llvm.18099163573084396210
+               +0.00%  rg                     [.] _RNvNtNtCsbkT307sKeeg_14regex_automata4util11determinize25set_lookbehind_from_start
+               +0.00%  rg                     [.] _RNvXNtCs1aJBWWijaTV_9same_file4unixNtB2_6HandleNtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4drop
+               +0.00%  rg                     [.] _RNvXs0_NtNtNtCs1PSvWdNe04r_4core4iter8adapters3mapINtB5_3MapINtNtNtBb_5slice4iter4IterRNtNtCs30gRKPDuRgJ_12regex_syntax3hir3HirENCINvMs1_NtNtNtCsbkT307sKeeg_14regex_automata3nfa8thompson8compilerNtB2b_8Compiler7compileB1m_Es_0ENtNtNtB9_6traits8iterator8Iterator4nextB2h_
+               +0.00%  rg                     [.] _RNvXs1_NtCsUtkLboRuH6_10grep_regex7matcherNtB5_12RegexMatcherNtCseOeUynozxkR_12grep_matcher7Matcher7find_at
+               +0.00%  rg                     [.] _RNvXs1r_NtNtCshVIvWvfZS7R_2rg5flags4defsNtB6_5StatsNtB8_4Flag9name_long
+               +0.00%  rg                     [.] _RNvXs3_NtNtCs1PSvWdNe04r_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCsjEKy5Exz6Zd_6ignore.llvm.18139355490353521204
+               +0.00%  rg                     [.] _RNvXsg_NtCscgl8EBlkIYp_9hashbrown3rawINtB5_8RawTableTINtNtCslCeoZNrCoNQ_5alloc3vec3VechEIBQ_jEEENtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4dropCsdEPMWGEiab8_7globset
+               +0.00%  rg                     [.] __aarch64_cas8_acq
+               +0.00%  rg                     [.] __aarch64_cas8_acq_rel
+               +0.00%  rg                     [.] __aarch64_cas8_acq_rel.cold.0
+               +0.00%  rg                     [.] core::str::count::char_count_general_case
+               +0.00%  rg                     [.] dirfd@plt
+               +0.00%  rg                     [.] memcmp@plt
+               +0.00%  rg                     [.] std::env::args_os
+               +0.00%  rg                     [.] std::sys::fs::unix::canonicalize
+     0.00%     +0.00%  libc.so.6              [.] __memcpy_chk
+     0.00%     +0.00%  libc.so.6              [.] __strdup
+     0.00%     +0.00%  rg                     [.] <std::fs::File as std::io::Read>::read_buf
+     0.00%     +0.00%  rg                     [.] _RNvMs2_NtNtCs30gRKPDuRgJ_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE4bumpB9_
+     0.00%     +0.00%  rg                     [.] _RNvXs1_NtNtCslCeoZNrCoNQ_5alloc3vec6spliceINtB5_6SpliceINtNtNtNtCs1PSvWdNe04r_4core4iter7sources4once4OnceNtNtCs30gRKPDuRgJ_12regex_syntax3hir15ClassBytesRangeEENtNtNtB10_3ops4drop4Drop4dropB1K_
+     0.00%     +0.00%  rg                     [.] _RNvXsk_NtNtCsbkT307sKeeg_14regex_automata3dfa5denseNtB5_14StartStateIterNtNtNtNtCs1PSvWdNe04r_4core4iter6traits8iterator8Iterator4next
+     0.00%     +0.00%  rg                     [.] _ZN4core3fmt3num3imp23_$LT$impl$u20$usize$GT$10_fmt_inner17h6986d996d76ce06bE.llvm.5105741160889812831
+     0.00%     +0.00%  rg                     [.] closedir@plt
+     0.00%     +0.00%  rg                     [.] core::str::pattern::StrSearcher::new
+     0.00%     +0.00%  rg                     [.] <core::str::lossy::Utf8Chunks as core::iter::traits::iterator::Iterator>::next
+     0.00%     +0.00%  rg                     [.] _RINvNvMs2_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECsdEPMWGEiab8_7globset
+     0.00%     +0.00%  rg                     [.] _RNvMs3_NtNtCsbkT307sKeeg_14regex_automata6hybrid3dfaNtB5_4Lazy10init_cache
+     0.00%     +0.00%  rg                     [.] _RNvNtCsdEPMWGEiab8_7globset4glob23char_to_escaped_literal
+     0.00%     +0.00%  rg                     [.] _RNvXsq_NtCsiJQpryS4dMO_3std2ioINtB5_5LinesINtNtNtB5_8buffered9bufreader9BufReaderNtNtB7_2fs4FileEENtNtNtNtCs1PSvWdNe04r_4core4iter6traits8iterator8Iterator4nextCsjEKy5Exz6Zd_6ignore
+     0.00%     +0.00%  rg                     [.] _RINvYNtNtNtCsiJQpryS4dMO_3std4hash6random11RandomStateNtNtCs1PSvWdNe04r_4core4hash11BuildHasher8hash_oneRNtNtNtNtCsbkT307sKeeg_14regex_automata4util11determinize5state5StateEB1N_
+     0.00%     +0.00%  rg                     [.] _RNvCs3fKa0KJX3cO_7___rustc14___rust_realloc
+     0.00%     +0.00%  rg                     [.] _RINvNtCsiJQpryS4dMO_3std2io16append_to_stringNCNvYINtNtNtB2_8buffered9bufreader9BufReaderNtNtB4_2fs4FileENtB2_7BufRead9read_line0ECsjEKy5Exz6Zd_6ignore
+     0.00%     +0.00%  rg                     [.] _RNvMs1_NtNtNtCsbkT307sKeeg_14regex_automata3nfa8thompson8compilerNtB5_8Compiler1c
+     0.00%     +0.00%  rg                     [.] realloc@plt
+     0.01%     +0.00%  rg                     [.] _RNvMNtCscgl8EBlkIYp_9hashbrown11rustc_entryINtNtB4_3map7HashMapINtNtCslCeoZNrCoNQ_5alloc3vec3VechEIB10_jEINtNtCs1PSvWdNe04r_4core4hash18BuildHasherDefaultNtNtCsdEPMWGEiab8_7globset3fnv6HasherEE11rustc_entryB2w_
+     0.01%     +0.00%  rg                     [.] _RNvMNtCsdEPMWGEiab8_7globset4globNtB2_13MatchStrategy3new
+     0.01%     +0.00%  rg                     [.] _RNvMs0_NtNtNtCsbkT307sKeeg_14regex_automata3nfa8thompson3nfaNtB5_5Inner3add
+     0.02%     +0.00%  rg                     [.] _RNvXs2_NtNtCsbkT307sKeeg_14regex_automata4meta8strategyNtB5_4CoreNtB5_8Strategy8is_match
+     0.08%     +0.00%  libc.so.6              [.] clock_gettime
+     0.02%     -0.00%  rg                     [.] malloc@plt
+     0.02%     -0.00%  rg                     [.] _RNvMs1_NtCskpn9bfgcM4K_12grep_printer4utilNtB5_11PrinterPath14with_separator
+     0.01%     -0.00%  rg                     [.] _RNvMs_NtCsjEKy5Exz6Zd_6ignore3dirNtB4_6Ignore6parent
+     0.01%     -0.00%  rg                     [.] _RNvMNtCskpn9bfgcM4K_12grep_printer5statsNtB2_5Stats11add_elapsed
+     0.07%     -0.00%  rg                     [.] <std::fs::File as std::io::Read>::read
+     0.01%     -0.00%  rg                     [.] _RINvMs6_NtCscgl8EBlkIYp_9hashbrown3rawINtB6_8RawTableTINtNtCslCeoZNrCoNQ_5alloc3vec3VechEIBR_jEEE14reserve_rehashNCINvNtB8_3map11make_hasherBQ_B1p_INtNtCs1PSvWdNe04r_4core4hash18BuildHasherDefaultNtNtCsdEPMWGEiab8_7globset3fnv6HasherEE0EB3c_
+     0.00%     -0.00%  rg                     [.] _RINvNtNtCs30gRKPDuRgJ_12regex_syntax3ast7visitor5visitNtNtNtB6_3hir9translate11TranslatorIEB6_
+     0.00%     -0.00%  rg                     [.] __errno_location@plt
+     0.00%     -0.00%  rg                     [.] _RNvNtNtCsbkT307sKeeg_14regex_automata4meta8strategy3new
+     0.00%     -0.00%  rg                     [.] alloc::fmt::format::format_inner
+     0.00%     -0.00%  rg                     [.] std::fs::DirEntry::path
+     0.00%     -0.00%  dash                   [.] 0x000000000000c10c
+     0.00%     -0.00%  rg                     [.] _RNvMs_NtNtNtCsbkT307sKeeg_14regex_automata3nfa8thompson7builderNtB4_7Builder5patch
+     0.00%     -0.00%  libc.so.6              [.] __sbrk
+     0.00%     -0.00%  rg                     [.] _RINvMs0_NtNtNtCsbkT307sKeeg_14regex_automata3nfa8thompson8compilerNtB6_8Compiler19build_many_from_hirRNtNtCs30gRKPDuRgJ_12regex_syntax3hir3HirEBc_
+     0.00%     -0.00%  rg                     [.] _RINvMs1_NtNtNtCsbkT307sKeeg_14regex_automata3nfa8thompson8compilerNtB6_8Compiler10c_alt_iterINtNtNtNtCs1PSvWdNe04r_4core4iter8adapters3map3MapINtNtNtB1B_5slice4iter4IterNtNtCs30gRKPDuRgJ_12regex_syntax3hir3HirENCNvB2_11c_alt_slices_0EEBc_
+     0.00%     -0.00%  rg                     [.] _RINvMsj_NtCslCeoZNrCoNQ_5alloc3vecINtB6_3VecNtNtCs30gRKPDuRgJ_12regex_syntax3ast3AstE14extend_trustedINtNtB6_5drain5DrainBG_EEBK_
+     0.00%     -0.00%  rg                     [.] _RINvMsj_NtNtCsbkT307sKeeg_14regex_automata4meta5regexNtB6_7Builder10build_manyNtNtCslCeoZNrCoNQ_5alloc6string6StringECsdEPMWGEiab8_7globset
+     0.00%     -0.00%  rg                     [.] _RNvMs1_NtNtNtCsbkT307sKeeg_14regex_automata3nfa8thompson8compilerNtB5_8Compiler5c_cap
+     0.00%     -0.00%  rg                     [.] _RNvMs1_NtNtNtCsbkT307sKeeg_14regex_automata4util4pool5innerINtB5_4PoolNtNtNtBb_4meta5regex5CacheINtNtCslCeoZNrCoNQ_5alloc5boxed3BoxDINtNtNtCs1PSvWdNe04r_4core3ops8function2FnuEp6OutputB16_NtNtB2d_6marker4SendNtNtNtB2d_5panic11unwind_safe13RefUnwindSafeNtB3m_10UnwindSafeNtB32_4SyncEL_EE13with_capacityBb_
+     0.00%     -0.00%  rg                     [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecINtNtCs1PSvWdNe04r_4core6option6OptionINtNtNtBR_3num7nonzero7NonZerojEEE8grow_oneCs30gRKPDuRgJ_12regex_syntax
+     0.00%     -0.00%  rg                     [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecTjNtNtB7_6string6StringEE8grow_oneCsdEPMWGEiab8_7globset
+     0.00%     -0.00%  rg                     [.] _RNvMs3_NtNtCs30gRKPDuRgJ_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE15parse_set_classB9_
+     0.00%     -0.00%  rg                     [.] _RNvMs4_NtNtCsbkT307sKeeg_14regex_automata4meta5regexNtB5_9RegexInfo3new
+     0.00%     -0.00%  rg                     [.] _RNvMs_NtNtCsbkT307sKeeg_14regex_automata3dfa11determinizeNtB4_6Runner13add_one_start
+     0.00%     -0.00%  rg                     [.] _RNvMs_NtNtNtCsbkT307sKeeg_14regex_automata3nfa8thompson7builderNtB4_7Builder17add_capture_start
+     0.00%     -0.00%  rg                     [.] _RNvXs2_NtNtCs30gRKPDuRgJ_12regex_syntax3hir9translateNtB5_11TranslatorINtNtNtB9_3ast7visitor7Visitor25visit_class_set_item_post
+     0.00%     -0.00%  rg                     [.] _RNvXs6_NtCskpn9bfgcM4K_12grep_printer7summaryINtB5_11SummarySinkRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherNtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamENtNtCs4Ux9Zvhdjnp_13grep_searcher4sink4Sink7matchedCshVIvWvfZS7R_2rg
+     0.00%     -0.00%  rg                     [.] _RNvXs_NtCs4Ux9Zvhdjnp_13grep_searcher5linesNtB4_8LineIterNtNtNtNtCs1PSvWdNe04r_4core4iter6traits8iterator8Iterator4next
+     0.00%     -0.00%  rg                     [.] realpath@plt
+     0.28%             rg                     [.] _RNvXs0_NtNtNtCs1PSvWdNe04r_4core4iter8adapters10filter_mapINtB5_9FilterMapNtNtCsjEKy5Exz6Zd_6ignore4walk4WalkNCNvCshVIvWvfZS7R_2rg6search0ENtNtNtB9_6traits8iterator8Iterator4nextB1N_.llvm.14120389953600737884
+     0.02%             rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeINtNtCslCeoZNrCoNQ_5alloc3vec3VecNtNtCsdEPMWGEiab8_7globset4glob5TokenEECsjEKy5Exz6Zd_6ignore.llvm.15774156426326951790
+     0.01%             rg                     [.] _RNvXs3_NtNtCs1PSvWdNe04r_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCsbkT307sKeeg_14regex_automata
+     0.01%             rg                     [.] _RNvMs4_NtCslCeoZNrCoNQ_5alloc7raw_vecNtB5_11RawVecInner11finish_growCsdEPMWGEiab8_7globset.llvm.2032758778485862753
+     0.01%             rg                     [.] _RNvMs3_NtNtCs30gRKPDuRgJ_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE19parse_with_commentsB9_
+     0.00%             rg                     [.] _RNvMs5_NtCskpn9bfgcM4K_12grep_printer7summaryINtB5_11SummarySinkRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherNtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamE16write_path_fieldCshVIvWvfZS7R_2rg.llvm.17513277561275106074
+     0.00%             rg                     [.] _RNvMs6_NtCs4Ux9Zvhdjnp_13grep_searcher8searcherNtB5_8Searcher20set_binary_detection
+     0.00%             rg                     [.] _RINvMs6_NtCscgl8EBlkIYp_9hashbrown3rawINtB6_8RawTableTNtNtCslCeoZNrCoNQ_5alloc6string6StringNtNtCsjEKy5Exz6Zd_6ignore5types11FileTypeDefEE14reserve_rehashNCINvNtB8_3map11make_hasherBQ_B1s_NtNtNtCsiJQpryS4dMO_3std4hash6random11RandomStateE0EB1w_
+     0.00%             rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeINtNtB4_4cell7RefCellNtNtNtNtCsbkT307sKeeg_14regex_automata3nfa8thompson8compiler9Utf8StateEEB19_
+     0.00%             rg                     [.] _RINvNtCskpn9bfgcM4K_12grep_printer4util23find_iter_at_in_contextRRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherNCNvXs6_NtB4_7summaryINtB20_11SummarySinkB11_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamENtNtCs4Ux9Zvhdjnp_13grep_searcher4sink4Sink7matched0ECshVIvWvfZS7R_2rg
+     0.00%             rg                     [.] _RINvNvMs2_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs30gRKPDuRgJ_12regex_syntax
+     0.00%             rg                     [.] _RNvMs3_NtCs30gRKPDuRgJ_12regex_syntax3hirNtB5_3Hir6concat
+     0.00%             rg                     [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecINtNtB7_3vec3VecINtNtCs1PSvWdNe04r_4core6option6OptionINtNtB7_4sync3ArceEEEE8grow_oneCsbkT307sKeeg_14regex_automata
+     0.00%             rg                     [.] _RNvMs4_NtCslCeoZNrCoNQ_5alloc7raw_vecNtB5_11RawVecInner11finish_growCs30gRKPDuRgJ_12regex_syntax.llvm.16468815837730877786
+     0.00%             rg                     [.] _RNvMs4_NtCslCeoZNrCoNQ_5alloc7raw_vecNtB5_11RawVecInner11finish_growCsbkT307sKeeg_14regex_automata.llvm.18370515104705656788
+     0.00%             rg                     [.] _RNvYINtNtCskpn9bfgcM4K_12grep_printer7counter13CounterWriterNtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamENtNtCsiJQpryS4dMO_3std2io5Write9write_allCshVIvWvfZS7R_2rg
+     0.00%             rg                     [.] _RINvMsn_NtCs30gRKPDuRgJ_12regex_syntax3hirNtB6_10Properties5unionRINtNtCslCeoZNrCoNQ_5alloc3vec3VecBE_ERBE_ECsbkT307sKeeg_14regex_automata
+     0.00%             rg                     [.] _RNvMs0_NtNtNtCsbkT307sKeeg_14regex_automata3nfa8thompson3nfaNtB5_5Inner5remap
+     0.00%             rg                     [.] _RNvMs6_NtNtNtCsbkT307sKeeg_14regex_automata4util11determinize5stateNtB5_4Repr17match_pattern_ids.llvm.11371353343477090311
+     0.00%             rg                     [.] _RNvMs7_NtNtCsbkT307sKeeg_14regex_automata4meta8wrappersNtB5_6Hybrid3new
+     0.00%             rg                     [.] _RNvMs_NtNtCsbkT307sKeeg_14regex_automata3dfa11determinizeNtB4_6Runner15add_start_group
+     0.00%             rg                     [.] _RNvMs_NtNtNtCsbkT307sKeeg_14regex_automata3nfa8thompson7builderNtB4_7Builder3add.llvm.15054313348326410997
+     0.00%             rg                     [.] _RNvXs0_NtNtCsbkT307sKeeg_14regex_automata4meta8strategyINtB5_3PreNtNtNtNtB9_4util9prefilter6memmem6MemmemENtB5_8Strategy6searchB9_
+     0.00%             rg                     [.] _RNvXs3_NtNtCs1PSvWdNe04r_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCshVIvWvfZS7R_2rg.llvm.14120389953600737884
+     0.00%             rg                     [.] _RNvXso_NtCslCeoZNrCoNQ_5alloc3vecINtB5_3VecIBw_INtNtCs1PSvWdNe04r_4core6option6OptionINtNtB7_4sync3ArceEEEENtNtNtBO_3ops4drop4Drop4dropCsbkT307sKeeg_14regex_automata
+     0.00%             rg                     [.] core::fmt::Formatter::pad
+     0.00%             rg                     [.] opendir@plt
+     0.00%             rg                     [.] statx@plt
+     0.00%             libc.so.6              [.] __dup2
+     0.00%             libc.so.6              [.] __libc_start_main
+     0.00%             libc.so.6              [.] closedir
+     0.00%             libc.so.6              [.] getenv
+     0.00%             libc.so.6              [.] getline
+     0.00%             libc.so.6              [.] pthread_mutex_lock
+     0.00%             rg                     [.] <alloc::string::String as core::fmt::Write>::write_str
+     0.00%             rg                     [.] _RINvMNtNtCs1PSvWdNe04r_4core4cell4onceINtB3_8OnceCellINtNtB7_6option6OptionNtNtCskpn9bfgcM4K_12grep_printer9hyperlink13HyperlinkPathEE8try_initNCINvB2_11get_or_initNCNvMs1_NtB1f_4utilNtB2K_11PrinterPath12as_hyperlink0E0zEB1f_.llvm.10260808234245619919
+     0.00%             rg                     [.] _RINvMs1_NtCscgl8EBlkIYp_9hashbrown3mapINtB6_7HashMapINtNtCslCeoZNrCoNQ_5alloc3vec3VechEIBP_TjNtNtNtCsbkT307sKeeg_14regex_automata4meta5regex5RegexEEINtNtCs1PSvWdNe04r_4core4hash18BuildHasherDefaultNtNtCsdEPMWGEiab8_7globset3fnv6HasherEE7get_mutBO_EB3d_
+     0.00%             rg                     [.] _RINvMs5_NtNtCsbkT307sKeeg_14regex_automata4util8capturesNtB6_9GroupInfo3newINtNtNtNtCs1PSvWdNe04r_4core4iter8adapters3map3MapINtNtNtB1k_5slice4iter4IterINtNtCslCeoZNrCoNQ_5alloc3vec3VecINtNtB1k_6option6OptionINtNtB2v_4sync3ArceEEEENCNvMs0_NtNtNtBa_3nfa8thompson3nfaNtB3P_5Inner12set_captures0EIB1c_IB20_B2X_ENCNCB3J_00ERB3k_EBa_
+     0.00%             rg                     [.] _RINvMsN_NtNtNtCslCeoZNrCoNQ_5alloc11collections5btree4nodeINtB6_6HandleINtB6_7NodeRefNtNtB6_6marker3MutNtNtNtCsbkT307sKeeg_14regex_automata4util10primitives7StateIDNtNtNtB1J_3dfa5accel5AccelNtB1n_4LeafENtB1n_4EdgeE16insert_recursingNtNtBc_5alloc6GlobalNCNvMs6_NtNtB8_3map5entryINtB4a_11VacantEntryB1D_B2C_E12insert_entry0EB1J_
+     0.00%             rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeINtNtB4_4cell7RefCellNtNtNtNtCsbkT307sKeeg_14regex_automata3nfa8thompson10range_trie9RangeTrieEEB19_
+     0.00%             rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeINtNtNtCsbkT307sKeeg_14regex_automata3dfa5dense3DFAINtNtCslCeoZNrCoNQ_5alloc3vec3VecmEEEBN_
+     0.00%             rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeINtNtNtCsbkT307sKeeg_14regex_automata4util4pool4PoolNtNtNtBN_4meta5regex5CacheINtNtCslCeoZNrCoNQ_5alloc5boxed3BoxDINtNtNtB4_3ops8function2FnuEp6OutputB1w_NtNtB4_6marker4SendNtNtNtB4_5panic11unwind_safe13RefUnwindSafeNtB3v_10UnwindSafeNtB3c_4SyncEL_EEECsjEKy5Exz6Zd_6ignore.llvm.15774156426326951790
+     0.00%             rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNCINvMsj_NtNtCsbkT307sKeeg_14regex_automata4meta5regexNtBP_7Builder19build_many_from_hirNtNtCs30gRKPDuRgJ_12regex_syntax3hir3HirEs_0ECsdEPMWGEiab8_7globset
+     0.00%             rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtCs30gRKPDuRgJ_12regex_syntax3ast3AstEBK_.llvm.6481068298470906911
+     0.00%             rg                     [.] _RINvNtCs1PSvWdNe04r_4core3ptr13drop_in_placeNtNtCsdEPMWGEiab8_7globset4glob6ParserEBK_
+     0.00%             rg                     [.] _RINvNtNtNtNtCs1PSvWdNe04r_4core5slice4sort6shared9smallsort12sort4_stableNtNtCslCeoZNrCoNQ_5alloc6string6StringNvYB19_NtNtBa_3cmp10PartialOrd2ltECsjEKy5Exz6Zd_6ignore
+     0.00%             rg                     [.] _RINvNtNtNtNtCs1PSvWdNe04r_4core5slice4sort6stable9quicksort9quicksortNtNtCslCeoZNrCoNQ_5alloc6string6StringNvYB15_NtNtBa_3cmp10PartialOrd2ltECsjEKy5Exz6Zd_6ignore
+     0.00%             rg                     [.] _RNvMNtCsUtkLboRuH6_10grep_regex7literalNtB2_13InnerLiterals3new
+     0.00%             rg                     [.] _RNvMs0_NtNtNtCsbkT307sKeeg_14regex_automata4util11determinize5stateNtB5_5State4dead
+     0.00%             rg                     [.] _RNvMs1_NtCsjEKy5Exz6Zd_6ignore5typesNtB5_5Types5empty
+     0.00%             rg                     [.] _RNvMs1_NtNtNtCsbkT307sKeeg_14regex_automata4util4pool5innerINtB5_4PoolNtNtB9_6search10PatternSetINtNtCslCeoZNrCoNQ_5alloc5boxed3BoxDINtNtNtCs1PSvWdNe04r_4core3ops8function2FnuEp6OutputB16_NtNtB2d_6marker4SendNtNtNtB2d_5panic11unwind_safe13RefUnwindSafeNtB3m_10UnwindSafeNtB32_4SyncEL_EE13with_capacityCsdEPMWGEiab8_7globset
+     0.00%             rg                     [.] _RNvMs1_NtNtNtCsbkT307sKeeg_14regex_automata4util4pool5innerINtB5_4PoolNtNtNtBb_4meta5regex5CacheINtNtCslCeoZNrCoNQ_5alloc5boxed3BoxDINtNtNtCs1PSvWdNe04r_4core3ops8function2FnuEp6OutputB16_NtNtB2d_6marker4SendNtNtNtB2d_5panic11unwind_safe13RefUnwindSafeNtB3m_10UnwindSafeNtB32_4SyncEL_EE13with_capacityCsdEPMWGEiab8_7globset
+     0.00%             rg                     [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecNtNtCs30gRKPDuRgJ_12regex_syntax3ast9FlagsItemE8grow_oneBQ_
+     0.00%             rg                     [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecNtNtCsjEKy5Exz6Zd_6ignore9gitignore4GlobE8grow_oneBQ_
+     0.00%             rg                     [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecNtNtNtCs3FSuFl1xVst_12aho_corasick4util10primitives10SmallIndexE8grow_oneCsbkT307sKeeg_14regex_automata
+     0.00%             rg                     [.] _RNvMs3_NtCslCeoZNrCoNQ_5alloc7raw_vecINtB5_6RawVecNtNtNtNtCsbkT307sKeeg_14regex_automata3nfa8thompson7builder5StateE8grow_oneBU_
+     0.00%             rg                     [.] _RNvMs3_NtNtCs30gRKPDuRgJ_12regex_syntax3ast5parseINtB5_7ParserIQNtB5_6ParserE20parse_set_class_openB9_
+     0.00%             rg                     [.] _RNvMs3_NtNtCs30gRKPDuRgJ_12regex_syntax3hir9translateNtB5_11TranslatorI18class_literal_byte
+     0.00%             rg                     [.] _RNvMs4_NtCslCeoZNrCoNQ_5alloc7raw_vecNtB5_11RawVecInner11finish_growCs3FSuFl1xVst_12aho_corasick.llvm.16721835408193427301
+     0.00%             rg                     [.] _RNvMs4_NtCslCeoZNrCoNQ_5alloc7raw_vecNtB5_11RawVecInner11finish_growCsjEKy5Exz6Zd_6ignore.llvm.14968478703198738953
+     0.00%             rg                     [.] _RNvMs5_NtCskpn9bfgcM4K_12grep_printer7summaryINtB5_11SummarySinkRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherNtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamE10write_pathCshVIvWvfZS7R_2rg.llvm.17513277561275106074
+     0.00%             rg                     [.] _RNvMs6_NtNtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3map5entryINtB5_11VacantEntryNtNtNtCsbkT307sKeeg_14regex_automata4util10primitives7StateIDINtNtBd_3vec3VecNtB1l_9PatternIDEE12insert_entryB1p_
+     0.00%             rg                     [.] _RNvMs6_NtNtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3map5entryINtB5_11VacantEntryNtNtNtCsbkT307sKeeg_14regex_automata4util10primitives7StateIDNtNtNtB1p_3dfa5accel5AccelE12insert_entryB1p_
+     0.00%             rg                     [.] _RNvMs9_NtNtCs30gRKPDuRgJ_12regex_syntax3hir7literalNtB5_14PreferenceTrie8minimize
+     0.00%             rg                     [.] _RNvMs_NtCsjEKy5Exz6Zd_6ignore3dirNtB4_6Ignore14add_child_path
+     0.00%             rg                     [.] _RNvMsg_CsdEPMWGEiab8_7globsetNtB5_20MultiStrategyBuilder9regex_set
+     0.00%             rg                     [.] _RNvMsh_CsdEPMWGEiab8_7globsetNtB5_32RequiredExtensionStrategyBuilder5build
+     0.00%             rg                     [.] _RNvMsn_NtCslCeoZNrCoNQ_5alloc4syncINtB5_3ArcDNtNtNtCsbkT307sKeeg_14regex_automata4meta8strategy8StrategyEL_E9drop_slowBN_
+     0.00%             rg                     [.] _RNvMsn_NtCslCeoZNrCoNQ_5alloc4syncINtB5_3ArcNtNtNtCsbkT307sKeeg_14regex_automata4meta5regex6RegexIE9drop_slowBM_
+     0.00%             rg                     [.] _RNvMsn_NtCslCeoZNrCoNQ_5alloc4syncINtB5_3ArcNtNtNtNtCsbkT307sKeeg_14regex_automata3nfa8thompson3nfa5InnerE9drop_slowBO_
+     0.00%             rg                     [.] _RNvMsn_NtNtCsbkT307sKeeg_14regex_automata3dfa5denseINtB5_11MatchStatesINtNtCslCeoZNrCoNQ_5alloc3vec3VecmEE6to_mapB9_
+     0.00%             rg                     [.] _RNvMso_NtCs30gRKPDuRgJ_12regex_syntax3hirNtB5_10Properties10repetition
+     0.00%             rg                     [.] _RNvMsz_NtNtNtCslCeoZNrCoNQ_5alloc11collections5btree3mapINtB5_8IntoIterNtNtNtCsbkT307sKeeg_14regex_automata4util10primitives7StateIDINtNtBb_3vec3VecNtB19_9PatternIDEE10dying_nextB1d_.llvm.4747937491158484864
+     0.00%             rg                     [.] _RNvXNtCskpn9bfgcM4K_12grep_printer7summaryNtB2_6ConfigNtNtCs1PSvWdNe04r_4core7default7Default7default
+     0.00%             rg                     [.] _RNvXs1E_NtNtCshVIvWvfZS7R_2rg5flags4defsNtB6_7VimgrepNtB8_4Flag11doc_choices
+     0.00%             rg                     [.] _RNvXs3_NtNtCs1PSvWdNe04r_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCsjEKy5Exz6Zd_6ignore
+     0.00%             rg                     [.] _RNvXs5_NtNtCslCeoZNrCoNQ_5alloc3vec5drainINtB5_5DrainNtNtCs30gRKPDuRgJ_12regex_syntax3hir3HirENtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4dropBT_
+     0.00%             rg                     [.] _RNvXsg_NtCscgl8EBlkIYp_9hashbrown3rawINtB5_8RawTableTNtNtCslCeoZNrCoNQ_5alloc6string6StringNtNtCsjEKy5Exz6Zd_6ignore5types11FileTypeDefEENtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4dropCshVIvWvfZS7R_2rg
+     0.00%             rg                     [.] _RNvXsg_NtCscgl8EBlkIYp_9hashbrown3rawINtB5_8RawTableTNtNtNtNtCsbkT307sKeeg_14regex_automata4util11determinize5state5StateNtNtNtBX_6hybrid2id11LazyStateIDEENtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4dropCsjEKy5Exz6Zd_6ignore
+     0.00%             rg                     [.] _RNvXsp_NtCs30gRKPDuRgJ_12regex_syntax3astNtB5_3AstNtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4drop
+     0.00%             rg                     [.] _RNvXsq_NtCs30gRKPDuRgJ_12regex_syntax3astNtB5_8ClassSetNtNtNtCs1PSvWdNe04r_4core3ops4drop4Drop4drop
+     0.00%             rg                     [.] main
+     0.00%             rg                     [.] std::io::buffered::bufwriter::BufWriter<W>::flush_buf

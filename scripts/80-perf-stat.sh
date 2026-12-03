@@ -11,6 +11,7 @@
 # Output: results/raw-perf/perf-stat-<app>-<scenario>-<variant>.csv
 # (tokei files predate the scenario-name suffix: perf-stat-tokei-<variant>.csv)
 # RUNS=N overrides run count. Skip-existing per CSV file.
+# VARIANTS="baseline pgo ..." overrides the variant list (default: all six).
 set -euo pipefail
 . "$(dirname "$0")/env.sh"
 . "$(dirname "$0")/scenarios.sh"
@@ -20,7 +21,7 @@ RUNS="${RUNS:-10}"
 PERF="/usr/sbin/perf"
 IMG="${IMAGE:-rust-research-env:aarch64-v1.2}"
 OUT="$RESULTS/raw-perf"
-VARIANTS="baseline lto pgo lto-pgo bolt lto-pgo-bolt"
+VARIANTS="${VARIANTS:-baseline lto pgo lto-pgo bolt lto-pgo-bolt}"
 # A720 PMU-verified event set (phase-0 probe, 2026-12-02)
 EV="cycles,instructions,branches,branch-misses,cache-references,cache-misses,L1-dcache-load-misses,L1-icache-load-misses,dTLB-load-misses,iTLB-load-misses"
 
@@ -33,7 +34,7 @@ for SCEN in $SCENS; do
   FIELDS=$(scenario_fields "$SCEN")   # cwd|cores|command($BIN)
   CWD=$(echo "$FIELDS" | cut -d'|' -f1)
   CORES=$(echo "$FIELDS" | cut -d'|' -f2)
-  CMDT=$(echo "$FIELDS" | cut -d'|' -f3)
+  CMDT=$(echo "$FIELDS" | cut -d'|' -f3-)  # f3 to END: regex pipes must stay in CMDT
   # host cwd -> container cwd (repo mounted at /work)
   CCWD="/work${CWD#"$RSEARCH_ROOT"}"
 

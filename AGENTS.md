@@ -94,7 +94,9 @@ Numbered scripts run in order — each stage depends on the previous:
   skips the copy for instrumented passes.
 - BOLT cells inherit their input's codegen: verify every `lto-pgo-bolt` input
   carries the intended codegen (`.text` fingerprint: `.bolt.org.text` in the
-  BOLT output is the input's `.text` byte-exact) **and** runtime instruction
+  BOLT output is the input's `.text` size-exact; content-level byte-exactness
+  did not reproduce (0.29–0.63% patch clusters — see
+  results/pgo-relocs-research.md)) **and** runtime instruction
   counts (perf). On opi6, single-shot `-Cprofile-use` binds inertly in
   fat-LTO builds (cargo 1.100.1/rustc 1.94.1 aarch64); the **primer
   generate→use sequence in `build-variant.sh` fixes it** (probe B8,

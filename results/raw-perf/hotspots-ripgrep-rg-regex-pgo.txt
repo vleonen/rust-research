@@ -1,0 +1,35 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 147K of event 'cycles'
+# Event count (approx.): 14750000000
+#
+# Overhead       Samples  Command  Shared Object          Symbol                                                                                                                                                                                                                                                                                                                                                                                                   
+# ........  ............  .......  .....................  .........................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    28.66%         42267  rg       rg                     [.] _RNvXs7_NtNtNtNtCs3FSuFl1xVst_12aho_corasick6packed5teddy7builder7aarch64INtB5_8SlimNeonKj4_ENtB7_9SearcherT4find
+     8.57%         12637  rg       rg                     [.] _RINvNtNtCsbkT307sKeeg_14regex_automata3dfa6search8find_fwdRINtNtB4_5dense3DFAINtNtCslCeoZNrCoNQ_5alloc3vec3VecmEEEB6_
+     7.27%         10716  rg       rg                     [.] _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS7R_2rg
+     5.05%          7451  rg       [unknown]              [k] 0xffffae20f9455a60
+     3.03%          4462  rg       [unknown]              [k] 0xffffae20f94834e0
+     2.97%          4386  rg       rg                     [.] _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4glueINtB2_10ReadByLineRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherINtCsjHr9AQ1jvYm_14encoding_rs_io17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB2P_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkB15_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE3runCshVIvWvfZS7R_2rg
+     2.37%          3498  rg       [unknown]              [k] 0xffffae20f83b6b98
+     2.07%          3050  rg       [unknown]              [k] 0xffffae20f9455a90
+     1.70%          2505  rg       [unknown]              [k] 0xffffae20f82b7248
+     1.59%          2339  rg       [unknown]              [k] 0xffffae20f9455a44
+     1.19%          1750  rg       libc.so.6              [.] 0x00000000000828bc
+     1.13%          1671  rg       [unknown]              [k] 0xffffae20f945599c
+     1.11%          1632  rg       rg                     [.] _RNvMs3_NtNtCs3FSuFl1xVst_12aho_corasick6packed3apiNtB5_8Searcher12find_in_slow
+     1.08%          1597  rg       rg                     [.] _RNvMs_NtCsjEKy5Exz6Zd_6ignore3dirNtB4_6Ignore17matched_dir_entry
+     0.89%          1308  rg       [unknown]              [k] 0xffffae20f83b6bbc
+     0.62%           910  rg       [unknown]              [k] 0xffffae20f83a60cc
+     0.60%           891  rg       [vdso]                 [.] __kernel_clock_gettime
+     0.53%           783  rg       rg                     [.] _RNvMs4_CsdEPMWGEiab8_7globsetNtB5_7GlobSet22matches_candidate_into
+     0.52%           768  rg       [unknown]              [k] 0xffffae20f9455a70
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

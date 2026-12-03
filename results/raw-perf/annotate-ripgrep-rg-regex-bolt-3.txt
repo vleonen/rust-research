@@ -1,0 +1,721 @@
+Samples: 5K of event 'cycles', 100000 Hz, Event count (approx.): 529500000, [percent: local period]
+_RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS7R_2rg() /work/artifacts/ripgrep/bolt/rg
+Percent        
+               
+               
+             Disassembly of section .text:
+               
+             00000000008017dc <<grep_searcher::searcher::core::Core<&&grep_regex::matcher::RegexMatcher, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::match_by_line>:
+             <grep_searcher::searcher::core::Core<&&grep_regex::matcher::RegexMatcher, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream>>>::match_by_line:
+  0.02         sub   sp, sp, #0x160
+  0.02         stp   x29, x30, [sp, #256]
+  0.06         stp   x28, x27, [sp, #272]
+               stp   x26, x25, [sp, #288]
+  0.04         stp   x24, x23, [sp, #304]
+  0.02         stp   x22, x21, [sp, #320]
+  0.02         stp   x20, x19, [sp, #336]
+  0.06         add   x29, sp, #0x100
+               ldr   x23, [x0, #32]
+  0.08         mov   x19, x2  
+               mov   x22, x1  
+  0.02         mov   x21, x0  
+               mov   x0, x8   
+  0.06         ldrb  w9, [x23, #77]
+  0.17       ↓ tbnz  w9, #0, b1c
+  0.06         ldrb  w8, [x23, #82]
+               cmp   w8, #0x1 
+  0.08       → b.eq  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+  0.09         ldr   x8, [x21, #40]
+               ldrb  w10, [x23, #72]
+               ldr   x8, [x8] 
+  0.08         ldrb  w9, [x8, #84]
+  0.11         cmp   w9, #0x2 
+  0.36       → b.eq  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+  0.11         cmp   w9, w10  
+             → b.ne  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+             ↓ cbnz  w9, 7c   
+               ldrb  w9, [x8, #85]
+               ldrb  w10, [x23, #73]
+  0.02         cmp   w9, w10  
+             → b.ne  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+  0.02   7c:   ldr   x24, [x21, #64]
+               str   x0, [sp, #48]
+  0.04         cmp   x24, x19 
+             → b.hi  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+               add   x28, x22, x19
+               sub   x8, x29, #0x70
+               add   x9, x22, #0x10
+               add   x10, x22, #0x40
+               stp   x21, x9, [sp, #112]
+               add   x9, x8, #0x1
+               sub   x8, x28, #0x40
+               str   x28, [sp, #72]
+  0.02         stp   x8, x10, [sp, #96]
+               sub   x8, x28, #0x10
+  0.02         stp   x9, x8, [sp, #56]
+               sub   x9, x22, #0x20
+               add   x8, x22, #0x20
+               stp   x9, x8, [sp, #32]
+  0.02   c4:   cmp   x19, x24 
+             ↓ b.eq  4d8      
+               ldrb  w8, [x23, #82]
+               cmp   w8, #0x1 
+             → b.eq  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+               ldrb  w8, [x23, #76]
+  0.02       ↓ tbnz  w8, #0, b18
+  0.02         cmp   x24, x19 
+  0.02       → b.hi  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+               ldr   x8, [x21, #104]
+               ldr   x20, [x21, #40]
+               str   x8, [sp, #80]
+             ↓ b     1cc      
+  0.64   f8:   rbit  x10, x10 
+               clz   x10, x10 
+  0.47         add   x11, x9, x10, lsr #2
+             ↓ b     118      
+  0.04  108:   rbit  x11, x11 
+               clz   x11, x11 
+  0.47         add   x10, x10, x11, lsr #2
+               sub   x11, x10, #0x10
+  1.96  118:   sub   x9, x11, x9
+  0.09         add   x9, x1, x9
+  0.17         add   x27, x9, #0x1
+  0.32  124:   subs  x21, x27, x25
+             → b.cc  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+  9.61         cmp   x27, x19 
+             → b.hi  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+  0.23         cmp   w8, #0x0 
+  0.02         mov   w9, #0x1                        // #1
+  0.09         ldrb  w10, [x23, #73]
+  0.02         cinc  x24, x9, ne     // ne = any
+  0.06         add   x26, x22, x25
+               subs  x9, x21, x24
+  0.15         sturb w10, [x29, #-111]
+  0.21         csel  x9, xzr, x9, cc // cc = lo, ul, last
+  0.02         sub   x11, x21, x9
+  0.26         cmp   x11, x24 
+             ↓ b.ne  18c      
+  3.19         cmp   w8, #0x0 
+  0.09         ldr   x8, [sp, #56]
+               adrp  x10, anon.3cb69ce404f39ed13578cb6e850d825b.46.llvm.14612877832012169313+0x71
+  0.32         add   x10, x10, #0xe9
+  0.11         add   x0, x26, x9
+  0.02         mov   x2, x24  
+  0.25         csel  x1, x10, x8, ne // ne = any
+  0.04       → bl    bcmp@plt 
+  0.21         cmp   w0, #0x0 
+  0.21         csel  x8, x24, xzr, eq        // eq = none
+               sub   x21, x21, x8
+  0.11  18c:   ldr   x8, [x20]
+  0.15         sub   x0, x29, #0x20
+  0.09         sub   x3, x29, #0x70
+  0.15         ldp   x1, x2, [x8, #48]
+  0.36         stur  wzr, [x29, #-112]
+  0.11         stp   x26, x21, [x29, #-104]
+  0.23         stp   xzr, x21, [x29, #-88]
+  0.15         sturb wzr, [x29, #-72]
+  0.21       → bl    <regex_automata::meta::regex::Regex
+  0.19         ldur  w8, [x29, #-32]
+  1.68         ldr   x21, [sp, #112]
+               mov   x26, x27 
+  0.26       ↓ tbnz  w8, #0, 588
+  0.49  1c0:   cmp   x27, x19 
+  0.28         mov   x24, x27 
+  0.08       → b.hi  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+  0.15  1cc:   subs  x8, x19, x24
+             ↓ b.eq  4d8      
+  0.23         ldr   w9, [x23, #16]
+  0.06         cmp   w9, #0x1 
+  0.15       → b.eq  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+  0.13         ldr   x9, [x20]
+  0.15         add   x10, x22, x24
+  0.19         ldr   x1, [x9, #32]
+  1.34       ↓ cbz   x1, 4b0  
+  0.74         sturb wzr, [x29, #-72]
+  0.15         sub   x0, x29, #0x20
+  0.02         sub   x3, x29, #0x70
+  0.17         ldr   x2, [x9, #40]
+  0.45         stp   x10, x8, [x29, #-104]
+  0.19         stp   xzr, x8, [x29, #-88]
+  0.68         stur  wzr, [x29, #-112]
+  0.40       → bl    <regex_automata::meta::regex::Regex
+  0.21         ldur  x8, [x29, #-32]
+  0.40       ↓ cbz   x8, 4d8  
+  0.45         ldrb  w8, [x23, #72]
+  0.13       ↓ tbnz  w8, #0, b14
+  0.15         ldrb  w10, [x23, #73]
+  0.15         ldur  x11, [x29, #-24]
+  1.34         adds  x1, x11, x24
+  0.85       → b.cs  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+  2.57         subs  x12, x19, x1
+             → b.cc  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+  1.25         dup   v0.16b, w10
+  0.09         add   x9, x22, x1
+  0.17         cmp   x22, x9  
+             ↓ b.cs  6fc      
+  0.55         cmp   x1, #0xf 
+  0.02         mov   x13, x9  
+  0.19       ↓ b.ls  70c      
+  0.43         mov   x13, x9  
+  0.17         ldr   q1, [x13, #-16]!
+  3.63         cmeq  v1.16b, v0.16b, v1.16b
+               shrn  v1.8b, v1.8h, #4
+  0.15         fmov  x14, d1  
+               ands  x14, x14, #0x8888888888888888
+  0.11       ↓ b.ne  2ec      
+  7.08         cmp   x1, #0x40
+  0.04         and   x13, x9, #0xfffffffffffffff0
+  0.55       ↓ b.cc  6e8      
+  0.60         ldr   x14, [sp, #104]
+  0.06         cmp   x13, x14 
+  0.21       ↓ b.cc  6e8      
+  0.38         and   x13, x9, #0xf
+  0.08         add   x14, x11, x24
+  0.02         sub   x13, x14, x13
+  0.06         ldr   x14, [sp, #32]
+               add   x13, x14, x13
+  0.08  29c:   ldp   q1, q2, [x13, #-32]
+  0.66         ldp   q3, q4, [x13]
+  0.17         cmeq  v1.16b, v0.16b, v1.16b
+               cmeq  v2.16b, v0.16b, v2.16b
+  0.08         cmeq  v3.16b, v0.16b, v3.16b
+  0.04         cmeq  v4.16b, v0.16b, v4.16b
+  0.04         orr   v5.16b, v2.16b, v1.16b
+  0.04         orr   v6.16b, v3.16b, v4.16b
+  0.06         orr   v5.16b, v5.16b, v6.16b
+  0.02         umaxp v5.16b, v5.16b, v5.16b
+  0.08         fmov  x14, d5  
+             ↓ cbz   x14, 6b0 
+  5.10         shrn  v4.8b, v4.8h, #4
+               fmov  x14, d4  
+  0.21         ands  x14, x14, #0x8888888888888888
+             ↓ b.ne  418      
+  0.06         shrn  v3.8b, v3.8h, #4
+               fmov  x14, d3  
+  0.08         ands  x14, x14, #0x8888888888888888
+  0.08       ↓ b.eq  3e0      
+  8.20  2ec:   clz   x14, x14 
+  0.02         lsr   x14, x14, #2
+  1.28         eor   x14, x14, #0xf
+               add   x13, x13, x14
+  0.06  2fc:   sub   x13, x13, x22
+  0.02         add   x25, x13, #0x1
+  0.30         cmp   x1, x25  
+             ↓ b.ls  31c      
+  7.12  30c:   ldurb w13, [x9, #-1]
+               mov   x27, x1  
+  0.25         cmp   w13, w10 
+             ↑ b.eq  124      
+  0.09  31c:   cmp   x9, x28  
+  0.09         mov   x27, x19 
+  0.21       ↑ b.cs  124      
+  0.21         cmp   x12, #0xf
+             ↓ b.ls  a68      
+  0.23         ldr   q1, [x9] 
+               cmeq  v1.16b, v0.16b, v1.16b
+  0.53         shrn  v1.8b, v1.8h, #4
+  0.11         fmov  x10, d1  
+  0.09         ands  x10, x10, #0x8888888888888888
+  0.19       ↑ b.ne  f8       
+  2.89         and   x10, x9, #0xfffffffffffffff0
+  0.04         cmp   x12, #0x40
+  0.19         add   x10, x10, #0x10
+             ↓ b.cc  64c      
+  0.47         ldr   x12, [sp, #96]
+  0.25         cmp   x10, x12 
+             ↓ b.hi  64c      
+  0.19         and   x10, x9, #0xf
+  0.11         add   x11, x11, x24
+  0.06         sub   x10, x11, x10
+  0.08         ldr   x11, [sp, #40]
+               add   x10, x11, x10
+  0.28  378:   mov   x11, x10 
+  0.17         ldp   q2, q5, [x10]
+  0.25         ldr   q1, [x11, #-16]!
+  0.21         ldr   q6, [x10, #32]
+  0.02         cmeq  v4.16b, v0.16b, v1.16b
+  0.17         cmeq  v3.16b, v0.16b, v2.16b
+  0.08         cmeq  v2.16b, v0.16b, v5.16b
+  0.06         cmeq  v1.16b, v0.16b, v6.16b
+  0.08         orr   v5.16b, v3.16b, v4.16b
+               orr   v6.16b, v2.16b, v1.16b
+  0.09         orr   v5.16b, v5.16b, v6.16b
+  0.17         umaxp v5.16b, v5.16b, v5.16b
+  0.06         fmov  x12, d5  
+             ↓ cbz   x12, 544 
+  4.61         shrn  v0.8b, v4.8h, #4
+  0.02         fmov  x11, d0  
+  0.09         ands  x11, x11, #0x8888888888888888
+  0.02       ↑ b.ne  108      
+  0.08         shrn  v0.8b, v3.8h, #4
+  0.25         fmov  x11, d0  
+  0.02         ands  x11, x11, #0x8888888888888888
+  0.02       ↓ b.eq  440      
+  1.02  3d0:   rbit  x11, x11 
+               clz   x11, x11 
+  0.25         add   x11, x10, x11, lsr #2
+             ↑ b     118      
+  0.08  3e0:   shrn  v2.8b, v2.8h, #4
+  0.43         fmov  x14, d2  
+               ands  x14, x14, #0x8888888888888888
+  0.04       ↓ b.eq  484      
+  0.87         clz   x14, x14 
+               lsr   x14, x14, #2
+  0.06         eor   x14, x14, #0xf
+  0.02         add   x13, x13, x14
+               sub   x13, x13, #0x10
+               sub   x13, x13, x22
+  0.02         add   x25, x13, #0x1
+               cmp   x1, x25  
+             ↑ b.ls  31c      
+  1.06       ↑ b     30c      
+  0.04  418:   clz   x14, x14 
+               lsr   x14, x14, #2
+  0.17         eor   x14, x14, #0xf
+  0.04         add   x13, x13, x14
+               add   x13, x13, #0x10
+               sub   x13, x13, x22
+               add   x25, x13, #0x1
+  0.08         cmp   x1, x25  
+             ↑ b.ls  31c      
+  1.34       ↑ b     30c      
+  0.42  440:   shrn  v0.8b, v2.8h, #4
+  0.36         fmov  x11, d0  
+               ands  x11, x11, #0x8888888888888888
+  0.02       ↓ b.eq  464      
+  1.11         rbit  x11, x11 
+  0.04         clz   x11, x11 
+  0.08         add   x10, x10, x11, lsr #2
+  0.02         add   x11, x10, #0x10
+  0.02       ↑ b     118      
+  0.17  464:   shrn  v0.8b, v1.8h, #4
+               fmov  x11, d0  
+  0.21         and   x11, x11, #0x8888888888888888
+               rbit  x11, x11 
+               clz   x11, x11 
+               add   x10, x10, x11, lsr #2
+               add   x11, x10, #0x20
+  0.02       ↑ b     118      
+  0.08  484:   shrn  v1.8b, v1.8h, #4
+               fmov  x14, d1  
+  0.06         and   x14, x14, #0x8888888888888888
+               clz   x14, x14 
+               sub   x13, x13, x14, lsr #2
+               sub   x13, x13, #0x11
+               sub   x13, x13, x22
+               add   x25, x13, #0x1
+               cmp   x1, x25  
+             ↑ b.ls  31c      
+  0.19       ↑ b     30c      
+        4b0:   ldp   x1, x2, [x9, #48]
+               sub   x0, x29, #0x20
+               sub   x3, x29, #0x70
+               stur  wzr, [x29, #-112]
+               stp   x10, x8, [x29, #-104]
+               stp   xzr, x8, [x29, #-88]
+               sturb wzr, [x29, #-72]
+             → bl    <regex_automata::meta::regex::Regex
+               ldur  w8, [x29, #-32]
+             ↓ tbnz  w8, #0, 768
+  0.02  4d8:   sub   x8, x29, #0x70
+               mov   x0, x21  
+               mov   x1, x22  
+  0.04         mov   x2, x19  
+               mov   x3, x19  
+             → bl    <grep_searcher::searcher::core::Core<&&grep_regex::matcher::RegexMatcher, &mut grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream
+  0.06         ldurb w8, [x29, #-112]
+  0.21       ↓ tbnz  w8, #0, b04
+  0.06         ldurb w8, [x29, #-111]
+  0.17         cmp   w8, #0x1 
+  0.13       → b.ne  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+  0.06         ldr   x8, [x21, #32]
+  0.02         ldr   w9, [x8, #16]
+               cmp   w9, #0x1 
+  0.15       → b.eq  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+  0.04         ldr   x9, [sp, #48]
+               mov   w8, #0x100                      // #256
+  0.02         str   x19, [x21, #64]
+               strh  w8, [x9] 
+  0.23         ldp   x20, x19, [sp, #336]
+  0.09         ldp   x22, x21, [sp, #320]
+  0.04         ldp   x24, x23, [sp, #304]
+               ldp   x26, x25, [sp, #288]
+  0.02         ldp   x28, x27, [sp, #272]
+               ldp   x29, x30, [sp, #256]
+  0.06         add   sp, sp, #0x160
+             ← ret            
+  0.02  544:   ldr   x12, [sp, #96]
+               add   x11, x11, #0x40
+  0.09         add   x10, x10, #0x40
+               cmp   x11, x12 
+             ↑ b.ls  378      
+             ↓ b     648      
+        55c:   rbit  x9, x9   
+               clz   x9, x9   
+               add   x10, x8, x9, lsr #2
+        568:   sub   x8, x10, x8
+               add   x8, x1, x8
+               add   x26, x8, #0x1
+        574:   cmp   x25, x26 
+             → b.hi  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+               cmp   x25, x19 
+               mov   x27, x19 
+             ↑ b.eq  1c0      
+  0.02  588:   mov   w8, #0x1                        // #1
+               mov   x0, x23  
+               stp   x25, x26, [sp, #128]
+               strb  w8, [x21, #114]
+  0.02         ldr   x8, [sp, #80]
+               add   x8, x8, #0x1
+  0.04         str   x8, [x21, #104]
+  0.02       → bl    <grep_searcher::searcher::Config
+             → cbnz  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+               ldrb  w8, [x21, #112]
+               str   x26, [x21, #64]
+               cmp   w8, #0x1 
+             → b.eq  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+  0.02         ldr   x20, [x21, #16]
+               cmp   w20, #0x1
+             → b.eq  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+  0.04         cmp   x26, x19 
+             → b.hi  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+               subs  x8, x26, x25
+             → b.cc  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+               add   x9, x22, x25
+               ldp   x1, x0, [x21, #48]
+               stp   x9, x8, [x29, #-96]
+  0.04         ldp   x9, x23, [x21, #24]
+               sub   x2, x29, #0x70
+               stp   x22, x19, [x29, #-80]
+               stur  x26, [x29, #-48]
+               ldrh  w8, [x23, #72]
+               stp   x20, x9, [x29, #-112]
+  0.02         ldr   x9, [x21, #72]
+  0.02         sturh w8, [x29, #-40]
+               add   x8, x9, x25
+               stp   x8, x25, [x29, #-64]
+               sub   x8, x29, #0x20
+             → bl    <grep_printer::summary::SummarySink<&&grep_regex::matcher::RegexMatcher, grep_cli::wtr::StandardStream
+               ldurb w8, [x29, #-32]
+             ↓ tbnz  w8, #0, b0c
+               ldurb w8, [x29, #-31]
+  0.25       ↓ tbz   w8, #0, b08
+  0.04         str   x26, [x21, #88]
+               mov   w9, #0x1                        // #1
+               ldr   x8, [x23, #48]
+               strb  w9, [x21, #113]
+               str   x8, [x21, #96]
+  0.04         ldr   x24, [x21, #64]
+               cmp   x24, x19 
+             ↑ b.ls  c4       
+             → b     _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+        648:   sub   x10, x10, #0x10
+        64c:   ldr   x11, [sp, #64]
+               cmp   x10, x11 
+             ↓ b.hi  680      
+        658:   ldr   q1, [x10]
+               cmeq  v1.16b, v0.16b, v1.16b
+  0.02         shrn  v1.8b, v1.8h, #4
+               fmov  x11, d1  
+               ands  x11, x11, #0x8888888888888888
+             ↑ b.ne  3d0      
+  0.02         add   x10, x10, #0x10
+               ldr   x11, [sp, #64]
+  0.04         cmp   x10, x11 
+             ↑ b.ls  658      
+        680:   cmp   x10, x28 
+               mov   x27, x19 
+             ↑ b.cs  124      
+               mov   x10, x28 
+               mov   x27, x19 
+               ldr   q1, [x10, #-16]!
+               cmeq  v0.16b, v0.16b, v1.16b
+               shrn  v0.8b, v0.8h, #4
+               fmov  x11, d0  
+  0.02         ands  x11, x11, #0x8888888888888888
+             ↑ b.ne  3d0      
+             ↑ b     124      
+        6b0:   sub   x15, x13, #0x20
+               sub   x14, x13, #0x40
+               ldr   x13, [sp, #104]
+               cmp   x15, x13 
+               mov   x13, x14 
+             ↑ b.cs  29c      
+               add   x13, x14, #0x20
+             ↓ b     6e8      
+  0.02  6d0:   ldr   q1, [x13, #-16]!
+               cmeq  v1.16b, v0.16b, v1.16b
+               shrn  v1.8b, v1.8h, #4
+               fmov  x14, d1  
+               ands  x14, x14, #0x8888888888888888
+             ↑ b.ne  2ec      
+  0.04  6e8:   ldr   x14, [sp, #120]
+               cmp   x13, x14 
+             ↑ b.cs  6d0      
+               cmp   x13, x22 
+             → b.hi  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+        6fc:   mov   x25, xzr 
+               cmp   x1, xzr  
+             ↑ b.ls  31c      
+  0.02       ↑ b     30c      
+        70c:   cmp   x13, x22 
+             ↑ b.ls  6fc      
+               ldrb  w14, [x13, #-1]!
+               cmp   w14, w10 
+             ↑ b.ne  70c      
+             ↑ b     2fc      
+        724:   sub   x14, x12, #0x20
+               sub   x13, x12, #0x40
+               ldr   x12, [sp, #104]
+               cmp   x14, x12 
+               mov   x12, x13 
+             ↓ b.cs  7ec      
+             → b     _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+        740:   clz   x13, x13 
+               lsr   x13, x13, #2
+               eor   x13, x13, #0xf
+               add   x12, x12, x13
+               add   x12, x12, #0x10
+               sub   x12, x12, x22
+               add   x25, x12, #0x1
+               cmp   x1, x25  
+             ↓ b.ls  86c      
+             ↓ b     85c      
+        768:   ldrb  w8, [x23, #72]
+             ↓ tbnz  w8, #0, b10
+               ldrb  w9, [x23, #73]
+               ldur  x10, [x29, #-24]
+               adds  x1, x10, x24
+             → b.cs  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+               subs  x11, x19, x1
+             → b.cc  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+               dup   v0.16b, w9
+               add   x8, x22, x1
+               cmp   x22, x8  
+             → b.cs  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+               cmp   x1, #0xf 
+               mov   x12, x8  
+             → b.ls  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+               mov   x12, x8  
+               ldr   q1, [x12, #-16]!
+               cmeq  v1.16b, v0.16b, v1.16b
+               shrn  v1.8b, v1.8h, #4
+               fmov  x13, d1  
+               ands  x13, x13, #0x8888888888888888
+             ↓ b.ne  83c      
+               cmp   x1, #0x40
+               and   x12, x8, #0xfffffffffffffff0
+             → b.cc  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+               ldr   x13, [sp, #104]
+               cmp   x12, x13 
+             → b.cc  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+               and   x12, x8, #0xf
+               add   x13, x24, x10
+               sub   x12, x13, x12
+               ldr   x13, [sp, #32]
+               add   x12, x13, x12
+        7ec:   ldp   q1, q2, [x12, #-32]
+               ldp   q3, q4, [x12]
+               cmeq  v1.16b, v0.16b, v1.16b
+               cmeq  v2.16b, v0.16b, v2.16b
+               cmeq  v3.16b, v0.16b, v3.16b
+               cmeq  v4.16b, v0.16b, v4.16b
+               orr   v5.16b, v2.16b, v1.16b
+               orr   v6.16b, v3.16b, v4.16b
+               orr   v5.16b, v5.16b, v6.16b
+               umaxp v5.16b, v5.16b, v5.16b
+               fmov  x13, d5  
+             ↑ cbz   x13, 724 
+               shrn  v4.8b, v4.8h, #4
+               fmov  x13, d4  
+               ands  x13, x13, #0x8888888888888888
+             ↑ b.ne  740      
+               shrn  v3.8b, v3.8h, #4
+               fmov  x13, d3  
+               ands  x13, x13, #0x8888888888888888
+             ↓ b.eq  930      
+        83c:   clz   x13, x13 
+               lsr   x13, x13, #2
+               eor   x13, x13, #0xf
+               add   x12, x12, x13
+               sub   x12, x12, x22
+               add   x25, x12, #0x1
+               cmp   x1, x25  
+             ↓ b.ls  86c      
+        85c:   ldurb w12, [x8, #-1]
+               mov   x26, x1  
+               cmp   w12, w9  
+             ↑ b.eq  574      
+        86c:   cmp   x8, x28  
+               mov   x26, x19 
+             ↑ b.cs  574      
+               cmp   x11, #0xf
+             → b.ls  _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+               ldr   q1, [x8] 
+               cmeq  v1.16b, v0.16b, v1.16b
+               shrn  v1.8b, v1.8h, #4
+               fmov  x9, d1   
+               ands  x9, x9, #0x8888888888888888
+             ↑ b.ne  55c      
+               and   x9, x8, #0xfffffffffffffff0
+               cmp   x11, #0x40
+               add   x9, x9, #0x10
+             ↓ b.cc  a04      
+               ldr   x11, [sp, #96]
+               cmp   x9, x11  
+             ↓ b.hi  a04      
+               and   x9, x8, #0xf
+               add   x10, x24, x10
+               sub   x9, x10, x9
+               ldr   x10, [sp, #40]
+               add   x9, x10, x9
+        8c8:   mov   x10, x9  
+               ldp   q2, q5, [x9]
+               ldr   q1, [x10, #-16]!
+               ldr   q6, [x9, #32]
+               cmeq  v4.16b, v0.16b, v1.16b
+               cmeq  v3.16b, v0.16b, v2.16b
+               cmeq  v2.16b, v0.16b, v5.16b
+               cmeq  v1.16b, v0.16b, v6.16b
+               orr   v5.16b, v3.16b, v4.16b
+               orr   v6.16b, v2.16b, v1.16b
+               orr   v5.16b, v5.16b, v6.16b
+               umaxp v5.16b, v5.16b, v5.16b
+               fmov  x11, d5  
+             ↓ cbz   x11, 9cc 
+               shrn  v0.8b, v4.8h, #4
+               fmov  x10, d0  
+               ands  x10, x10, #0x8888888888888888
+             ↓ b.ne  968      
+               shrn  v0.8b, v3.8h, #4
+               fmov  x10, d0  
+               ands  x10, x10, #0x8888888888888888
+             ↓ b.eq  9a8      
+        920:   rbit  x10, x10 
+               clz   x10, x10 
+               add   x10, x9, x10, lsr #2
+             ↑ b     568      
+        930:   shrn  v2.8b, v2.8h, #4
+               fmov  x13, d2  
+               ands  x13, x13, #0x8888888888888888
+             ↓ b.eq  97c      
+               clz   x13, x13 
+               lsr   x13, x13, #2
+               eor   x13, x13, #0xf
+               add   x12, x12, x13
+               sub   x12, x12, #0x10
+               sub   x12, x12, x22
+               add   x25, x12, #0x1
+               cmp   x1, x25  
+             ↑ b.ls  86c      
+             ↑ b     85c      
+        968:   rbit  x10, x10 
+               clz   x10, x10 
+               add   x9, x9, x10, lsr #2
+               sub   x10, x9, #0x10
+             ↑ b     568      
+        97c:   shrn  v1.8b, v1.8h, #4
+               fmov  x13, d1  
+               and   x13, x13, #0x8888888888888888
+               clz   x13, x13 
+               sub   x12, x12, x13, lsr #2
+               sub   x12, x12, #0x11
+               sub   x12, x12, x22
+               add   x25, x12, #0x1
+               cmp   x1, x25  
+             ↑ b.ls  86c      
+             ↑ b     85c      
+        9a8:   shrn  v0.8b, v2.8h, #4
+               fmov  x10, d0  
+               ands  x10, x10, #0x8888888888888888
+             ↓ b.eq  9e4      
+               rbit  x10, x10 
+               clz   x10, x10 
+               add   x9, x9, x10, lsr #2
+               add   x10, x9, #0x10
+             ↑ b     568      
+        9cc:   ldr   x11, [sp, #96]
+               add   x10, x10, #0x40
+               add   x9, x9, #0x40
+               cmp   x10, x11 
+             ↑ b.ls  8c8      
+             → b     _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+        9e4:   shrn  v0.8b, v1.8h, #4
+               fmov  x10, d0  
+               and   x10, x10, #0x8888888888888888
+               rbit  x10, x10 
+               clz   x10, x10 
+               add   x9, x9, x10, lsr #2
+               add   x10, x9, #0x20
+             ↑ b     568      
+        a04:   ldr   x10, [sp, #64]
+               cmp   x9, x10  
+             ↓ b.hi  a38      
+        a10:   ldr   q1, [x9] 
+               cmeq  v1.16b, v0.16b, v1.16b
+               shrn  v1.8b, v1.8h, #4
+               fmov  x10, d1  
+               ands  x10, x10, #0x8888888888888888
+             ↑ b.ne  920      
+               add   x9, x9, #0x10
+               ldr   x10, [sp, #64]
+               cmp   x9, x10  
+             ↑ b.ls  a10      
+        a38:   cmp   x9, x28  
+               mov   x26, x19 
+             ↑ b.cs  574      
+               mov   x9, x28  
+               mov   x26, x19 
+               ldr   q1, [x9, #-16]!
+               cmeq  v0.16b, v0.16b, v1.16b
+               shrn  v0.8b, v0.8h, #4
+               fmov  x10, d0  
+               ands  x10, x10, #0x8888888888888888
+             ↑ b.ne  920      
+             ↑ b     574      
+  0.02  a68:   add   x11, x11, x24
+               sub   x12, x19, x11
+               mov   x11, x9  
+               ands  x13, x12, #0x3
+             ↓ b.eq  a94      
+        a7c:   ldrb  w14, [x11]
+               cmp   w14, w10 
+             ↑ b.eq  118      
+               subs  x13, x13, #0x1
+               add   x11, x11, #0x1
+             ↑ b.ne  a7c      
+        a94:   sub   x12, x12, #0x1
+               mov   x27, x19 
+               cmp   x12, #0x3
+             ↑ b.cc  124      
+               add   x11, x11, #0x3
+        aa8:   ldurb w12, [x11, #-3]
+               cmp   w12, w10 
+             ↓ b.eq  afc      
+               ldurb w12, [x11, #-2]
+               cmp   w12, w10 
+             ↓ b.eq  aec      
+               ldurb w12, [x11, #-1]
+               cmp   w12, w10 
+             ↓ b.eq  af4      
+               ldrb  w12, [x11]
+               cmp   w12, w10 
+             ↑ b.eq  118      
+               add   x12, x11, #0x1
+               add   x11, x11, #0x4
+               cmp   x12, x28 
+             ↑ b.ne  aa8      
+             → b     _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+        aec:   sub   x11, x11, #0x2
+             ↑ b     118      
+        af4:   sub   x11, x11, #0x1
+             ↑ b     118      
+        afc:   sub   x11, x11, #0x3
+             ↑ b     118      
+        b04: → b     _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+        b08: → b     _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+        b0c: → b     _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+        b10: → b     _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+        b14: → b     _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+        b18: → b     _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS
+        b1c: → b     _RNvMNtNtCs4Ux9Zvhdjnp_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCsUtkLboRuH6_10grep_regex7matcher12RegexMatcherQINtNtCskpn9bfgcM4K_12grep_printer7summary11SummarySinkBY_NtNtCsi3w3pbuXkHp_8grep_cli3wtr14StandardStreamEE13match_by_lineCshVIvWvfZS

@@ -1,0 +1,278 @@
+Samples: 3K of event 'cycles', 100000 Hz, Event count (approx.): 385600000, [percent: local period]
+_RINvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB6_10LineBuffer4fillQINtCsjHr9AQ1jvYm_14encoding_rs_io17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB24_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECshVIvWvfZS7R_2rg() /work/artifacts/ripgrep/bolt/rg
+Percent        
+               
+               
+             Disassembly of section .text:
+               
+             0000000000803980 <<grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>>:
+             <grep_searcher::line_buffer::LineBuffer>::fill::<&mut encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read>, &mut alloc::vec::Vec<u8>>>:
+  0.03         stp   x29, x30, [sp, #-80]!
+  0.05         stp   x26, x25, [sp, #16]
+               stp   x24, x23, [sp, #32]
+               stp   x22, x21, [sp, #48]
+               stp   x20, x19, [sp, #64]
+  0.03         mov   x29, sp  
+               ldrb  w8, [x1, #24]
+  0.03         mov   x23, x2  
+               mov   x20, x1  
+  0.03         mov   x19, x0  
+  0.03         cmp   w8, #0x1 
+             ↓ b.ne  38       
+  0.03         ldr   x8, [x20, #32]
+             ↓ cbnz  x8, 1b0  
+         38:   mov   x0, x20  
+             → bl    <grep_searcher::line_buffer::LineBuffer
+  0.08         ldr   x8, [x20, #72]
+  0.34       → cbnz  _RINvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB6_10LineBuffer4fillQINtCsjHr9AQ1jvYm_14encoding_rs_io17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB24_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECshVIvWvfZS7R_2rg.cold.0
+  0.16         mov   x0, x20  
+  0.03       → bl    <grep_searcher::line_buffer::LineBuffer
+  0.08       → cbnz  _RINvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB6_10LineBuffer4fillQINtCsjHr9AQ1jvYm_14encoding_rs_io17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB24_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECshVIvWvfZS7R_2rg.cold.0
+               mov   w25, #0x1                       // #1
+         58:   mov   x0, x20  
+  0.03       → bl    <grep_searcher::line_buffer::LineBuffer
+  0.05         mov   x2, x0   
+               mov   x3, x1   
+               mov   x0, x23  
+  0.08         mov   x1, x2   
+               mov   x2, x3   
+  0.10       → bl    <encoding_rs_io::DecodeReaderBytes<std::io::Take<&mut dyn std::io::Read
+  0.16       ↓ tbnz  w0, #0, 430
+  0.03         ldr   x21, [x20, #88]
+  0.57       ↓ cbz   x1, 1ac  
+               ldr   x2, [x20, #64]
+               adds  x8, x21, x1
+               str   x8, [x20, #88]
+  0.05       → b.cs  _RINvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB6_10LineBuffer4fillQINtCsjHr9AQ1jvYm_14encoding_rs_io17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB24_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECshVIvWvfZS7R_2rg.cold.0
+  0.18         cmp   x8, x2   
+             → b.hi  _RINvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB6_10LineBuffer4fillQINtCsjHr9AQ1jvYm_14encoding_rs_io17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB24_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECshVIvWvfZS7R_2rg.cold.0
+  0.03         ldr   x26, [x20, #56]
+               ldrb  w8, [x20, #24]
+  0.03         add   x22, x26, x21
+  0.05       ↓ cbz   w8, 220  
+  0.05         cmp   w8, #0x1 
+             → b.ne  _RINvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB6_10LineBuffer4fillQINtCsjHr9AQ1jvYm_14encoding_rs_io17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB24_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECshVIvWvfZS7R_2rg.cold.0
+  0.03         ldrb  w10, [x20, #25]
+  0.03         cmp   x1, #0xf 
+               add   x8, x22, x1
+  0.03       ↓ b.ls  1f0      
+               dup   v0.16b, w10
+               ldr   q1, [x22]
+               cmeq  v1.16b, v0.16b, v1.16b
+  0.47         shrn  v1.8b, v1.8h, #4
+               fmov  x9, d1   
+               ands  x9, x9, #0x8888888888888888
+             ↓ b.ne  3f4      
+  0.62         and   x9, x22, #0xfffffffffffffff0
+               cmp   x1, #0x40
+               add   x9, x9, #0x10
+             ↓ b.cc  158      
+               sub   x10, x8, #0x40
+               cmp   x9, x10  
+             ↓ b.hi  158      
+               and   x9, x22, #0xf
+               sub   x9, x21, x9
+               add   x9, x26, x9
+               add   x9, x9, #0x20
+  2.23  10c:   mov   x11, x9  
+  2.23         ldp   q2, q5, [x9]
+  8.12         ldr   q1, [x11, #-16]!
+  2.67         ldr   q6, [x9, #32]
+  0.08         cmeq  v4.16b, v0.16b, v1.16b
+  4.07         cmeq  v3.16b, v0.16b, v2.16b
+               cmeq  v2.16b, v0.16b, v5.16b
+  2.02         cmeq  v1.16b, v0.16b, v6.16b
+  1.17         orr   v5.16b, v3.16b, v4.16b
+  1.35         orr   v6.16b, v2.16b, v1.16b
+  2.39         orr   v5.16b, v5.16b, v6.16b
+  0.03         umaxp v5.16b, v5.16b, v5.16b
+  1.92         fmov  x12, d5  
+  2.59       → cbnz  _RINvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB6_10LineBuffer4fillQINtCsjHr9AQ1jvYm_14encoding_rs_io17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB24_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECshVIvWvfZS7R_2rg.cold.0
+ 58.66         add   x11, x11, #0x40
+  1.09         add   x9, x9, #0x40
+  1.92         cmp   x11, x10 
+             ↑ b.ls  10c      
+               sub   x9, x9, #0x10
+        158:   sub   x10, x8, #0x10
+               cmp   x9, x10  
+             ↓ b.hi  188      
+  0.03  164:   ldr   q1, [x9] 
+               cmeq  v1.16b, v0.16b, v1.16b
+  0.08         shrn  v1.8b, v1.8h, #4
+               fmov  x11, d1  
+               ands  x11, x11, #0x8888888888888888
+             → b.ne  _RINvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB6_10LineBuffer4fillQINtCsjHr9AQ1jvYm_14encoding_rs_io17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB24_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECshVIvWvfZS7R_2rg.cold.0
+  0.70         add   x9, x9, #0x10
+  0.03         cmp   x9, x10  
+             ↑ b.ls  164      
+        188:   cmp   x9, x8   
+             ↓ b.cs  220      
+  0.16         ldur  q1, [x8, #-16]
+               cmeq  v0.16b, v0.16b, v1.16b
+  0.10         shrn  v0.8b, v0.8h, #4
+               fmov  x9, d0   
+               ands  x9, x9, #0x8888888888888888
+             → b.ne  _RINvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB6_10LineBuffer4fillQINtCsjHr9AQ1jvYm_14encoding_rs_io17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB24_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECshVIvWvfZS7R_2rg.cold.0
+  0.41       ↓ b     220      
+        1ac:   str   x21, [x20, #80]
+        1b0:   mov   x0, x20  
+             → bl    <grep_searcher::line_buffer::LineBuffer
+               cmp   x1, #0x0 
+               mov   w8, wzr  
+  0.03         cset  w9, ne  // ne = any
+        1c4:   strb  w9, [x19, #1]
+             ↓ b     27c      
+  0.10  1cc:   ldrb  w10, [x9, #-1]!
+  0.05         cmp   w10, w8  
+             ↓ b.eq  260      
+  0.16  1d8:   cmp   x9, x22  
+             ↑ b.hi  1cc      
+  0.03         mov   x0, x20  
+  0.03       → bl    <grep_searcher::line_buffer::LineBuffer
+  0.03       ↑ cbz   x0, 58   
+             → b     _RINvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB6_10LineBuffer4fillQINtCsjHr9AQ1jvYm_14encoding_rs_io17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB24_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECshVIvWvfZS7R_2rg.cold.0
+        1f0:   ands  x11, x1, #0x3
+               mov   x9, x22  
+             ↓ b.eq  218      
+               mov   x9, x22  
+  0.03  200:   ldrb  w12, [x9]
+  0.34         cmp   w12, w10 
+             ↓ b.eq  400      
+  0.13         subs  x11, x11, #0x1
+               add   x9, x9, #0x1
+  0.03       ↑ b.ne  200      
+        218:   cmp   x1, #0x4 
+             ↓ b.cs  3ac      
+  0.08  220:   ldrb  w8, [x20, #26]
+               cmp   x1, #0xf 
+  0.16         add   x9, x22, x1
+  0.03       ↑ b.ls  1d8      
+  0.03         dup   v0.16b, w8
+               ldur  q1, [x9, #-16]
+               cmeq  v1.16b, v0.16b, v1.16b
+  0.03         shrn  v1.8b, v1.8h, #4
+  0.05         fmov  x8, d1   
+               ands  x8, x8, #0x8888888888888888
+             ↓ b.eq  2a8      
+  0.16         clz   x8, x8   
+               lsr   x8, x8, #2
+  0.05         eor   x8, x8, #0xf
+               add   x8, x9, x8
+  0.03         sub   x9, x8, #0x10
+        260:   sub   x9, x9, x22
+               mov   w10, #0x1                       // #1
+  0.03         mov   w8, wzr  
+               add   x9, x21, x9
+               strb  w10, [x19, #1]
+               add   x9, x9, #0x1
+  0.05         str   x9, [x20, #80]
+  0.03  27c:   strb  w8, [x19]
+  0.03         ldp   x20, x19, [sp, #64]
+  0.18         ldp   x22, x21, [sp, #48]
+  0.10         ldp   x24, x23, [sp, #32]
+  0.10         ldp   x26, x25, [sp, #16]
+  0.05         ldp   x29, x30, [sp], #80
+  0.05       ← ret            
+  0.03  298:   sub   x8, x8, #0x40
+               cmp   x8, #0x80
+             ↓ b.cs  2c4      
+             → b     _RINvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB6_10LineBuffer4fillQINtCsjHr9AQ1jvYm_14encoding_rs_io17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB24_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECshVIvWvfZS7R_2rg.cold.0
+  0.05  2a8:   and   x8, x9, #0xf
+               cmp   x1, #0x40
+               sub   x8, x1, x8
+             → b.cc  _RINvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB6_10LineBuffer4fillQINtCsjHr9AQ1jvYm_14encoding_rs_io17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB24_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECshVIvWvfZS7R_2rg.cold.0
+  0.05         cmp   x8, #0x40
+             → b.lt  _RINvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB6_10LineBuffer4fillQINtCsjHr9AQ1jvYm_14encoding_rs_io17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB24_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECshVIvWvfZS7R_2rg.cold.0
+               add   x8, x8, #0x40
+  0.03  2c4:   add   x9, x22, x8
+               ldp   q1, q2, [x9, #-128]
+               ldp   q3, q4, [x9, #-96]
+  0.03         cmeq  v1.16b, v0.16b, v1.16b
+               cmeq  v2.16b, v0.16b, v2.16b
+               cmeq  v3.16b, v0.16b, v3.16b
+               cmeq  v4.16b, v0.16b, v4.16b
+               orr   v5.16b, v2.16b, v1.16b
+               orr   v6.16b, v3.16b, v4.16b
+               orr   v5.16b, v5.16b, v6.16b
+               umaxp v5.16b, v5.16b, v5.16b
+  0.03         fmov  x9, d5   
+             ↑ cbz   x9, 298  
+  0.08         shrn  v0.8b, v4.8h, #4
+               fmov  x9, d0   
+               ands  x9, x9, #0x8888888888888888
+             ↓ b.ne  38c      
+  0.05         shrn  v0.8b, v3.8h, #4
+               fmov  x9, d0   
+               ands  x9, x9, #0x8888888888888888
+             ↓ b.ne  348      
+               shrn  v0.8b, v2.8h, #4
+               fmov  x9, d0   
+               ands  x9, x9, #0x8888888888888888
+             ↓ b.eq  368      
+  0.03         clz   x9, x9   
+               add   x10, x26, x21
+               lsr   x9, x9, #2
+               add   x8, x10, x8
+               eor   x9, x9, #0xf
+               add   x8, x8, x9
+               sub   x9, x8, #0x70
+             ↑ b     260      
+        348:   clz   x9, x9   
+               add   x10, x26, x21
+               lsr   x9, x9, #2
+               add   x8, x10, x8
+               eor   x9, x9, #0xf
+               add   x8, x8, x9
+               sub   x9, x8, #0x60
+             ↑ b     260      
+        368:   shrn  v0.8b, v1.8h, #4
+               add   x10, x26, x21
+               fmov  x9, d0   
+               and   x9, x9, #0x8888888888888888
+               clz   x9, x9   
+               sub   x9, x10, x9, lsr #2
+               add   x8, x9, x8
+               sub   x9, x8, #0x71
+             ↑ b     260      
+        38c:   clz   x9, x9   
+               add   x10, x26, x21
+               lsr   x9, x9, #2
+               add   x8, x10, x8
+               eor   x9, x9, #0xf
+               add   x8, x8, x9
+               sub   x9, x8, #0x50
+             ↑ b     260      
+        3ac:   add   x9, x9, #0x3
+        3b0:   ldurb w11, [x9, #-3]
+               cmp   w11, w10 
+             → b.eq  _RINvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB6_10LineBuffer4fillQINtCsjHr9AQ1jvYm_14encoding_rs_io17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB24_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECshVIvWvfZS7R_2rg.cold.0
+               ldurb w11, [x9, #-2]
+               cmp   w11, w10 
+             → b.eq  _RINvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB6_10LineBuffer4fillQINtCsjHr9AQ1jvYm_14encoding_rs_io17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB24_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECshVIvWvfZS7R_2rg.cold.0
+               ldurb w11, [x9, #-1]
+               cmp   w11, w10 
+             → b.eq  _RINvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB6_10LineBuffer4fillQINtCsjHr9AQ1jvYm_14encoding_rs_io17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB24_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECshVIvWvfZS7R_2rg.cold.0
+               ldrb  w11, [x9]
+               cmp   w11, w10 
+             ↓ b.eq  400      
+               add   x11, x9, #0x1
+               add   x9, x9, #0x4
+               cmp   x11, x8  
+             ↑ b.ne  3b0      
+             ↑ b     220      
+        3f4:   rbit  x8, x9   
+               clz   x8, x8   
+               add   x9, x22, x8, lsr #2
+        400:   sub   x9, x9, x22
+               ldr   x10, [x20, #96]
+               ldr   x11, [x20, #72]
+               add   x9, x9, x21
+               mov   w12, #0x1                       // #1
+               mov   w8, wzr  
+               add   x10, x10, x9
+               cmp   x11, x9  
+               stp   x9, x9, [x20, #80]
+               stp   x12, x10, [x20, #32]
+               cset  w9, cc  // cc = lo, ul, last
+             ↑ b     1c4      
+        430: → b     _RINvMs4_NtCs4Ux9Zvhdjnp_13grep_searcher11line_bufferNtB6_10LineBuffer4fillQINtCsjHr9AQ1jvYm_14encoding_rs_io17DecodeReaderBytesINtNtCsiJQpryS4dMO_3std2io4TakeQDNtB24_4ReadEL_EQINtNtCslCeoZNrCoNQ_5alloc3vec3VechEEECshVIvWvfZS7R_2rg.cold.0
