@@ -1,0 +1,13 @@
+[build]
+[checksum]
+checksum: checksum 17299600724204393738 12678621337078009081 12678621337078009081
+[static]
+text: 255524
+symbols_total: 1158
+symbols_hotlib: 6
+symbols_midlib: 3
+symbols_coldmix: 1
+symbols_coldsplit: 0
+blr: 144
+[perf x5]
+[probe T0-thin done]

@@ -30,6 +30,7 @@ arm64 results section). Pinning is host-derived in `scripts/env.sh`.
 | `baseline` | `--release` defaults |
 | `lto` | `CARGO_PROFILE_RELEASE_LTO=fat`, `CODEGEN_UNITS=1` |
 | `pgo` | `-Cprofile-generate` → training → `llvm-profdata merge` → `-Cprofile-use` |
+| `pgo-bolt` | PGO + BOLT (no pipeline LTO; ruff's manifest adds its own fat-LTO — see Caveats) |
 | `lto-pgo` | LTO + PGO |
 | `bolt` | `--emit-relocs` link → `llvm-bolt --instrument` → training → `merge-fdata` → layout opt |
 | `lto-pgo-bolt` | BOLT applied on the LTO+PGO build |
@@ -48,7 +49,7 @@ scripts/           numbered pipeline (bz-vl natively; opi6 containerized)
   20-build-rustc.sh      rustc 1.94.1 vs external LLVM, toolchain "research"
   30-fetch-apps.sh       pinned app clones + corpora
   build-variant.sh       one app × one variant (PGO/BOLT pipelines)
-  40-build-all.sh        all 4 apps × 6 variants
+  40-build-all.sh        all 4 apps × 7 variants
   50-bench.sh            hyperfine, 30 runs, pinned per env.sh
   60-report.py           results.csv + summary.md
 llvm/              LLVM source / build / install
@@ -117,8 +118,10 @@ text (`.bolt.org.text`) — not comparable to baseline. The corrected typst
   stacked on LTO (−12…−21% — inlining removes code rather than moving it).
   BOLT outputs grow from relocation/metadata and the preserved original text,
   so their `.text` is not directly comparable (see table above).
-- App manifests matter: ruff/tokei/typst already enable thin LTO in their
-  release profiles; baseline variants are therefore "project-tuned".
+- App manifests matter: tokei/typst enable thin LTO in their release
+  profiles; **ruff enables fat LTO** (`lto = "fat"`, `codegen-units = 16` —
+  corrected 2026-12-03; earlier wording said thin LTO for ruff, contradicted
+  by the pinned manifest). Baseline variants are therefore "project-tuned".
 
 ### Caveats
 
@@ -145,15 +148,17 @@ on LLVM 21.1.8). PGO/BOLT training and all benchmarks are pinned to CPUs 6,7
 (`env.sh` derives the pin from the host; `scenarios.sh` reads it). App builds
 themselves run unpinned (cargo uses all cores). Median wall time of 30
 hyperfine runs; CVs ≤ 3% across all cells. Each cell: **Δ wall time vs
-baseline · binary `.text` size (KB, all `.text*` sections)**.
+baseline · binary `.text` size (KB, all `.text*` sections)**. The PGO+BOLT
+column's Δ% is vs the 2026-12-03 uniform-session baselines in
+`results/results.csv` (see the § note below).
 
-| Scenario | baseline | full-LTO | PGO | LTO+PGO | BOLT | LTO+PGO+BOLT |
-|---|---|---|---|---|---|---|
-| rg-literal (ripgrep) | 1,206 · 2,432 | −1.3% · 2,258 | −4.5% · 2,268 | −6.6% · 2,009 | −3.1% · 4,932* | **−7.3%** · 4,072* |
-| rg-regex (ripgrep) | 2,241 · 2,432 | −1.5% · 2,258 | −5.2% · 2,268 | −6.7% · 2,009 | −3.4% · 4,932* | **−7.0%** · 4,072* |
-| ruff-check (ruff) | 12,044 · 16,620 | −0.4% · 15,379 | **−23.3%** · 15,224 | blocked† | −4.8% · 33,644* | −10.7%‡ · 35,336* |
-| tokei-kernel (tokei) | 4,743 · 2,166 | −0.2% · 1,900 | **−28.2%** · 1,950 | −20.3% · 1,756 | −10.8% · 4,377* | −20.2% · 3,554* |
-| typst-compile (typst) | 3,950 · 20,292 | −1.1% · 19,097 | −17.8% · 16,815 | **−18.5%** · 16,116 | −6.9% · 40,996* | −17.7% · 32,612* |
+| Scenario | baseline | full-LTO | PGO | LTO+PGO | BOLT | PGO+BOLT | LTO+PGO+BOLT |
+|---|---|---|---|---|---|---|---|
+| rg-literal (ripgrep) | 1,206 · 2,432 | −1.3% · 2,258 | −4.5% · 2,268 | −6.6% · 2,009 | −3.1% · 4,932* | −1.6% · 4,630* | **−7.3%** · 4,072* |
+| rg-regex (ripgrep) | 2,241 · 2,432 | −1.5% · 2,258 | −5.2% · 2,268 | −6.7% · 2,009 | −3.4% · 4,932* | −4.8% · 4,630* | **−7.0%** · 4,072* |
+| ruff-check (ruff) | 12,044 · 16,620 | −0.4% · 15,379 | −23.3% · 15,224 | blocked† | −4.8% · 33,644* | **−24.1%**§ · 31,658* | −10.7%‡ · 35,336* |
+| tokei-kernel (tokei) | 4,743 · 2,166 | −0.2% · 1,900 | **−28.2%** · 1,950 | −20.3% · 1,756 | −10.8% · 4,377* | −25.9% · 3,965* | −20.2% · 3,554* |
+| typst-compile (typst) | 3,950 · 20,292 | −1.1% · 19,097 | −17.8% · 16,815 | −18.5% · 16,116 | −6.9% · 40,996* | **−19.9%** · 34,070* | −17.7% · 32,612* |
 
 \* BOLT outputs keep the original text (`.bolt.org.text`) plus the reordered
 hot code, so a BOLT output's `.text` total is roughly the input's `.text`
@@ -177,7 +182,9 @@ signature. A sixth (Dec 3, extended-resources directive: 6 h timeout,
 `CARGO_BUILD_JOBS=16`) froze at the same 325 `Compiling` lines and was
 dropped in flight by the coordinator before any stall determination. Six
 launches, four stalls + one external interruption + one coordinator-directed
-drop — permanently blocked. Single blocked cell — 29/30 cells shipped.
+drop — permanently blocked. Single blocked cell — 29/30 cells shipped at
+closure (2026-12-03 superseded: 35 cells, 34 measured, see the
+`pgo-bolt` section below).
 
 ‡ ruff's `lto-pgo-bolt` keeps its historical Dec-1 measurement of a
 **pre-fix** binary (archived from commit a8e27ad after the 6-R rebuild; 30
@@ -206,6 +213,20 @@ inputs executed plain-LTO instruction counts — tokei 68.06 G vs 58.37 G for
 real lto-pgo — while BOLT's layout gains were real: icache-miss/1K −19%,
 iTLB-miss/1K −59%); the rebuilt tokei/typst cells remove that deficit
 (58.16 G / 17.76 G).
+
+§ `pgo-bolt` (added 2026-12-03) applies BOLT to a PGO build with no
+pipeline-injected LTO. For ruff this is qualified: the upstream manifest
+already sets `lto = "fat"` + `codegen-units = 16` in `[profile.release]`, so
+ruff's `pgo-bolt` input inherits the app-manifest fat-LTO — the same codegen
+universe as ruff's `pgo` cell. The pipeline adds no LTO flags to either
+cell. The PGO+BOLT column was measured 2026-12-03; its Δ% is computed
+against the uniform-session baselines in `results/results.csv`, not the
+older original-era baseline medians printed in the table's first column
+(typst's −19.9% is vs the 4161.7 ms uniform-session baseline, not the
+3,950 ms figure printed in the original-era row). Deltas are era-stable
+(cells measured in both eras agree within ≤1.64 pp) and the best-cell
+bolding holds in both eras. See Caveats & notes and the `pgo-bolt`
+section below.
 
 ### arm64 methodology notes
 
@@ -263,6 +284,59 @@ iTLB-miss/1K −59%); the rebuilt tokei/typst cells remove that deficit
   degrees of freedom — treat ±2 pt as derivation noise). Wider widths are
   skipped deliberately: they would cross CPU clusters/frequency bins on this
   hybrid SoC.
+- **BOLT stacks app-dependently on a non-LTO PGO build** (`pgo-bolt`,
+  added 2026-12-03): every cell sits within ±3.5% of its `pgo` cell, and
+  `pgo-bolt` beats the full `lto-pgo-bolt` triple on tokei (−6.47%) —
+  see the `pgo-bolt` section below.
+
+### PGO+BOLT without pipeline LTO (`pgo-bolt`, added 2026-12-03)
+
+The `pgo-bolt` variant applies BOLT to a PGO build with no pipeline-injected
+LTO. Its input uses the primer generate→use recipe minus all LTO flags
+(`build-variant.sh` `pgo-bolt` branch; decision of record in the PB-family
+addendum of `results/pgo-relocs-research.md`). Every cell shares the codegen
+universe of its app's `pgo` cell: the pipeline injects no LTO flags into
+either, so both inherit only the app manifest (thin LTO for tokei/typst,
+fat LTO + CGU=16 for ruff, none for ripgrep). State dirs are isolated
+(`profiles/<app>/pgo-bolt/`), and inputs are preserved separately as
+`artifacts/<app>/pgo-bolt-src/` so the audited `lto-pgo-bolt` inputs stay
+untouched.
+
+Input gates (PB3 — the `pgo-bolt` build-campaign task, not the
+`PB3-seq-relocs-nolto` probe tag; 2026-12-03): all four apps bound.
+`.text` vs the `pgo` cells: tokei 2,001,628 (+0.25%), typst 17,216,084
+(−0.01%), ripgrep 2,330,044 (+0.35%), ruff 15,984,656 (+2.5%). Runtime
+instruction counts are pgo-class everywhere. tokei's input executed 51.81
+G vs the `pgo` cell's 49.29 G (+5.1%): the profile is bound but not
+bit-identical — the primer profile is the `pgo-bolt` cell's own
+instrumented build, not the `pgo`
+cell's `app.profdata`. This is consistent with the probe's +4.0%
+active-but-unexploitable-profile reading.
+
+Decomposition (i) — does BOLT layout stack on PGO without pipeline LTO
+(`pgo-bolt` vs `pgo`)? App-dependent, and small: wins on typst (−2.15%) and
+ruff (−1.05%); losses on tokei (+3.44%) and ripgrep (+2.54% literal /
++1.18% regex). All five cells sit within ±3.5% at cv ≤ 0.62%.
+
+Decomposition (ii) — does LTO help or hurt the stack (`pgo-bolt` vs
+`lto-pgo-bolt`)? Not uniformly. `pgo-bolt` beats the full triple on tokei
+(3,508.4 vs 3,750.9 ms, −6.47%) and edges typst (3,333.0 vs 3,356.4 ms,
+−0.70%). LTO stays ahead on ripgrep (`pgo-bolt` is +5.36% literal / +2.43%
+regex vs `lto-pgo-bolt`). ruff's sibling comparison runs against the
+**archived** pre-fix `lto-pgo-bolt` row (commit a8e27ad: fat-LTO + BOLT
+without effective PGO, see ‡ above) — the −14.79% figure carries that
+caveat. It is not a comparison against true LTO+PGO+BOLT.
+
+Cross-arch note: bz-vl's `pgo-bolt` column is pending relay from the
+coordinator; bz-vl runs its own track. No bz-vl `pgo-bolt` numbers are
+published here. Context only (shared session store, provenance-disclosed):
+bz-vl's tokei `pgo-bolt` run reused shared state dirs
+(`profiles/tokei/bolt/`, `artifacts/tokei/bolt-src`) and overwrote its bolt
+input — a deliberate deviation from opi6's isolated `pgo-bolt-src` layout.
+
+Matrix state: 35 cells (5 scenarios × 7 variants): 33 live + 1 archived
+(ruff `lto-pgo-bolt` ‡); 34 measured rows ship in `results.csv`, and only
+ruff/`lto-pgo` remains blocked (†).
 
 ## Case study: tokei-kernel — why BOLT regressed (+7.5%)
 
@@ -415,6 +489,13 @@ fingerprint (all `.text*` + `.bolt.org.text`) of every artifact, plus
    the PGO build's 17.36 G — this counter signature (plus `.text` size) is the
    fast way to detect missing-PGO builds. Saved in
    `results/perfstat-typst.csv`.
+5. **`pgo-bolt-src` inputs vs `pgo` artifacts (opi6, 2026-12-03)** — same
+   audit for the new variant: `.text` fingerprints sit at the `pgo` cells
+   (tokei 2,001,628 +0.25%; typst 17,216,084 −0.01%; ripgrep 2,330,044
+   +0.35%; ruff 15,984,656 +2.5%) and runtime counters are pgo-class (tokei
+   51.81 G vs 49.29 G; ruff 83.27 G vs 83.30 G). tokei's +5.1% instruction
+   delta shows the profile bound but not bit-identical: the primer profile is
+   the cell's own instrumented build, not the `pgo` cell's `app.profdata`.
 
 Corrected typst result: `lto-pgo-bolt` = −11.2% (ties `lto-pgo` at −11.6%;
 the residual 0.4 pt is the unstripped+reloc binary's loader startup). The
@@ -427,6 +508,12 @@ invalid artifact is preserved at `artifacts/typst/lto-pgo-bolt-old-invalid/`.
 - Training profile is collected from a non-LTO instrumented build and consumed
   by both `pgo` and `lto-pgo` builds (function-name keyed; standard practice).
 - BOLT variants are validated (`--version` + a training run) before timing.
+- `pgo-bolt` (added 2026-12-03) applies BOLT to a PGO build with no
+  pipeline-injected LTO. Every cell shares the codegen universe of its app's
+  `pgo` cell — both inherit only the manifest settings: thin LTO for
+  tokei/typst, fat LTO + CGU=16 for ruff (its "no LTO" is manifest-qualified),
+  none for ripgrep. Input audits: item 5 in the Input-binary integrity audit
+  section.
 - Benchmark commands must keep CV < ~5%; otherwise rerun (script gate: rerun
   manually if `cv_pct` in results.csv exceeds 5).
 - Stretch phase: rustc self-optimization via bootstrap `rust.pgo = "all"` +

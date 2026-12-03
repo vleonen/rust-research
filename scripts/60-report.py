@@ -16,7 +16,7 @@ RESULTS = ROOT / "results"
 RAW = RESULTS / "raw"
 ARTIFACTS = ROOT / "artifacts"
 APPS = ["ripgrep", "ruff", "tokei", "typst"]
-VARIANTS = ["baseline", "lto", "pgo", "lto-pgo", "bolt", "lto-pgo-bolt"]
+VARIANTS = ["baseline", "lto", "pgo", "pgo-bolt", "lto-pgo", "bolt", "lto-pgo-bolt"]
 SCENARIOS = {
     "ripgrep": ["rg-literal", "rg-regex"],
     "ruff": ["ruff-check"],

@@ -1,7 +1,0 @@
-# tag=B8-seq-relocs-strip thin=0 twopass=1 relocs=1 runs=3
-2185897393,,cycles,957329250,100.00,,
-7991323955,,instructions,957329210,100.00,3.66,insn per cycle
-2186764888,,cycles,955886760,100.00,,
-7993293336,,instructions,955889030,100.00,3.66,insn per cycle
-2186184141,,cycles,955265870,100.00,,
-7991423281,,instructions,955268830,100.00,3.66,insn per cycle

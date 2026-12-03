@@ -95,7 +95,8 @@ last-wins ⇒ all target deps carried bitcode).
    single-point construction binds on cargo 1.100.1 / rustc 1.94.1-dev
    aarch64. Evidence (`results/pgo-probe/`): A0-lto has
    `{txt,csv,disasm,-v.log}`; A3-final-only has
-   `{txt,csv,disasm,-v.log,-step1-v.log}`. The pre-A3 A0-lto evidence
+   `{txt,csv,disasm,-v.log,-step1-v.log}` (now in git history at 2486e2a —
+   removed from disk by the PB run). The pre-A3 A0-lto evidence
    survives in git history, e.g.
    `git show a3160fa:results/pgo-probe/A0-lto.csv`.
 
@@ -122,12 +123,13 @@ RUNS=5 scripts/81-pgo-relocs-probe.sh              # full matrix
 STRIP=1 TAGS="A0-lto B1-ss-relocs B8-seq-relocs-strip" \
   RUNS=5 scripts/81-pgo-relocs-probe.sh            # minimal fix demonstration
 ```
-Retained evidence: `results/pgo-probe/<tag>.{txt,csv,disasm,-v.log}` for
-**A0-lto, B1-ss-relocs, B8-seq-relocs-strip**, plus
-`A3-final-only.{txt,csv,disasm,-v.log,-step1-v.log}` (the other tags'
-files were not retained; the table above is the record of record). The
-committed A0-lto files are the 2026-12-02 re-run — the same-run anchor
-for the A3 comparison. Caveats: the probe
+Retained evidence: `results/pgo-probe/` now holds the within-run PB set —
+**A0-lto, T0-thin, PB1-nolto-ss, PB2-seq-nolto, PB3-seq-relocs-nolto**, each
+`{csv,txt,disasm,-v.log}` (see the PB-family addendum below). The pre-PB
+retained sets (A3-final-only ×5 files; B1-ss-relocs and B8-seq-relocs-strip
+×4 files each; the 2026-12-02 A0-lto re-run) were replaced by the PB run and
+remain recoverable in git history at commit 2486e2a. The results table above
+is the record of record for those families. Caveats: the probe
 CSV headers omit N/SEED (N=40M was passed as the workload argument); the
 probe vehicle lives in the gitignored `apps/probe-pgo/` (3 crates plus
 `.probe-inner.sh`, which holds the flag matrix) — recreate that workspace
@@ -173,3 +175,71 @@ Precision note carried from the bz-vl gate audit: `.bolt.org.text` is
 not reproduce (small patch clusters, 0.29–0.63%) — earlier records' wording
 "byte-exact" meant size-exact; wording corrected in AGENTS.md and the
 incidents file.
+
+## PB-family addendum (opi6, 2026-12-03)
+
+Question: does single-shot `-Cprofile-use` bind in NON-LTO builds? The A/B
+families above probed fat-LTO builds only; the new `pgo-bolt` variant needs a
+non-LTO answer before its input recipe is chosen. Same vehicle
+(`apps/probe-pgo/`), N=40M, fresh target per tag; verdicts are within-run
+against the PB family's own anchor (T0-thin, not A0-lto).
+
+| probe | flags | instr G | Δ% vs T0-thin | verdict |
+|---|---|---|---|---|
+| T0-thin | no LTO (PB-family anchor) | 9.243 | anchor | — |
+| PB1-nolto-ss | `-Cprofile-use`, single-shot, no LTO | 9.241 | −0.02% | **inert** |
+| PB2-seq-nolto | generate → use, same target, no LTO | 9.617 | +4.0% | **inert** |
+| PB3-seq-relocs-nolto | B2-shape + relocs on the use pass, no LTO | 9.616 | +4.0% | **inert** |
+
+Gates: cv ≤ 0.012%; checksums identical, dyn==direct PASS; devirt NONE
+(expected — caveat 6 above). Flags verified in the `-v` logs: PB3's use pass
+carries relocs ×3 + profile-use ×3 with no LTO, strip parity vs the retained
+B8 log (the B8 evidence set is now in git history at 2486e2a, not on
+disk). Secondary observation: non-LTO executes fewer instructions than
+fat-LTO on this vehicle (T0-thin 9.243 G vs A0-lto 11.063 G), consistent with
+the historical T0/A0 rows. Display nit: T0-thin's console "BOUND" cell is a
+family-anchor artifact (no PB prefix ⇒ judged against A0-lto); PB-family
+comparisons run against T0-thin.
+
+Probe-blindness interpretation (decision of record): the probe is
+structurally blind to non-LTO binding. Its discriminating signal (A2/B8's
+−27.7%) is profile-guided cross-crate inlining/splitting, which cannot exist
+without LTO. On this vehicle the hot work lives in other crates
+(hotlib→midlib→app via `&dyn`), so a bound non-LTO build would still score
+≈anchor; the +4.0% is a real, active-but-unexploitable profile. This mirrors
+the x86 addendum caveat ("the probe cannot expose the binding stage").
+App-level truth: non-LTO generate→use binds at scale — every `pgo` matrix
+cell is a non-LTO generate→use build and binds (tokei pgo 49.4 G, −28.36%
+wall, counter-verified twice; ruff pgo −23.3%, re-benched). PB1's −0.02%
+matches the single-shot defect family (A1/B1 inert), so single-shot is
+rejected for the input build.
+
+Recipe decision: the `pgo-bolt` input build = the primer generate→use flow of
+`build-variant.sh`'s `lto-pgo-bolt` branch, flag-for-flag, MINUS all LTO
+flags. Primer generate: non-LTO, STRIP=none, no relocs → `train.sh` → merge
+to `profiles/<app>/pgo-bolt/primer.profdata`. Use pass: non-LTO, STRIP=none,
+`-Clink-arg=-Wl,--emit-relocs -Cprofile-use=<primer>`. Binding arbiter = the
+tokei-first app-level counter gate, not the probe. State dirs isolated
+(`profiles/<app>/pgo-bolt/`; inputs preserved as
+`artifacts/<app>/pgo-bolt-src/`, leaving the audited `lto-pgo-bolt` inputs
+untouched).
+
+Outcome (PB3 — the build-campaign task, not the `PB3-seq-relocs-nolto`
+probe tag above; 2026-12-03, ~91 min, exclusive): 4/4 apps BOUND
+at app scale, all gates green. tokei: input .text 2,001,628 (+0.25% vs pgo),
+runtime instr 49.2941 G (pgo) → 51.8087 G (input, +5.1%, pgo-class) →
+51.5855 G (BOLT, −0.4%) — bound but not bit-identical to the `pgo` cell: the
+primer profile is the cell's own instrumented build, not the `pgo` cell's
+`app.profdata` (consistent with the probe's +4.0% active-profile reading).
+typst: input 17,216,084 (−0.01% vs pgo); 17.4277 → 17.4040 → 17.3950 G.
+ripgrep: input 2,330,044 (+0.35%); literal 4.3432 → 4.3506 → 4.3567 G; regex
+8.8641 → 8.9733 → 8.9511 G. ruff: **completed its input build with no hang**
+(~43 min; see `results/arm64-incidents.md`) — input .text 15,984,656 (+2.5%
+vs pgo; not the baseline 17,018,832 class); 83.2953 → 83.2729 → 82.9676 G.
+The known hang universe narrows accordingly: it requires fat + pipeline-injected
+CGU=1 + `-Cprofile-use` together (the `lto-pgo` shape, attempts 5–6 logs);
+manifest-level fat-LTO (ruff, CGU=16) with profile-use does not hang.
+Benched cells (PB4, the bench-pass task, 30 runs, cv ≤ 0.62%): tokei
+−25.89%, ripgrep −1.64% literal / −4.84% regex, typst −19.91%, ruff
+−24.14% vs baseline
+(`results/results.csv`).

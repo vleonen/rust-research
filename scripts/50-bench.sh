@@ -15,6 +15,7 @@ for APP in $(cut -d: -f1 "$(dirname "$0")/apps.conf" | grep -v '^#'); do
     for ART in "$ARTIFACTS/$APP"/*/; do
       VARIANT=$(basename "$ART")
       [ "$VARIANT" = "bolt-src" ] && continue
+      [ "$VARIANT" = "pgo-bolt-src" ] && continue
       EXE="$ART/$BIN_NAME"
       [ -x "$EXE" ] || continue
       JSON="$RESULTS/raw/$APP-$VARIANT-$SCN.json"

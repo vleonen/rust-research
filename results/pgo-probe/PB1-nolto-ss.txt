@@ -2,12 +2,12 @@
 [checksum]
 checksum: checksum 17299600724204393738 12678621337078009081 12678621337078009081
 [static]
-text: 225428
-symbols_total: 564
-symbols_hotlib: 3
-symbols_midlib: 0
+text: 255380
+symbols_total: 1153
+symbols_hotlib: 5
+symbols_midlib: 3
 symbols_coldmix: 1
 symbols_coldsplit: 0
-blr: 137
-[perf x3]
-[probe B1-ss-relocs done]
+blr: 144
+[perf x5]
+[probe PB1-nolto-ss done]

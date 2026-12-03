@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build one app in one optimization variant.
 #   usage: build-variant.sh <app> <variant>
-#   variants: baseline | lto | pgo | lto-pgo | bolt | lto-pgo-bolt
+#   variants: baseline | lto | pgo | pgo-bolt | lto-pgo | bolt | lto-pgo-bolt
 #
 # Profile collection is instrumentation-based:
 #   PGO:  -Cprofile-generate -> training -> llvm-profdata merge -> -Cprofile-use
@@ -13,7 +13,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 APP="${1:?app}"; VARIANT="${2:?variant}"
 case "$VARIANT" in
-  baseline|lto|pgo|lto-pgo|bolt|lto-pgo-bolt) ;;
+  baseline|lto|pgo|pgo-bolt|lto-pgo|bolt|lto-pgo-bolt) ;;
   *) echo "unknown variant $VARIANT" >&2; exit 2;;
 esac
 
@@ -55,7 +55,7 @@ cbuild() { # $1 = RUSTFLAGS string; cargo env vars may be set as prefix assignme
     *-Cprofile-generate=*) echo "--- [$APP/$VARIANT] instrumented build - no artifact copy"; return 0;;
   esac
   case "$VARIANT" in
-    bolt|lto-pgo-bolt) echo "--- [$APP/$VARIANT] bolt input build - artifact written by llvm-bolt"; return 0;;
+    bolt|pgo-bolt|lto-pgo-bolt) echo "--- [$APP/$VARIANT] bolt input build - artifact written by llvm-bolt"; return 0;;
   esac
   cp "target/release/$BIN" "$OUT/$BIN"
 }
@@ -89,6 +89,52 @@ case "$VARIANT" in
     else
       cbuild "-Cprofile-use=$P/app.profdata"
     fi
+    ;;
+  pgo-bolt)
+    # PB probes inert: the probe is blind to non-LTO binding (its fat-LTO
+    # signal was cross-crate inlining, absent in non-LTO); the pgo cells
+    # prove non-LTO generate->use binds at app scale. Fat-LTO analog:
+    # probe B8 / Phase 6-R. Binding is arbitrated by the app-level counter
+    # gate (the build-variant caller's gate, not here).
+    # See results/pgo-relocs-research.md.
+    SRC="$ARTIFACTS/$APP/pgo-bolt-src"
+    PB="$P/pgo-bolt"
+    mkdir -p "$SRC" "$PB"
+    rm -f "$PB"/*.fdata "$PB"/merged.fdata
+
+    PRIMER_RAW="$PB/primer-raw"
+    rm -rf "$PRIMER_RAW"; mkdir -p "$PRIMER_RAW"
+    echo "--- [$APP/$VARIANT] primer generate build (profile binding)"
+    CARGO_PROFILE_RELEASE_STRIP=none cbuild "-Cprofile-generate=$PRIMER_RAW"
+    echo "--- [$APP/$VARIANT] primer training run"
+    LLVM_PROFILE_FILE="$PRIMER_RAW/app-%p-%m.profraw" \
+      "$SCRIPT_DIR/train.sh" "$APP"
+    "$LLVM_BIN/llvm-profdata" merge -o "$PB/primer.profdata" "$PRIMER_RAW"/*.profraw
+    echo "--- [$APP/$VARIANT] primer done: $PB/primer.profdata"
+    # relocs ride the use pass only (carrying them in the generate pass was
+    # M1's design flaw; see results/pgo-relocs-research.md)
+    CARGO_PROFILE_RELEASE_STRIP=none \
+      cbuild "-Clink-arg=-Wl,--emit-relocs -Cprofile-use=$PB/primer.profdata"
+    cp "target/release/$BIN" "$SRC/$BIN"
+
+    echo "--- [$APP/$VARIANT] bolt instrument"
+    "$LLVM_BIN/llvm-bolt" "$SRC/$BIN" -o "$SRC/$BIN.boltinst" \
+      --instrument --instrumentation-file "$PB/train" \
+      --instrumentation-file-append-pid 2>&1 | tail -n 3
+
+    echo "--- [$APP/$VARIANT] training (instrumented)"
+    "$SCRIPT_DIR/train.sh" "$APP" "$SRC/$BIN.boltinst" 10
+
+    echo "--- [$APP/$VARIANT] merging fdata"
+    "$LLVM_BIN/merge-fdata" "$PB"/train*.fdata > "$PB/merged.fdata"
+
+    echo "--- [$APP/$VARIANT] bolt optimize"
+    "$LLVM_BIN/llvm-bolt" "$SRC/$BIN" -o "$OUT/$BIN" \
+      --data "$PB/merged.fdata" \
+      --reorder-blocks=ext-tsp \
+      --reorder-functions=hfsort+ \
+      --split-functions=3 2>&1 | tail -n 5
+    rm -f "$SRC/$BIN.boltinst"
     ;;
   bolt|lto-pgo-bolt)
     SRC="$ARTIFACTS/$APP/bolt-src"

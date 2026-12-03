@@ -1,0 +1,56 @@
+# app=ripgrep scenario=rg-literal variant=pgo-bolt-src runs=5 pin=6,7 events=cycles,instructions,branches,branch-misses,cache-references,cache-misses,L1-dcache-load-misses,L1-icache-load-misses,dTLB-load-misses,iTLB-load-misses
+# run=1
+2706038870,,cycles,2350135690,100.00,,
+4348213050,,instructions,2350135230,100.00,1.61,insn per cycle
+373942018,,branches,2350135840,100.00,,
+6801790,,branch-misses,2350134980,100.00,1.82,of all branches
+1435807289,,cache-references,2350134770,100.00,,
+67684775,,cache-misses,2350133740,100.00,4.71,of all cache refs
+67684778,,L1-dcache-load-misses,2350132920,100.00,,
+55778577,,L1-icache-load-misses,2350131410,100.00,,
+23283360,,dTLB-load-misses,2350129150,100.00,,
+11665881,,iTLB-load-misses,2350126600,100.00,,
+# run=2
+2707375985,,cycles,2345869310,100.00,,
+4350009486,,instructions,2345869620,100.00,1.61,insn per cycle
+374128195,,branches,2345868960,100.00,,
+6886452,,branch-misses,2345867980,100.00,1.84,of all branches
+1433569089,,cache-references,2345867850,100.00,,
+66052700,,cache-misses,2345867090,100.00,4.61,of all cache refs
+66052716,,L1-dcache-load-misses,2345866390,100.00,,
+55959728,,L1-icache-load-misses,2345864840,100.00,,
+23529546,,dTLB-load-misses,2345863160,100.00,,
+11652110,,iTLB-load-misses,2345861250,100.00,,
+# run=3
+2742518193,,cycles,2320184260,100.00,,
+4439263230,,instructions,2320184500,100.00,1.62,insn per cycle
+383002139,,branches,2320184950,100.00,,
+6869684,,branch-misses,2320183470,100.00,1.79,of all branches
+1461384154,,cache-references,2320183070,100.00,,
+66508770,,cache-misses,2320182490,100.00,4.55,of all cache refs
+66508779,,L1-dcache-load-misses,2320181470,100.00,,
+55822426,,L1-icache-load-misses,2320179990,100.00,,
+24261885,,dTLB-load-misses,2320178200,100.00,,
+12238660,,iTLB-load-misses,2320176050,100.00,,
+# run=4
+2732401973,,cycles,2306746620,100.00,,
+4447037149,,instructions,2306747760,100.00,1.63,insn per cycle
+383630591,,branches,2306747050,100.00,,
+6468821,,branch-misses,2306746780,100.00,1.69,of all branches
+1462102053,,cache-references,2306746810,100.00,,
+65722019,,cache-misses,2306746000,100.00,4.50,of all cache refs
+65722031,,L1-dcache-load-misses,2306744860,100.00,,
+53371859,,L1-icache-load-misses,2306743670,100.00,,
+24149520,,dTLB-load-misses,2306742140,100.00,,
+11568316,,iTLB-load-misses,2306739980,100.00,,
+# run=5
+2703578886,,cycles,2351946750,100.00,,
+4350635797,,instructions,2351948410,100.00,1.61,insn per cycle
+374221577,,branches,2351948280,100.00,,
+6504796,,branch-misses,2351948380,100.00,1.74,of all branches
+1432416444,,cache-references,2351948100,100.00,,
+67243438,,cache-misses,2351947090,100.00,4.69,of all cache refs
+67243456,,L1-dcache-load-misses,2351946690,100.00,,
+54169817,,L1-icache-load-misses,2351945660,100.00,,
+23334430,,dTLB-load-misses,2351944080,100.00,,
+11507346,,iTLB-load-misses,2351942440,100.00,,

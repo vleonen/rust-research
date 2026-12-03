@@ -372,3 +372,37 @@ row = 29/30 shipped. Log:
 `logs/A6-EXIT-DROPPED`) (`logs/A6-EXIT-DROPPED` is a hand-written marker
 — the launcher died with the container, so the log carries no exit line;
 launcher scripts `logs/a6-launch.sh` + `logs/a6-inner.sh`).
+
+## 2026-12-03 (PB3, the build-campaign task — opi6 pgo-bolt track) — ruff/pgo-bolt: completed, no hang
+
+The `pgo-bolt` build campaign (primer generate→use minus all LTO flags;
+decision of record in the PB-family addendum of
+`results/pgo-relocs-research.md`) ran 2026-12-03 10:56:08–12:26:57 UTC,
+exclusive, tokei-first, ruff last under the structural playbook (kill on
+signature, no retry on signature). Outcome: **ruff/pgo-bolt COMPLETED in
+~43 min on the first launch — zero stalls, zero retries**, no poison guard
+needed.
+
+The use pass (manifest fat-LTO + CGU=16 + `-Cprofile-use` + relocs) built
+normally. This narrows the known hang universe: the hang requires fat-LTO +
+**pipeline-injected** CGU=1 + `-Cprofile-use` together (the `lto-pgo` shape —
+attempts 5–6 logs above). Manifest-level fat-LTO (ruff, CGU=16) with
+profile-use does not hang.
+
+Gates (all green): input .text 15,984,656 (+2.5% vs the `pgo` cell; vs `lto`
+15,748,528; not the baseline 17,018,832 class); runtime instr 83.2953 G
+(pgo) → 83.2729 G (input, −0.03%) → 82.9676 G (BOLT output, −0.37%) —
+pgo-class throughout; `ruff check` smoke PASS; BOLT output `.bolt.org.text`
+size-exact vs input. Provenance: all ruff cells inherit app-level fat-LTO
+from the upstream manifest (`[profile.release] lto = "fat"`, CGU=16); the
+pipeline injects no LTO into `pgo-bolt`, so it shares the `pgo` cell's
+codegen universe (benched −24.14% vs baseline, −1.05% vs pgo; PB4, the
+bench-pass task).
+
+Matrix state after the PB4 bench pass: 35 cells (5 scenarios × 7 variants):
+33 live + 1 archived (ruff `lto-pgo-bolt` ‡) + 1 blocked — 34 measured
+rows in `results.csv`; `ruff/lto-pgo` remains the single blocked cell
+(ledger above, closed at six launches). The "29/30 shipped" statements in
+the earlier entries described the 6-variant matrix and stand as history.
+Bench log: `logs/pb4-bench-123023.log`; counter CSVs
+`results/raw-perf/perf-stat-ruff-ruff-check-{pgo-bolt,pgo-bolt-src}.csv`.

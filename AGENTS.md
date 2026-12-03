@@ -35,7 +35,7 @@ Numbered scripts run in order — each stage depends on the previous:
   `50` skips existing `results/raw/*.json` (delete to re-measure).
   `RUNS`/`WARMUP` override bench defaults (30/2).
 - Single rebuild: `scripts/build-variant.sh <app> <variant>` with variants
-  `baseline|lto|pgo|lto-pgo|bolt|lto-pgo-bolt`.
+  `baseline|lto|pgo|pgo-bolt|lto-pgo|bolt|lto-pgo-bolt`.
 - The app/scenario registry is two files: `scripts/apps.conf`
   (`name:binary:scenarios`) + `scripts/scenarios.sh` (`cwd|cores|command`
   templates using `$BIN`, expanded by the caller because hyperfine 2.0 execs

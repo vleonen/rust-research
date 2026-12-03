@@ -4,7 +4,7 @@ set -euo pipefail
 . "$(dirname "$0")/env.sh"
 . "$(dirname "$0")/scenarios.sh"
 
-VARIANTS=(baseline lto pgo lto-pgo bolt lto-pgo-bolt)
+VARIANTS=(baseline lto pgo pgo-bolt lto-pgo bolt lto-pgo-bolt)
 
 for APP in $(cut -d: -f1 "$(dirname "$0")/apps.conf" | grep -v '^#'); do
   for V in "${VARIANTS[@]}"; do

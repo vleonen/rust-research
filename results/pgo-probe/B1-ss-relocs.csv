@@ -1,7 +1,0 @@
-# tag=B1-ss-relocs thin=0 twopass=0 relocs=1 runs=3
-2899242985,,cycles,1268649830,100.00,,
-10741912802,,instructions,1268651520,100.00,3.71,insn per cycle
-2908219215,,cycles,1270975570,100.00,,
-10741860867,,instructions,1270980110,100.00,3.69,insn per cycle
-2899853849,,cycles,1268353150,100.00,,
-10741956394,,instructions,1268357260,100.00,3.70,insn per cycle
