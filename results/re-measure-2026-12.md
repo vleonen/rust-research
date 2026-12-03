@@ -131,8 +131,13 @@ the pre-A3 A0-lto evidence survives in git history, e.g.
 shape — the conventional single-shot use pass on a fresh isolated target —
 and hit the identical stall: rustc froze in late per-crate codegen on the
 same three-crate signature as every prior attempt, exit 124 at the 3 h
-guard. The launch ledger is closed at five launches (four stalls, one
-external interruption). Full record: `results/arm64-incidents.md`.
+guard. Attempt #6 then re-ran that same single-shot shape under extended
+resources (6 h timeout, `CARGO_BUILD_JOBS=16`). The coordinator dropped
+it while in flight at 1 h 53 min, before any gate was reached and
+before the stall-determination process ran, so it is counted as a
+coordinator-directed drop, not a stall. The launch ledger is closed at
+six launches (four stalls, one external interruption, one
+coordinator-directed drop). Full record: `results/arm64-incidents.md`.
 
 ## Recorded decision
 
