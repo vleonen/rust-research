@@ -33,20 +33,23 @@ export ARTIFACTS="$RSEARCH_ROOT/artifacts"
 export RESULTS="$RSEARCH_ROOT/results"
 
 # Pinning, host-derived:
-#   x86_64 (i7-13700): P-cores = CPUs 0-15 (SMT pairs of cores 0-7), E-cores 16-23.
-#     BENCH_CPUSET       = 0-7                     (one thread per physical P-core; multithreaded apps)
-#     BENCH_CORES_STRICT = 0,2,4,6,8,10,12,14      (no SMT siblings; single-threaded scenarios)
 #   aarch64 (opi6 hybrid): the only comparable quiet unit is the 2.3 GHz
 #     Cortex-A720 pair = CPUs 6,7 (~50-82 IRQs/5 s vs 1,683 on cpu0); both
 #     values are the same pair — do not widen across clusters (frequency bins
 #     differ; see scripts/79-scaling-sweep-arm64.sh).
+#   x86_64: NO default here. A quiet-pair choice is a per-host measurement
+#     decision, not a topology guess: bz-vl pins benches to its dedicated
+#     12,15 P-core pair, hardcoded per scenario in that machine's
+#     scenarios.sh (train.sh and 50-bench.sh apply it). The old silent
+#     taskset 0-7 default was removed on 2026-12-03:
+#     nothing consumed it, and a silent default would mis-pin any other
+#     x86_64 host. Set BENCH_CPUSET / BENCH_CORES_STRICT explicitly when a
+#     scenario template needs them (scenarios.sh expands them verbatim).
 case "$(uname -m)" in
   aarch64|arm64)
     export BENCH_CPUSET="${BENCH_CPUSET:-6,7}"
     export BENCH_CORES_STRICT="${BENCH_CORES_STRICT:-6,7}" ;;
-  *)
-    export BENCH_CPUSET="${BENCH_CPUSET:-0-7}"
-    export BENCH_CORES_STRICT="${BENCH_CORES_STRICT:-0,2,4,6,8,10,12,14}" ;;
+  *) ;;
 esac
 export BUILD_JOBS="${BUILD_JOBS:-$(nproc)}"
 

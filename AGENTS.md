@@ -46,10 +46,13 @@ Numbered scripts run in order — each stage depends on the previous:
 
 - README results are from `bz-vl` (x86_64, i7-13700). The current host `opi6`
   is **aarch64**; target triple is derived from `uname -m` in `env.sh`, so
-  x86_64 assumptions (e.g. README's `taskset -c 0-7` P-core pinning) do not
-  transfer.
+  x86_64 assumptions (e.g. bz-vl's P-core pinning: the native era pinned
+  `taskset 0-7` for multithreaded scenarios and `0,2,4,6,8,10,12,14` for
+  strict single-thread ones; the corrected methodology pins benches to the
+  dedicated `12,15` pair) do not transfer.
 - opi6 is hybrid big.LITTLE: the only comparable quiet unit is the
-  Cortex-A720 pair = CPUs `6,7` (hardcoded per scenario in `scenarios.sh`).
+  Cortex-A720 pair = CPUs `6,7` (`env.sh`'s aarch64 default; `scenarios.sh`
+  applies it per scenario).
   Do not widen pinning across CPU clusters — widths cross frequency bins and
   are not comparable (see `79-scaling-sweep-arm64.sh`).
 - App builds bypass rustup: `build-variant.sh` calls the stage1 rustc directly

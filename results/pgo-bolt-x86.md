@@ -112,7 +112,7 @@ shrink occurs in ripgrep and ruff without a wall-time change vs pgo
 | ruff | ruff-check | baseline | 5705.7 | 0.89 | — | — |
 | ruff | ruff-check | pgo | 4395.5 | 1.69 | -23.0% | — |
 | ruff | ruff-check | pgo-bolt | 4390.5 | 0.65 | -23.1% | verified |
-| ruff | ruff-check | lto-pgo-bolt | 10760.6 | — | +88.6% | archived (a8e27ad), condemned input |
+| ruff | ruff-check | lto-pgo-bolt | 10760.6 | — | n/a | archived (a8e27ad), condemned arm64-era input — no container-era x86 Δ exists |
 | tokei | tokei-kernel | baseline | 2301.1 | 2.63 | — | — |
 | tokei | tokei-kernel | pgo | 1805.5 | 2.19 | -21.5% | — |
 | tokei | tokei-kernel | lto-pgo | 1950.7 | 2.20 | -15.2% | — |
@@ -130,14 +130,16 @@ shrink occurs in ripgrep and ruff without a wall-time change vs pgo
 |---|---|---|---|---|---|
 | rg-literal | 428.7 | 426.8 | -0.5% | 427.0 | -0.1% |
 | rg-regex | 775.3 | 777.0 | +0.2% | 770.6 | +0.8% |
-| ruff-check | 4395.5 | 4390.5 | -0.1% | 10760.6* | -59.2%* |
+| ruff-check | 4395.5 | 4390.5 | -0.1% | n/a | n/a |
 | tokei-kernel | 1805.5 | 1654.2 | -8.4% | 1923.6 | -14.0% |
 | typst-compile | 1463.9 | 1448.3 | -1.1% | 1486.2 | -2.5% |
 
-(*) ruff lto-pgo-bolt is the archived Dec-1 measurement of a condemned
-input; the -59.2% is a property of that sibling, not of pgo-bolt. No
-valid lto-pgo-bolt sibling exists for ruff; the valid parent comparison
-is vs pgo: -0.1%.
+ruff lto-pgo-bolt has no container-era sibling number on x86: the cell is
+condemned (fat-LTO x profile-use hang). The only measurement in this
+record is the archived Dec-1 arm64-era value (10,760.6 ms), whose deltas
+mix eras and are not shown; the x86 native-era measurement (3,784.6 ms,
+−25.4%) lives in results/bz-vl-summary.md and results/bz-vl-results.csv.
+The valid parent comparison is vs pgo: -0.1%.
 
 Reading: BOLT on top of PGO without LTO is neutral on ripgrep, ruff, and
 typst (within +-1%), gains only on tokei (-8.4%), and dropping LTO from
@@ -150,7 +152,7 @@ ripgrep unchanged.
 |---|---|---|---|---|
 | rg-literal | -2.6% | -3.2% | -3.0% | -3.0% |
 | rg-regex | -6.5% | -7.4% | -6.3% | -7.0% |
-| ruff-check | -23.0% | n/a (condemned) | -23.1% | +88.6% (archived) |
+| ruff-check | -23.0% | n/a (condemned) | -23.1% | n/a (condemned) |
 | tokei-kernel | -21.5% | -15.2% | -28.1% | -16.4% |
 | typst-compile | -17.6% | -15.9% | -18.4% | -16.3% |
 
@@ -180,4 +182,6 @@ condemned; the fault is localized to fat-LTO x profile-use.
 - `60-report.py` rerun today: 33 valid scenario rows (ripgrep 7 variants
   x 2 scenarios, ruff 5, tokei 7, typst 7) + 1 archived condemned
   ruff/lto-pgo-bolt row; `results.csv` and `summary.md` regenerated.
-  These are machine-local outputs and are not staged.
+  These are machine-local outputs and are not staged. 2026-12-03 F1 fix:
+  `60-report.py` now injects `ARCHIVED_ROWS` only for arm64 data; the
+  bz-vl regeneration yields 33 rows with no archived row.

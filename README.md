@@ -207,9 +207,12 @@ binaries and raw jsons are preserved under renames: `artifacts/` →
 legacy pin and remain the legacy reference for the archived matrix above.
 On bz-vl the working-tree `results/results.csv` and `results/summary.md`
 were regenerated on 2026-12-03 (33 valid scenario rows — ripgrep 7 variants
-× 2 scenarios, ruff 5, tokei 7, typst 7 — plus 1 archived condemned
-ruff/lto-pgo-bolt row) from `results/raw/` and are deliberately left
-uncommitted; regenerate any time with `python3 scripts/60-report.py`. The
+× 2 scenarios, ruff 5, tokei 7, typst 7) from `results/raw/` and are
+deliberately left uncommitted; regenerate any time with
+`python3 scripts/60-report.py`. Earlier on 2026-12-03 the regeneration also
+carried 1 archived condemned ruff/lto-pgo-bolt row; the same-day
+platform-conditional fix (archived rows injected only for arm64 data) made
+the bz-vl regeneration a clean 33 measured rows. The
 committed native-era record is reachable in bz-vl git history (clean at
 hash `a2a3f9b6593b0e67c341bf1e232835d279de34f9`). Container results live in
 `results/container-x86-parity.md` (bz-vl-local) + `results/raw/`.
@@ -279,9 +282,10 @@ buildable under the containerized flow as-is on this toolchain
 (profile-use codegen hang, reproduced ×3, matches the arm64 records). The
 x86 native-era ruff lto-pgo-bolt measurement (3,784.6 ms, −25.4%) lives
 only in the committed snapshots `results/bz-vl-summary.md` +
-`results/bz-vl-results.csv` and the archived table above; bz-vl's
-working-tree csv's "archived" row is the arm64 ARCHIVED_ROWS constant,
-not x86 data. The hang is
+`results/bz-vl-results.csv` and the archived table above; the arm64
+ARCHIVED_ROWS constant is no longer injected into x86 outputs (the
+2026-12-03 platform-conditional fix), so bz-vl's working-tree csv holds
+only measured rows. The hang is
 fat-LTO-specific: ruff/pgo-bolt built cleanly without LTO, so the fault is
 localized to fat-LTO × profile-use.
 

@@ -88,6 +88,16 @@ def data_arch():
     return platform.machine()
 
 ARCH = data_arch()
+IS_ARM = ARCH in ("aarch64", "arm64")
+
+# The archived rows are arm64-era measurements (commit a8e27ad, opi6): they
+# are injected only when the measured data itself is arm64 (IS_ARM, from the
+# same hyperfine-metadata architecture data_arch() derives, host-uname
+# fallback). On any other platform's raw data (bz-vl x86_64) the constant
+# stays inert: the ruff lto-pgo-bolt cell simply stays absent, and the x86
+# native-era ruff values (3,784.6 ms / -25.4%) live in the README's archived
+# native snapshot and results/bz-vl-summary.md, never in this csv.
+INCLUDE_ARCHIVED = IS_ARM
 
 rows = []
 archived_used = False
@@ -97,7 +107,7 @@ for app in APPS:
         for v in VARIANTS:
             r = load(app, v, scn)
             key = (app, scn, v)
-            archived = r is None and key in ARCHIVED_ROWS
+            archived = INCLUDE_ARCHIVED and r is None and key in ARCHIVED_ROWS
             if r is None:
                 if not archived:
                     # No measurement and no archived record (e.g. the blocked
@@ -136,7 +146,6 @@ with open(RESULTS / "results.csv", "w", newline="") as f:
     w.writerows(rows)
 
 # markdown summary grouped by scenario
-IS_ARM = ARCH in ("aarch64", "arm64")
 if IS_ARM:
     mach = (f"Machine: arm64 ({ARCH}; this repo's arm64 section documents the exact "
             "CPU pair), app builds via research rustc stage1 on LLVM 21.1.8. "
