@@ -1,0 +1,8 @@
+{
+  "app": "tokei", "cell": "expC-clean", "gate": "diag",
+  "scenario": "tokei-kernel", "runs": 10, "warmup": 1, "pin": "6,7",
+  "event": "instructions", "perf": "/usr/sbin/perf", "interleaved": true,
+  "anchor":   {"path": "/work/artifacts/tokei/baseline/tokei", "median": 66454966756, "cv_pct": 0.0218, "samples": [66454602901, 66493171143, 66451044117, 66447866685, 66452211628, 66455330610, 66461188415, 66454413184, 66455549647, 66472811950]},
+  "candidate":{"path": "/work/logs/diag-tokei-pgo-clean-tokei", "median": 69401813628, "cv_pct": 0.0319, "samples": [69414064499, 69378725129, 69366194392, 69410999528, 69418285445, 69380454101, 69392627728, 69411333583, 69434139996, 69381403077]},
+  "ratio_median": 1.044344
+}

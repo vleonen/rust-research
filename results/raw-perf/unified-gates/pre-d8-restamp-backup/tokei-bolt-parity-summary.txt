@@ -1,0 +1,10 @@
+# bolt parity gate tokei/bolt vs parent baseline (GATE_VERSION=1 perf_mode=native)
+EVIDENCE LEG=lineage state=pass bolt_org_text=2213080 parent_text=2213080
+EVIDENCE LEG=parent-sha state=pass sha=7f6695d38013f4f5a4c7c50dfd603babf30ecc4cd6f4846a6f2a348b88019f79
+EVIDENCE LEG=behavior scenario=tokei-kernel state=pass outputs=/work/results/raw-perf/unified-gates/tokei-bolt-parity/behavior/tokei-kernel
+EVIDENCE LEG=determinism scenario=tokei-kernel state=pass mode=raw
+EVIDENCE LEG=outputs scenario=tokei-kernel state=pass mode=raw
+tokei-kernel anchor_median=66464911626 cand_median=65691825796 ratio=0.988369 anchor_cv=0.0352 cand_cv=0.0536
+EVIDENCE LEG=instr scenario=tokei-kernel ratio=0.988369 dev=0.011631 RATIO=0.988369 ANCHOR_MEDIAN=66464911626 CAND_MEDIAN=65691825796 ANCHOR_CV=0.0352 CAND_CV=0.0536
+EVIDENCE LEG=instr state=pass max_dev=0.011631
+EVIDENCE VERDICT=PASS

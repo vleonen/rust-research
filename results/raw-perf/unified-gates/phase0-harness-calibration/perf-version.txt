@@ -1,0 +1,2 @@
+perf: perf version 6.6.89.g4f8ec1ee12ef
+scenario: cwd=/work/corpora cores=6,7 cmd=$BIN linux-6.12 > /dev/null

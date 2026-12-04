@@ -1,0 +1,8 @@
+{
+  "app": "ruff", "cell": "bolt", "gate": "parity",
+  "scenario": "ruff-check", "runs": 10, "warmup": 1, "pin": "6,7",
+  "event": "instructions", "perf": "/usr/sbin/perf", "interleaved": true,
+  "anchor":   {"path": "/work/artifacts/ruff/baseline/ruff", "median": 110445871767, "cv_pct": 0.1768, "samples": [110454096064, 110444979539, 110443411483, 110445727359, 110442665160, 111010541333, 110451876142, 110443209574, 110446016175, 110601292163]},
+  "candidate":{"path": "/work/artifacts/ruff/bolt/ruff", "median": 108606285270, "cv_pct": 0.1756, "samples": [108630738272, 108586092845, 108599979242, 108595432410, 109015672581, 108610853848, 108629811733, 108596472997, 108601716693, 109003614621]},
+  "ratio_median": 0.983344
+}

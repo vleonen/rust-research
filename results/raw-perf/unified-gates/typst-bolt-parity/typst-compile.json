@@ -1,0 +1,8 @@
+{
+  "app": "typst", "cell": "bolt", "gate": "parity",
+  "scenario": "typst-compile", "runs": 10, "warmup": 1, "pin": "6,7",
+  "event": "instructions", "perf": "/usr/sbin/perf", "interleaved": true,
+  "anchor":   {"path": "/work/artifacts/typst/baseline/typst", "median": 20203804038, "cv_pct": 0.9363, "samples": [20204976096, 20202631980, 20728901727, 20380560025, 20199750782, 20196107846, 20208563708, 20326015996, 20197805357, 20199324982]},
+  "candidate":{"path": "/work/artifacts/typst/bolt/typst", "median": 20133877647, "cv_pct": 0.7666, "samples": [20121904877, 20579006984, 20118203340, 20216029976, 20120361449, 20117385003, 20221683771, 20157426770, 20117355462, 20145850417]},
+  "ratio_median": 0.996539
+}

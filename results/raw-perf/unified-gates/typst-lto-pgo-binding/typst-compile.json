@@ -1,0 +1,8 @@
+{
+  "app": "typst", "cell": "lto-pgo", "gate": "binding",
+  "scenario": "typst-compile", "runs": 10, "warmup": 1, "pin": "6,7",
+  "event": "instructions", "perf": "/usr/sbin/perf", "interleaved": true,
+  "anchor":   {"path": "/work/artifacts/typst/lto/typst", "median": 20189319405, "cv_pct": 0.8076, "samples": [20105781290, 20114408320, 20104641712, 20202187021, 20176451789, 20387307306, 20529966105, 20425651681, 20205824818, 20100801983]},
+  "candidate":{"path": "/work/artifacts/typst/lto-pgo/typst", "median": 17317036528, "cv_pct": 0.7715, "samples": [17310104020, 17313255852, 17688168237, 17311511412, 17419478444, 17371393500, 17320817204, 17413358458, 17311682760, 17310333252]},
+  "ratio_median": 0.857733
+}

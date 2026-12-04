@@ -1,0 +1,8 @@
+{
+  "app": "tokei", "cell": "lto-pgo", "gate": "binding",
+  "scenario": "tokei-kernel", "runs": 10, "warmup": 1, "pin": "6,7",
+  "event": "instructions", "perf": "/usr/sbin/perf", "interleaved": true,
+  "anchor":   {"path": "/work/artifacts/tokei/lto/tokei", "median": 67849692342, "cv_pct": 0.0104, "samples": [67845810831, 67853214186, 67848923564, 67849436404, 67849948281, 67839694969, 67836244338, 67853043198, 67858958657, 67856010081]},
+  "candidate":{"path": "/work/artifacts/tokei/lto-pgo/tokei", "median": 58220823194, "cv_pct": 0.0692, "samples": [58219963573, 58210651965, 58220257495, 58221388894, 58213333937, 58260189988, 58332910533, 58216996304, 58227490778, 58237423299]},
+  "ratio_median": 0.858085
+}

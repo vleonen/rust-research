@@ -1,0 +1,8 @@
+{
+  "app": "ripgrep", "cell": "pgo", "gate": "binding",
+  "scenario": "rg-literal", "runs": 10, "warmup": 1, "pin": "6,7",
+  "event": "instructions", "perf": "/usr/sbin/perf", "interleaved": true,
+  "anchor":   {"path": "/work/artifacts/ripgrep/baseline/rg", "median": 4533290861, "cv_pct": 4.2685, "samples": [4640514278, 4524986196, 4540959656, 4527804102, 4529131374, 4630835595, 4526705784, 4536315669, 4530266053, 5095197629]},
+  "candidate":{"path": "/work/artifacts/ripgrep/pgo/rg", "median": 4317857330, "cv_pct": 0.8281, "samples": [4319461944, 4315605554, 4335674936, 4316685991, 4423167743, 4315646413, 4317988314, 4326765908, 4317726347, 4315669580]},
+  "ratio_median": 0.952477
+}

@@ -1,0 +1,10 @@
+# bolt parity gate ruff/pgo-bolt vs parent pgo (GATE_VERSION=1 perf_mode=native)
+EVIDENCE LEG=lineage state=pass bolt_org_text=15579688 parent_text=15579688
+EVIDENCE LEG=parent-sha state=pass sha=232ab875d4c1812c964be0148a42ed015891d18ea0c9129b8c0b412dba1d38ef
+EVIDENCE LEG=behavior scenario=ruff-check state=pass outputs=/work/results/raw-perf/unified-gates/ruff-pgo-bolt-parity/behavior/ruff-check
+EVIDENCE LEG=determinism scenario=ruff-check state=pass mode=raw
+EVIDENCE LEG=outputs scenario=ruff-check state=pass mode=raw
+ruff-check anchor_median=83281248730 cand_median=82965974583 ratio=0.996214 anchor_cv=0.0536 cand_cv=0.1128
+EVIDENCE LEG=instr scenario=ruff-check ratio=0.996214 dev=0.003786 RATIO=0.996214 ANCHOR_MEDIAN=83281248730 CAND_MEDIAN=82965974583 ANCHOR_CV=0.0536 CAND_CV=0.1128
+EVIDENCE LEG=instr state=pass max_dev=0.003786
+EVIDENCE VERDICT=PASS

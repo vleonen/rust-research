@@ -587,3 +587,31 @@ scope notes) come from the same uncommitted note; the underlying
 measurements they describe are the committed study-dir artifacts named
 alongside each citation — except the S1 census numbers, which trace to
 the on-disk gitignored `artifacts/` binaries (record §11).
+
+## 18. Closure (2026-12-04) — prediction tested by the unified build generation
+
+This record's forward pointer (§13, "Phase 7 (closure build): no
+evidence — out of scope") implied the test this batch ran: rebuild the
+`pgo-bolt` input so that it IS the `pgo` artifact (no recompilation, no
+fresh primer profile), and the +5.03% instruction excess should
+disappear. The unified build generation (2026-12-04) implements exactly
+that — BOLT cells are layout passes over the parent's gated artifact,
+lineage by construction — and the prediction is CONFIRMED on both
+machines:
+
+- arm64 (opi6): `pgo-bolt` output executes 49.028 G instructions/run vs
+  its parent's 49.289 G (−0.53%) — both within 0.6% of this record's
+  committed A-anchor 49.31 G
+  (`results/raw-perf/unified-gates/tokei-pgo-bolt-parity/summary.txt`).
+- x86_64 (bz-vl): −0.14% vs parent
+  (`results/raw-perf/unified-gates/tokei-pgo-bolt-parity/summary.txt`
+  on the bz-vl tree).
+
+The +5.03% provenance drift mechanism is eliminated by construction:
+there is no recompiled input left to drift. The wall component is a
+different story, recorded honestly: `pgo-bolt` vs `pgo` wall flipped
+sign vs this record's committed era on both machines (arm64 −1.11%
+today vs +3.44% committed; x86_64 +1.31% today vs −8.4% committed) —
+era-level wall variance with the instruction stream closed, not a
+codegen change. Full scorecard and the ruling trail:
+`results/build-standardization-2026-12.md` (§5.1 and §2).

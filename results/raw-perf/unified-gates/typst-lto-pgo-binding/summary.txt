@@ -1,0 +1,6 @@
+# binding gate typst/lto-pgo vs anchor lto (GATE_VERSION=1 m=0.07 leg_s_mode=report perf_mode=native)
+typst-compile anchor_median=20189319405 cand_median=17317036528 ratio=0.857733 anchor_cv=0.8076 cand_cv=0.7715
+EVIDENCE LEG=R scenario=typst-compile ratio=0.857733 RATIO=0.857733 ANCHOR_MEDIAN=20189319405 CAND_MEDIAN=17317036528 ANCHOR_CV=0.8076 CAND_CV=0.7715
+EVIDENCE LEG=R state=pass best_scenario=typst-compile best_ratio=0.857733 m=0.07 ratios: typst-compile:0.857733
+EVIDENCE LEG=S state=absent cand_cold=0 anchor_cold=0 mode=report
+EVIDENCE VERDICT=PASS leg_s_mode=report

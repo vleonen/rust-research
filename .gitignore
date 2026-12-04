@@ -10,5 +10,12 @@ apps/
 corpora/
 artifacts/
 profiles/
+artifacts-pre-*/
+profiles-pre-*/
+artifacts-native-x86/
+results/raw-native-x86/
+docker/hostlibs/
 results/raw/
+results/raw-perf/unified-gates/**/behavior/
+scripts/__pycache__/
 .opencode/

@@ -1,0 +1,8 @@
+{
+  "app": "ripgrep", "cell": "pgo-bolt", "gate": "parity",
+  "scenario": "rg-regex", "runs": 10, "warmup": 1, "pin": "6,7",
+  "event": "instructions", "perf": "/usr/sbin/perf", "interleaved": true,
+  "anchor":   {"path": "/work/artifacts/ripgrep/pgo/rg", "median": 8862927738, "cv_pct": 1.1060, "samples": [8863521876, 8871057139, 8865839648, 9156868452, 8861268068, 8861550513, 8862379684, 8862665573, 8863189902, 8861943799]},
+  "candidate":{"path": "/work/artifacts/ripgrep/pgo-bolt/rg", "median": 8858143092, "cv_pct": 1.3892, "samples": [8857354340, 9036753550, 8893464816, 8858367393, 8856451939, 8859191941, 9179282985, 8857918791, 8857560553, 8856578852]},
+  "ratio_median": 0.999460
+}

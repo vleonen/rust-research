@@ -1,0 +1,8 @@
+{
+  "app": "tokei", "cell": "oldrecipe-use", "gate": "diag",
+  "scenario": "tokei-kernel", "runs": 10, "warmup": 1, "pin": "6,7",
+  "event": "instructions", "perf": "/usr/sbin/perf", "interleaved": true,
+  "anchor":   {"path": "/work/artifacts/tokei/baseline/tokei", "median": 66467302791, "cv_pct": 0.0347, "samples": [66477801032, 66480227214, 66455835778, 66460457825, 66439887640, 66513893118, 66460641233, 66500423534, 66452667308, 66473964349]},
+  "candidate":{"path": "/work/logs/diag-tokei-pgo-oldrecipe-tokei", "median": 69375602268, "cv_pct": 0.0403, "samples": [69369062147, 69375049990, 69376154546, 69362483974, 69373598393, 69369153427, 69442826535, 69393840150, 69416422501, 69391736650]},
+  "ratio_median": 1.043755
+}

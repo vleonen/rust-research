@@ -1,0 +1,15 @@
+# bolt parity gate ripgrep/pgo-bolt vs parent pgo (GATE_VERSION=1 perf_mode=native)
+EVIDENCE LEG=lineage state=pass bolt_org_text=2317100 parent_text=2317100
+EVIDENCE LEG=parent-sha state=pass sha=24e6e6e0734f1c9cda068ee283968d6d28afc332df1eb9a3ade208b386dca06f
+EVIDENCE LEG=behavior scenario=rg-literal state=pass outputs=/work/results/raw-perf/unified-gates/ripgrep-pgo-bolt-parity/behavior/rg-literal
+EVIDENCE LEG=determinism scenario=rg-literal state=pass mode=raw
+EVIDENCE LEG=behavior scenario=rg-regex state=pass outputs=/work/results/raw-perf/unified-gates/ripgrep-pgo-bolt-parity/behavior/rg-regex
+EVIDENCE LEG=determinism scenario=rg-regex state=pass mode=raw
+EVIDENCE LEG=outputs scenario=rg-literal state=pass mode=raw
+EVIDENCE LEG=outputs scenario=rg-regex state=pass mode=raw
+rg-literal anchor_median=4363297204 cand_median=4355438711 ratio=0.998199 anchor_cv=2.2763 cand_cv=2.8772
+EVIDENCE LEG=instr scenario=rg-literal ratio=0.998199 dev=-0.001801 RATIO=0.998199 ANCHOR_MEDIAN=4363297204 CAND_MEDIAN=4355438711 ANCHOR_CV=2.2763 CAND_CV=2.8772
+rg-regex anchor_median=8862927738 cand_median=8858143092 ratio=0.999460 anchor_cv=1.1060 cand_cv=1.3892
+EVIDENCE LEG=instr scenario=rg-regex ratio=0.999460 dev=-0.000540 RATIO=0.999460 ANCHOR_MEDIAN=8862927738 CAND_MEDIAN=8858143092 ANCHOR_CV=1.1060 CAND_CV=1.3892
+EVIDENCE LEG=instr state=pass max_pos_dev=0 max_neg_dev=-0.001801 window=D8[-5pct,+2pct]
+EVIDENCE VERDICT=PASS

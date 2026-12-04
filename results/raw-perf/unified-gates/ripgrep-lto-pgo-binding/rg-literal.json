@@ -1,0 +1,8 @@
+{
+  "app": "ripgrep", "cell": "lto-pgo", "gate": "binding",
+  "scenario": "rg-literal", "runs": 10, "warmup": 1, "pin": "6,7",
+  "event": "instructions", "perf": "/usr/sbin/perf", "interleaved": true,
+  "anchor":   {"path": "/work/artifacts/ripgrep/lto/rg", "median": 4465552470, "cv_pct": 3.6406, "samples": [4466355373, 4463935476, 4463881410, 4469713699, 4468875019, 4466921100, 4953230660, 4464535932, 4464749566, 4463387044]},
+  "candidate":{"path": "/work/artifacts/ripgrep/lto-pgo/rg", "median": 4245822462, "cv_pct": 0.9165, "samples": [4242262327, 4242041736, 4242386472, 4261674604, 4349185997, 4246650178, 4254824784, 4244994746, 4243096072, 4296466407]},
+  "ratio_median": 0.950794
+}

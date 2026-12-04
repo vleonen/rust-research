@@ -1,0 +1,8 @@
+# binding gate ripgrep/pgo vs anchor baseline (GATE_VERSION=1 m=0.03 leg_s_mode=report perf_mode=native)
+rg-literal anchor_median=4533290861 cand_median=4317857330 ratio=0.952477 anchor_cv=4.2685 cand_cv=0.8281
+EVIDENCE LEG=R scenario=rg-literal ratio=0.952477 RATIO=0.952477 ANCHOR_MEDIAN=4533290861 CAND_MEDIAN=4317857330 ANCHOR_CV=4.2685 CAND_CV=0.8281
+rg-regex anchor_median=9567695878 cand_median=8833355860 ratio=0.923248 anchor_cv=4.4125 cand_cv=2.0060
+EVIDENCE LEG=R scenario=rg-regex ratio=0.923248 RATIO=0.923248 ANCHOR_MEDIAN=9567695878 CAND_MEDIAN=8833355860 ANCHOR_CV=4.4125 CAND_CV=2.0060
+EVIDENCE LEG=R state=pass best_scenario=rg-regex best_ratio=0.923248 m=0.03 ratios: rg-literal:0.952477 rg-regex:0.923248
+EVIDENCE LEG=S state=absent cand_cold=0 anchor_cold=0 mode=report
+EVIDENCE VERDICT=PASS leg_s_mode=report

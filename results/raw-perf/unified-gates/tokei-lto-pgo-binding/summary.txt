@@ -1,0 +1,6 @@
+# binding gate tokei/lto-pgo vs anchor lto (GATE_VERSION=1 m=0.07 leg_s_mode=report perf_mode=native)
+tokei-kernel anchor_median=67849692342 cand_median=58220823194 ratio=0.858085 anchor_cv=0.0104 cand_cv=0.0692
+EVIDENCE LEG=R scenario=tokei-kernel ratio=0.858085 RATIO=0.858085 ANCHOR_MEDIAN=67849692342 CAND_MEDIAN=58220823194 ANCHOR_CV=0.0104 CAND_CV=0.0692
+EVIDENCE LEG=R state=pass best_scenario=tokei-kernel best_ratio=0.858085 m=0.07 ratios: tokei-kernel:0.858085
+EVIDENCE LEG=S state=absent cand_cold=0 anchor_cold=0 mode=report
+EVIDENCE VERDICT=PASS leg_s_mode=report

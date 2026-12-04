@@ -1,0 +1,8 @@
+{
+  "app": "tokei", "cell": "pgo-bolt", "gate": "parity",
+  "scenario": "tokei-kernel", "runs": 10, "warmup": 1, "pin": "6,7",
+  "event": "instructions", "perf": "/usr/sbin/perf", "interleaved": true,
+  "anchor":   {"path": "/work/artifacts/tokei/pgo/tokei", "median": 49321950807, "cv_pct": 0.0520, "samples": [49318900765, 49324915298, 49318986316, 49363653156, 49294067021, 49309548101, 49316914959, 49374925756, 49329236937, 49340031496]},
+  "candidate":{"path": "/work/artifacts/tokei/pgo-bolt/tokei", "median": 49108096974, "cv_pct": 0.1014, "samples": [49056290956, 49059507897, 49175711503, 49159404648, 49112335774, 49056773172, 49103858173, 49138243181, 49137837521, 49033311364]},
+  "ratio_median": 0.995664
+}

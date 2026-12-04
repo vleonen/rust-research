@@ -1,0 +1,8 @@
+{
+  "app": "ruff", "cell": "pgo", "gate": "binding",
+  "scenario": "ruff-check", "runs": 10, "warmup": 1, "pin": "6,7",
+  "event": "instructions", "perf": "/usr/sbin/perf", "interleaved": true,
+  "anchor":   {"path": "/work/artifacts/ruff/baseline/ruff", "median": 110447119842, "cv_pct": 0.0169, "samples": [110468574467, 110448274023, 110485192927, 110440038689, 110442741227, 110440692452, 110469564451, 110445965660, 110441954444, 110471286438]},
+  "candidate":{"path": "/work/artifacts/ruff/pgo/ruff", "median": 83283809432, "cv_pct": 0.0145, "samples": [83272433666, 83269064925, 83280592317, 83297651389, 83264058771, 83288207999, 83294675786, 83287026547, 83269165215, 83287746610]},
+  "ratio_median": 0.754060
+}

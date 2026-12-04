@@ -1,0 +1,10 @@
+# bolt parity gate typst/pgo-bolt vs parent pgo (GATE_VERSION=1 perf_mode=native)
+EVIDENCE LEG=lineage state=pass bolt_org_text=17025268 parent_text=17025268
+EVIDENCE LEG=parent-sha state=pass sha=cbe9c6c6457407924f87f190c98e604d4d126047d8ff939adb118d0b617714c8
+EVIDENCE LEG=behavior scenario=typst-compile state=pass outputs=/work/results/raw-perf/unified-gates/typst-pgo-bolt-parity/behavior/typst-compile
+EVIDENCE LEG=determinism scenario=typst-compile state=pass mode=pdf-l2
+EVIDENCE LEG=outputs scenario=typst-compile state=pass mode=pdf-l2 metadata_only_bytes=92
+typst-compile anchor_median=17455108326 cand_median=17468494192 ratio=1.000767 anchor_cv=0.3977 cand_cv=0.8033
+EVIDENCE LEG=instr scenario=typst-compile ratio=1.000767 dev=0.000767 RATIO=1.000767 ANCHOR_MEDIAN=17455108326 CAND_MEDIAN=17468494192 ANCHOR_CV=0.3977 CAND_CV=0.8033
+EVIDENCE LEG=instr state=pass max_dev=0.000767
+EVIDENCE VERDICT=PASS

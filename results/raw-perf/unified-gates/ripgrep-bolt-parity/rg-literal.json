@@ -1,0 +1,8 @@
+{
+  "app": "ripgrep", "cell": "bolt", "gate": "parity",
+  "scenario": "rg-literal", "runs": 10, "warmup": 1, "pin": "6,7",
+  "event": "instructions", "perf": "/usr/sbin/perf", "interleaved": true,
+  "anchor":   {"path": "/work/artifacts/ripgrep/baseline/rg", "median": 4561866816, "cv_pct": 3.2411, "samples": [4558823647, 4906410917, 4560699806, 4562253882, 4653326716, 4561479750, 4799660938, 4558812363, 4559988493, 4676357233]},
+  "candidate":{"path": "/work/artifacts/ripgrep/bolt/rg", "median": 4552843670, "cv_pct": 1.5355, "samples": [4550518979, 4550468022, 4554195452, 4549634846, 4668021819, 4572131714, 4549262303, 4551491888, 4674678733, 4677195578]},
+  "ratio_median": 0.998022
+}

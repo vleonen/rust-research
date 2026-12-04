@@ -1,0 +1,6 @@
+# binding gate ruff/pgo vs anchor baseline (GATE_VERSION=1 m=0.07 leg_s_mode=report perf_mode=native)
+ruff-check anchor_median=110447119842 cand_median=83283809432 ratio=0.754060 anchor_cv=0.0169 cand_cv=0.0145
+EVIDENCE LEG=R scenario=ruff-check ratio=0.754060 RATIO=0.754060 ANCHOR_MEDIAN=110447119842 CAND_MEDIAN=83283809432 ANCHOR_CV=0.0169 CAND_CV=0.0145
+EVIDENCE LEG=R state=pass best_scenario=ruff-check best_ratio=0.754060 m=0.07 ratios: ruff-check:0.754060
+EVIDENCE LEG=S state=absent cand_cold=0 anchor_cold=0 mode=report
+EVIDENCE VERDICT=PASS leg_s_mode=report

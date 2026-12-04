@@ -1,35 +1,53 @@
 #!/usr/bin/env python3
 """Emit per-platform README-style markdown results tables, with hard-fail gates.
 
-Purpose: a machine-neutral assembler that prints, per platform, a
-ready-to-paste markdown block for the unified results table (5 scenario
-rows x 7 variant columns). Every number is cross-checked programmatically
-against the raw hyperfine JSONs and results.csv before it is printed, so no
-silently wrong number can appear. Any gate failure prints the cell id plus
-both conflicting values and exits non-zero.
+Purpose: a machine-neutral assembler for the unified Results section of
+README.md. Every number is cross-checked programmatically against the raw
+hyperfine JSONs and results.csv before it is printed, so no silently wrong
+number can appear. Any gate failure prints the cell id plus both conflicting
+values and exits non-zero.
 
-Cell grammar matches the published README results sections:
+Layout (D12, 2026-12-04): README carries ONE Results section in which the
+arm64 and x86_64 tables sit ADJACENT (back to back). This script does not
+print a whole section; it emits one platform's FRAGMENT (table + footnote
+notes + matrix-state sentence + verification-source line). Two transport
+modes exist:
+
+- `--out FILE` writes this platform's fragment to FILE as well as stdout.
+  This is how the x86_64 fragment crosses machines: the x86_64 host runs
+  `61 --platform bz-vl --out ...` on its own raw data and the file travels
+  to the arm64 host (scp). Machine-specific files are never synced; the
+  fragment file is transient plumbing, not repo content.
+- `--insert-into README.md --arm64-fragment F1 --x86_64-fragment F2`
+  replaces the content between the BEGIN/END markers in README.md with the
+  two fragments verbatim (arm64 first, then x86_64). The slot matching the
+  running platform must be byte-identical to the freshly computed fragment
+  (self-check), so the inserted tables are always script emissions of the
+  data this run validated. No hand transcription anywhere.
+
+Cell grammar matches the published README results tables:
 baseline cell `median · .text` (integers with thousands separators); every
 other cell `Δ% · .text` with the delta at one decimal (U+2212 minus) and
 `.text` from csv text_kb — including BOLT-family cells, whose `.text` is
 the BOLT output's `.text*` + `.bolt.org.text` total (preserved input text
-plus rewritten code) as the README already displays.
-BOLT-family cells carry `*`
-after the `.text` token; the row's best Δ% is bolded (only the Δ%, never the
-`.text` token); † renders `blocked†`; the ‡ cell takes Δ and `.text`
-verbatim from the archived csv row. Medians of non-baseline cells stay
-internal (gates 2–3) and are not displayed.
+plus rewritten code). BOLT-family cells carry `*` after the `.text` token;
+the row's best Δ% is bolded (only the Δ%, never the `.text` token); †
+renders `blocked†`; the ‡ cell takes Δ and `.text` verbatim from the
+archived csv row. Medians of non-baseline cells stay internal (gates 2–3)
+and are not displayed.
 
 Era rule: a table is single-era. It mixes exactly one measurement era — the
-raw JSONs plus the csv regenerated from them. Archived or native-era values
-enter a table only through the explicit CELL_STATUS map below (the ‡
-archived cell on opi6); they are never picked up silently from the csv.
+raw JSONs plus the csv regenerated from them. Archived values enter a table
+only through the explicit CELL_STATUS map below (the ‡ archived cell on
+arm64); they are never picked up silently from the csv.
 
-bz-vl fallback: if the csv lacks pgo-bolt rows, gate 4 falls back to
-results/pgo-bolt-x86.md and emits md-derived deltas for those cells
-without raw parsing (gates 2–3 are skipped for them). The path is dormant
-on bz-vl today — its working-tree csv carries the pgo-bolt rows — and exists
-only for that contingency.
+Gate-4 scope note (2026-12-04): results/pgo-bolt-x86.md is an ARCHIVED-
+era record. Its md-fallback path (emit a pgo-bolt cell the csv lacks,
+validated against the md) is kept for the contingency the csv lacks rows,
+and the md cross-check now applies only to those fallback cells — cross-
+checking csv-backed cells against the archived medians would compare two
+eras and fail by construction. With the unified csv carrying all rows the
+path is dormant by construction.
 
 Host independence: paths are repo-relative (--results-dir, default results,
 optionally rooted at $RSEARCH_ROOT like 60-report.py), the platform is a CLI
@@ -74,6 +92,8 @@ CSV_FIELDS = ["app", "scenario", "variant", "median_ms", "stddev_ms", "cv_pct",
 # hyperfine records the measuring machine's architecture in every JSON; a
 # platform's raw dir must carry that platform's architecture.
 PLATFORM_ARCH = {"opi6": "aarch64", "bz-vl": "x86_64"}
+# README fragment slot per platform (D12: arm64/x86_64 naming).
+PLATFORM_SLOT = {"opi6": "arm64", "bz-vl": "x86_64"}
 
 # Matrix: 5 scenario rows x 7 variants = 35 presented cells per platform.
 # Everything not listed in CELL_STATUS must exist as a raw measurement
@@ -82,11 +102,12 @@ PLATFORM_ARCH = {"opi6": "aarch64", "bz-vl": "x86_64"}
 #        value). Rendered "blocked†" per README convention.
 #   "‡"  archived pre-fix measurement: absent from raw; delta and .text
 #        taken verbatim from the csv row whose source starts with
-#        "archived" (provenance kept in the emitted footnote). On bz-vl the
-#        csv's archived ruff lto-pgo-bolt row is not container-era data
-#        (scripts/60-report.py emits its ARCHIVED_ROWS constant — the
-#        arm64 10,760.6 ms row — on every machine), so that cell is "†"
-#        there and the row is not emitted.
+#        "archived" (provenance kept in the emitted footnote). That archived
+#        row exists only in arm64 csvs: since the 2026-12-03 platform-
+#        conditional fix, 60-report.py injects its ARCHIVED_ROWS constant
+#        (the arm64 10,760.6 ms row) only when the raw data is aarch64
+#        (INCLUDE_ARCHIVED = IS_ARM), so the x86_64 csv carries measured
+#        rows only and the cell is "†" there.
 CELL_STATUS = {
     "opi6": {
         ("ruff", "ruff-check", "lto-pgo"): "†",
@@ -102,9 +123,6 @@ PRESENTED_CELLS = 35
 EXPECTED_MATRIX = {"opi6": (33, 1, 1), "bz-vl": (33, 0, 2)}
 
 # Footnote lines emitted under the table (README `\*` / † / ‡ convention).
-# README usage: the opi6 section consumes rows + matrix + footer only — its
-# detailed *†‡ legends are richer than these short notes. The bz-vl section
-# pastes rows + notes + matrix + footer verbatim.
 TABLE_NOTES = {
     "opi6": [
         "\\* BOLT outputs keep the original text (`.bolt.org.text`) plus the",
@@ -124,11 +142,16 @@ TABLE_NOTES = {
         "comparable to other variants.",
         "\\† ruff `lto-pgo` and ruff `lto-pgo-bolt` are condemned: the",
         "profile-use fat-LTO hang is structural on this toolchain (see",
-        'results/pgo-bolt-x86.md, "ruff finding"). The csv\'s "archived"',
-        "ruff lto-pgo-bolt row is not container-era data and is not emitted",
-        "here.",
+        'results/pgo-bolt-x86.md, "ruff finding").',
     ],
 }
+
+# README markers around the script-assembled results block (D12 adjacent
+# tables). --insert-into replaces everything between them.
+MARKER_BEGIN = ("<!-- BEGIN results tables: assembled by "
+                "scripts/61-unified-tables.py --insert-into; do not hand-edit -->")
+MARKER_END = "<!-- END results tables -->"
+
 
 def all_cells():
     """Every (app, scenario, variant) cell of the presented matrix, in order."""
@@ -220,9 +243,8 @@ def load_csv(results_dir, problems):
         for r in reader:
             key = (r["app"], r["scenario"], r["variant"])
             if key in indexed:
-                problems.append(
-                    f"GATE 0 (csv) FAIL: duplicate csv row for "
-                    f"{key[0]}/{key[1]}/{key[2]}")
+                problems.append(f"GATE 0 (csv) FAIL: duplicate csv row for "
+                                f"{key[0]}/{key[1]}/{key[2]}")
             indexed[key] = r
         return indexed
 
@@ -253,7 +275,7 @@ def gate_runs(rows, platform, problems):
 def gate_values(platform, raw_dir, rows, problems, skip=()):
     """Gates 2–3 for the 33 measured cells; †/‡ presence rules.
 
-    Cells in `skip` (bz-vl pgo-bolt cells the csv lacks, bound for the gate-4
+    Cells in `skip` (pgo-bolt cells the csv lacks, bound for the gate-4
     md fallback) are not csv-checked here. Returns per measured cell the
     median (seconds) and delta computed from raw with 60-report.py's exact
     float pipeline. Emission itself always uses csv values (csv is
@@ -276,21 +298,19 @@ def gate_values(platform, raw_dir, rows, problems, skip=()):
                 problems.append(
                     f"GATE 3 FAIL {cell}: cell is ‡ (archived) but a raw file "
                     f"exists: {f.name} — a re-measure supersedes the archived "
-                    f"row; update CELL_STATUS")
+                    "row; update CELL_STATUS")
             row = rows.get(key)
             if row is None:
                 problems.append(
                     f"GATE 3 FAIL {cell}: cell is ‡ but the csv has no row to "
-                    f"take the archived value from")
+                    "take the archived value from")
             elif not row["source"].startswith("archived"):
                 problems.append(
                     f"GATE 3 FAIL {cell}: cell is ‡ but csv source is "
                     f"'{row['source']}' (expected a row starting with "
-                    f"'archived')")
+                    "'archived')")
             continue
         # Measured cell: raw must parse and agree with csv, string-exact.
-        if key in skip:
-            continue
         try:
             med_s = load_raw_median(f)
         except Exception as e:
@@ -308,6 +328,12 @@ def gate_values(platform, raw_dir, rows, problems, skip=()):
                 continue
         # 60-report.py computes the delta in seconds; keep that exact pipeline.
         raw_deltas[key] = (med_s / base_s - 1) * 100
+        # skip cells (gate-4 md fallback) carry no csv row: their raw delta is
+        # exactly what gate 4 cross-checks against the md, so record it here
+        # before leaving (fix 2026-12-04: the earlier skip placement left
+        # raw_deltas unset and gate 4 hit a KeyError on the fallback path).
+        if key in skip:
+            continue
         row = rows.get(key)
         if row is None:
             problems.append(f"GATE 2 FAIL {cell}: no csv row for a measured cell")
@@ -329,7 +355,9 @@ def parse_pgo_bolt_x86(results_dir, problems):
     """Gate 4 source: medians from results/pgo-bolt-x86.md's bench table.
 
     Returns {(app, scenario, variant): median_ms} for baseline and pgo-bolt
-    rows (medians recorded at 1 decimal).
+    rows (medians recorded at 1 decimal). The md is an archived-era record;
+    it is read only when the csv actually lacks a pgo-bolt row (see
+    gate_pgo_bolt_x86).
     """
     path = results_dir / "pgo-bolt-x86.md"
     medians = {}
@@ -363,36 +391,31 @@ def parse_pgo_bolt_x86(results_dir, problems):
     return medians
 
 
-def gate_pgo_bolt_x86(raw_deltas, rows, md_medians, problems):
-    """Gate 4 (bz-vl only): cross-check computed pgo-bolt deltas against the
-    committed x86 record at its 1-decimal median precision (tolerance 0.06 pp;
-    the md medians are rounded to 0.1 ms, which the tolerance absorbs).
+def gate_pgo_bolt_x86(raw_deltas, rows, md_medians, fallback_cells, problems):
+    """Gate 4 (bz-vl only): cross-check the md-DERIVED deltas of the fallback
+    cells against the committed x86 record at its 1-decimal median precision
+    (tolerance 0.06 pp; the md medians are rounded to 0.1 ms, which the
+    tolerance absorbs).
 
-    Returns (footer source, fallback cells). The csv stays authoritative for
-    emission while it has the pgo-bolt rows; a cell the csv lacks is emitted
-    from the md instead (gates 2–3 skipped for it) and the footer says
-    "fallback: results/pgo-bolt-x86.md".
+    The check applies only to cells the csv lacks (the md would be their
+    emission source). Cells the csv carries are validated by gates 2–3
+    against raw; comparing them against the archived md would cross two
+    measurement eras, so they are not md-checked.
+
+    Returns the footer source. The csv stays authoritative for emission.
     """
-    fallback_cells = []
-    for app in APPS:
-        for scn in SCENARIOS[app]:
-            cell = f"{app}/{scn}/pgo-bolt"
-            key = (app, scn, "pgo-bolt")
-            expected = (md_medians[(app, scn, "pgo-bolt")]
-                        / md_medians[(app, scn, "baseline")] - 1) * 100
-            if key not in rows:
-                fallback_cells.append(key)
-                continue
-            computed = raw_deltas[key]
-            if abs(round(computed, 2) - expected) > 0.06:
-                problems.append(
-                    f"GATE 4 FAIL {cell} delta vs results/pgo-bolt-x86.md: "
-                    f"computed={round(computed, 2)} "
-                    f"md-derived={round(expected, 2)} (tolerance 0.06 pp)")
-    source = "csv"
-    if fallback_cells:
-        source = "fallback: results/pgo-bolt-x86.md"
-    return source, fallback_cells
+    for key in fallback_cells:
+        app, scn, _ = key
+        cell = f"{app}/{scn}/pgo-bolt"
+        expected = (md_medians[(app, scn, "pgo-bolt")]
+                    / md_medians[(app, scn, "baseline")] - 1) * 100
+        computed = raw_deltas[key]
+        if abs(round(computed, 2) - expected) > 0.06:
+            problems.append(
+                f"GATE 4 FAIL {cell} delta vs results/pgo-bolt-x86.md: "
+                f"computed={round(computed, 2)} "
+                f"md-derived={round(expected, 2)} (tolerance 0.06 pp)")
+    return "csv" if not fallback_cells else "fallback: results/pgo-bolt-x86.md"
 
 
 def fmt_int(x):
@@ -410,9 +433,8 @@ def emit_table(platform, rows, md_medians, fallback_cells):
 
     Cell grammar: baseline `median · .text`; every other cell `Δ% · .text`
     (Δ 1-decimal, .text from csv text_kb, `*` after the .text token on
-    BOLT-family cells, best Δ% per row bolded — the Δ% only). A bz-vl
-    fallback cell (csv lacks the row) has no text_kb to show and renders
-    `Δ% · —*`.
+    BOLT-family cells, best Δ% per row bolded — the Δ% only). A fallback
+    cell (csv lacks the row) has no text_kb to show and renders `Δ% · —*`.
     """
     lines = ["| Scenario | " + " | ".join(COLUMN_LABELS[v] for v in VARIANTS)
              + " |",
@@ -482,7 +504,7 @@ def emit_table(platform, rows, md_medians, fallback_cells):
                  f"{n_ddagger} ‡ / {n_dagger} † != expected {exp} for "
                  f"{platform}")
     lines.append("")
-    if platform == "opi6":
+    if n_ddagger:
         lines.append(f"Matrix state: {PRESENTED_CELLS} presented cells — "
                      f"{measured} measured from raw + {n_ddagger} ‡ archived "
                      "(csv row, source \"archived (a8e27ad)\") + "
@@ -490,9 +512,87 @@ def emit_table(platform, rows, md_medians, fallback_cells):
     else:
         lines.append(f"Matrix state: {PRESENTED_CELLS} presented cells — "
                      f"{measured} measured from raw + {n_dagger} † "
-                     "blocked/condemned (the csv's \"archived\" ruff "
-                     "lto-pgo-bolt row is not emitted).")
+                     "blocked/condemned.")
     return lines
+
+
+def compute(platform, results_dir):
+    """Run every gate; return (fragment lines, problems). Gates 0–6."""
+    raw_dir = results_dir / "raw"
+    problems = []
+    rows = load_csv(results_dir, problems)
+    gate_runs(rows, platform, problems)
+    # pgo-bolt cells the csv lacks fall back to the archived x86 record
+    # (gate 4); gate 2 must not flag them missing first. With the unified
+    # csv this set is empty by construction.
+    fallback_candidates = set()
+    if platform == "bz-vl" and rows:
+        for app in APPS:
+            for scn in SCENARIOS[app]:
+                key = (app, scn, "pgo-bolt")
+                if key not in rows:
+                    fallback_candidates.add(key)
+    ok = gate_inventory(raw_dir, platform, problems)
+    raw_deltas, md_medians, fallback_source = {}, {}, "csv"
+    fallback_cells = []
+    if ok and rows:
+        _, raw_deltas = gate_values(platform, raw_dir, rows, problems,
+                                    skip=fallback_candidates)
+        if fallback_candidates:
+            md_medians = parse_pgo_bolt_x86(results_dir, problems)
+            if md_medians and not problems:
+                fallback_source = gate_pgo_bolt_x86(
+                    raw_deltas, rows, md_medians,
+                    sorted(fallback_candidates), problems)
+                fallback_cells = sorted(fallback_candidates)
+    if problems:
+        return None, problems
+    lines = emit_table(platform, rows, md_medians, fallback_cells)
+    lines.append("")
+    if fallback_source == "csv":
+        lines.append("pgo-bolt verification source: csv (gates 2–3)")
+    else:
+        lines.append(f"pgo-bolt verification source: {fallback_source}")
+    lines.append("")
+    lines.append(f"Assembled by `python3 scripts/61-unified-tables.py "
+                 f"--platform {platform}` (hard-fail gates 0–6; every cell "
+                 "cross-checked against results/raw/).")
+    return lines, []
+
+
+def insert_into(readme_path, platform, own_lines, frag_paths):
+    """Splice the two fragments verbatim between the README markers."""
+    slot = PLATFORM_SLOT[platform]
+    own_text = "\n".join(own_lines) + "\n"
+    frags = {}
+    for key in ("arm64", "x86_64"):
+        p = frag_paths.get(key)
+        if not p:
+            sys.exit(f"--insert-into requires --arm64-fragment and "
+                     f"--x86_64-fragment (missing {key})")
+        text = Path(p).read_text()
+        # foreign-fragment guard: a fragment must look like a 61 emission
+        # (its own "Assembled by" provenance line, properly newline-ended).
+        if not text.endswith("\n") or "Assembled by" not in text:
+            sys.exit(f"insert refused: {key} fragment {p} does not look like "
+                     f"a 61 emission (missing 'Assembled by' line or no "
+                     f"trailing newline)")
+        frags[key] = text
+    if frags[slot] != own_text:
+        sys.exit(f"insert refused: the {slot} fragment file does not match "
+                 f"this run's validated output for platform {platform}")
+    text = readme_path.read_text()
+    if text.count(MARKER_BEGIN) != 1 or text.count(MARKER_END) != 1:
+        sys.exit(f"insert refused: expected exactly one pair of results "
+                 f"markers in {readme_path}")
+    b = text.index(MARKER_BEGIN) + len(MARKER_BEGIN)
+    e = text.index(MARKER_END)
+    block = (f"<!-- fragment:arm64 -->\n{frags['arm64']}"
+             f"<!-- fragment:x86_64 -->\n{frags['x86_64']}")
+    readme_path.write_text(text[:b] + "\n" + block + text[e:])
+    print(f"inserted arm64 + x86_64 fragments into {readme_path} "
+          f"({len(frags['arm64'].splitlines())} + "
+          f"{len(frags['x86_64'].splitlines())} lines)")
 
 
 def main():
@@ -503,49 +603,40 @@ def main():
                     help="which machine's data the results dir must hold")
     ap.add_argument("--results-dir", default="results",
                     help="results directory, repo-relative (default: results)")
+    ap.add_argument("--out",
+                    help="also write this platform's markdown fragment to "
+                         "this file (transport mode for cross-machine "
+                         "assembly)")
+    ap.add_argument("--insert-into", type=Path,
+                    help="splice the arm64 + x86_64 fragments into this "
+                         "README between the results markers (arm64 host "
+                         "run; self-checked against this platform's own "
+                         "output)")
+    ap.add_argument("--arm64-fragment",
+                    help="fragment file for the arm64 slot (required with "
+                         "--insert-into)")
+    ap.add_argument("--x86_64-fragment",
+                    help="fragment file for the x86_64 slot (required with "
+                         "--insert-into)")
     args = ap.parse_args()
 
     root = Path(os.environ.get("RSEARCH_ROOT", "."))
     results_dir = root / args.results_dir
-    raw_dir = results_dir / "raw"
 
-    problems = []
-    rows = load_csv(results_dir, problems)
-    gate_runs(rows, args.platform, problems)
-    # bz-vl only: pgo-bolt cells the csv lacks fall back to the committed x86
-    # record (gate 4); gate 2 must not flag them missing first.
-    fallback_candidates = set()
-    if args.platform == "bz-vl" and rows:
-        for app in APPS:
-            for scn in SCENARIOS[app]:
-                key = (app, scn, "pgo-bolt")
-                if key not in rows:
-                    fallback_candidates.add(key)
-    ok = gate_inventory(raw_dir, args.platform, problems)
-    raw_deltas, md_medians, fallback_source, fallback_cells = {}, {}, None, []
-    if ok and rows:
-        _, raw_deltas = gate_values(args.platform, raw_dir, rows, problems,
-                                    skip=fallback_candidates)
-        if args.platform == "bz-vl":
-            md_medians = parse_pgo_bolt_x86(results_dir, problems)
-            if md_medians and not problems:
-                fallback_source, fallback_cells = gate_pgo_bolt_x86(
-                    raw_deltas, rows, md_medians, problems)
-                fallback_cells = sorted(fallback_candidates)
-
+    lines, problems = compute(args.platform, results_dir)
     if problems:
         for p in problems:
             print(p, file=sys.stderr)
         sys.exit(1)
-
-    out = emit_table(args.platform, rows, md_medians, fallback_cells)
-    out.append("")
-    if args.platform == "bz-vl":
-        out.append(f"pgo-bolt verification source: {fallback_source}")
-    else:
-        out.append("pgo-bolt verification source: csv (gates 2–3; the "
-                   "results/pgo-bolt-x86.md cross-check applies to bz-vl only)")
-    print("\n".join(out))
+    out = "\n".join(lines)
+    print(out)
+    if args.out:
+        Path(args.out).write_text(out + "\n")
+        print(f"fragment written to {args.out}", file=sys.stderr)
+    if args.insert_into:
+        insert_into(args.insert_into, args.platform, lines,
+                    {"arm64": args.arm64_fragment,
+                     "x86_64": args.x86_64_fragment})
 
 
 if __name__ == "__main__":

@@ -31,9 +31,14 @@ Numbered scripts run in order — each stage depends on the previous:
 
 - Every script sources `scripts/env.sh`; run them by path from anywhere.
 - Re-runs are resumable by design: `40` skips variants whose
-  `artifacts/<app>/<variant>/<bin>` exists (delete it to force a rebuild);
-  `50` skips existing `results/raw/*.json` (delete to re-measure).
-  `RUNS`/`WARMUP` override bench defaults (30/2).
+  `artifacts/<app>/<variant>/<bin>` exists **and** passes the cheap
+  `85-artifact-gate.sh` re-check (BOLT cells additionally require the
+  recorded `PARENT_SHA256` to match the current parent artifact —
+  stale-child protection); delete `artifacts/<app>/<variant>` to force a
+  rebuild. `50` skips existing `results/raw/*.json` (delete to
+  re-measure) and refuses pgo/lto-pgo cells without a fresh `binding.pass`
+  and BOLT cells without a fresh `parity.pass` (stamp sha256 must match
+  the artifact). `RUNS`/`WARMUP` override bench defaults (30/2).
 - Single rebuild: `scripts/build-variant.sh <app> <variant>` with variants
   `baseline|lto|pgo|pgo-bolt|lto-pgo|bolt|lto-pgo-bolt`.
 - The app/scenario registry is two files: `scripts/apps.conf`
@@ -85,11 +90,15 @@ Numbered scripts run in order — each stage depends on the previous:
   baseline while `.text` stays large (the typst incident). Verify BOLT input
   binaries carry the intended codegen (`.text` fingerprint comparison).
 - typst must link with `-fuse-ld=lld` (ld.bfd OOMs with `--emit-relocs`);
-  handled per-app in `build-variant.sh`.
+  superseded 2026-12-04 — see the standing-rule bullet below (all apps
+  link with the from-source `ld.lld` now).
 - rustc bootstrap quirks: `profile-generate` only applies at **stage 2**;
-  `[target.<triple>] rustflags` **shadows** `[rust] rustflags`. On aarch64,
-  `--emit-relocs` is dropped from PGO instrument/use builds (linker
-  limitation); `-Wa,--emit-relocs` is invalid for GNU as.
+  `[target.<triple>] rustflags` **shadows** `[rust] rustflags`.
+  (Superseded 2026-12-04: the old claim "on aarch64, `--emit-relocs` is
+  dropped from PGO instrument/use builds" no longer holds — the unified
+  build generation links every artifact with the from-source `ld.lld`
+  pinned by `-B`, and `85-artifact-gate.sh` asserts `.rela.text` on every
+  landing. `-Wa,--emit-relocs` remains invalid for GNU as.)
 - Instrumented (`-Cprofile-generate`) app builds must never be copied to the
   artifact dir — a crash later in the cell would leave an instrumented binary
   that `40-build-all.sh` skips and `50-bench.sh` times as if it were the real
@@ -100,12 +109,58 @@ Numbered scripts run in order — each stage depends on the previous:
   BOLT output is the input's `.text` size-exact; content-level byte-exactness
   did not reproduce (0.29–0.63% patch clusters — see
   results/pgo-relocs-research.md)) **and** runtime instruction
-  counts (perf). On opi6, single-shot `-Cprofile-use` binds inertly in
-  fat-LTO builds (cargo 1.100.1/rustc 1.94.1 aarch64); the **primer
-  generate→use sequence in `build-variant.sh` fixes it** (probe B8,
-  `results/pgo-relocs-research.md`) — validated at scale for tokei/typst.
-  ruff cannot complete the recipe (rustc hangs in per-crate codegen with
-  `profile-use` active — structural). See `results/arm64-incidents.md`.
+  counts (perf).
+- Standing build rule — unified build generation (2026-12-04, adjudicated):
+  every artifact links with
+  `-Clink-arg=-B$LLVM_BIN -Clink-arg=-fuse-ld=lld -Clink-arg=-Wl,--emit-relocs`;
+  baseline/lto cells (and instrumented passes, unaffected either way) keep
+  `CARGO_PROFILE_RELEASE_STRIP=none`, while the `pgo`/`lto-pgo` USE passes
+  OMIT it (D10, 2026-12-04: the cargo-profile strip override makes
+  single-shot `-Cprofile-use` bind inertly on manifest-LTO apps — probe
+  table in `results/build-standardization-2026-12.md` §2; ripgrep is the
+  exception and binds either way). Artifacts land only via
+  `85-artifact-gate.sh` (`.rela.text` assert / BOLT lineage fingerprint,
+  linker-probe provenance, `--version`, sha256 record into
+  `profiles/<app>/<cell>/build.info`). PGO binding is gated, not forced:
+  `86-binding-gate.sh` (interleaved instruction-count leg + `.cold`
+  symbol leg, `LEG_S_MODE=report` for cargo cells per D6) stamps
+  `binding.pass`; run it after every pgo/lto-pgo landing. BOLT cells are
+  layout passes over
+  the parent's gated artifact (`bolt`←`baseline`, `pgo-bolt`←`pgo`,
+  `lto-pgo-bolt`←`lto-pgo`; no cargo invocation, no `-src` intermediates)
+  and are stamped by `87-bolt-parity-gate.sh` (instruction window D8
+  [−5%, +2%]; TRUE on opi6 since the 2026-12-04 U12b sync of bz-vl's 87
+  plus the re-stamp of all 11 opi6 BOLT cells under the D8 window).
+  `50-bench.sh` refuses
+  unstamped cells. The old primer generate→use recipe is REMOVED from
+  `build-variant.sh`; it stays reachable as the documented recovery
+  runbook: `git show 518f871:scripts/build-variant.sh` (lines 93–189).
+  Gate evidence goes to `results/raw-perf/unified-gates/` (never
+  `results/raw/`). Batch record:
+  `results/build-standardization-2026-12.md`. Gate placement: 85 runs
+  inside build-variant.sh (and as 40's cheap skip re-check); 86/87 are
+  never called by pipeline scripts — they run standalone through a
+  machine-local gitignored gate wrapper (exact wrapper commands in
+  README Reproducing).
+- Unified build generation batch — incident trail (2026-12-04, full
+  detail in `results/build-standardization-2026-12.md`): (1) gate
+  history — first x86_64 production pass found pgo binding INERT on 3/4
+  apps under the unified flag set (tokei 1.0735); U8b one-variable
+  probes isolated the cargo strip override (P3 no-STRIP binds 0.8464);
+  D10 removed it from use passes; arm64 E-series diagnostics converged
+  on the same culprit independently. (2) DEFECT-A: `$STRIP_ENV`
+  unquoted-assignment invalid bash, found independently on both
+  machines; DEFECT-B: 86 never set R_STATE on the leg-R success path
+  (all gates exit 4); DEFECT-C refuted — the 86 anchor map was correct,
+  U8's 'lto anchor' phrasing was report wording. (3) HAZARD-H1: synced
+  gate scripts carried mode 664 while exec'd directly — chmod 755 on
+  both machines pre-impact. (4) ruff/bolt omission on bz-vl: planner
+  dispatch spec truncated ruff's tail past pgo-bolt; caught by bench
+  Gate 1 FAIL at 32/33; closed by U8d (build + 87 + single-cell retime);
+  corrected preemptively in the arm64 ladder. (5) Gate-1 events: 32/33
+  FAIL (above) → PASS 33/33 after U8d; stale-csv Gate 2/3 rc=1 on
+  bz-vl was expected until csv regeneration. Lesson: dispatch specs
+  carry the full variant tail per app; Gate 1 is the net.
 - The PGO training profile for the `pgo`/`lto-pgo` cells is collected on
   this machine by the cell's own instrumented build (`lto-pgo`'s
   instrumented pass is itself fat-LTO) and merged to `app.profdata`, which
@@ -115,6 +170,12 @@ Numbered scripts run in order — each stage depends on the previous:
 - Study timing/sampling JSONs must never land in `results/raw/` —
   `61-unified-tables.py` Gate 1 expects exactly 33 files there. New studies
   write under `results/raw-perf/<study-dir>/` via explicit `OUTDIR`.
+  61-unified-tables.py's multi-batch FROZEN ruling is AMENDED as of
+  2026-12-04 (D12): the emit template was reworked (per-platform
+  fragments + `--insert-into` producing the adjacent arm64/x86_64
+  README tables; stale ARCHIVED_ROWS comment fixed; gate-4 md
+  cross-check narrowed to md-fallback cells). Gate 1 itself is
+  UNCHANGED (exactly 33 raw files per platform) — keep it that way.
 - `82-perf-record.sh` (and new `83-study-timing.sh`) on a new study:
   `OUTDIR` is mandatory and must point at the study dir. The default
   `OUTDIR` (`results/raw-perf/`) holds the committed hotspots/annotate

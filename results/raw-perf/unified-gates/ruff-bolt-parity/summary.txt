@@ -1,0 +1,10 @@
+# bolt parity gate ruff/bolt vs parent baseline (GATE_VERSION=1 perf_mode=native)
+EVIDENCE LEG=lineage state=pass bolt_org_text=17025472 parent_text=17025472
+EVIDENCE LEG=parent-sha state=pass sha=638944be1f78f06d8e08d79d134a8b6b954229c999cb7ea39123a6defe38d47f
+EVIDENCE LEG=behavior scenario=ruff-check state=pass outputs=/work/results/raw-perf/unified-gates/ruff-bolt-parity/behavior/ruff-check
+EVIDENCE LEG=determinism scenario=ruff-check state=pass mode=raw
+EVIDENCE LEG=outputs scenario=ruff-check state=pass mode=raw
+ruff-check anchor_median=110445871767 cand_median=108606285270 ratio=0.983344 anchor_cv=0.1768 cand_cv=0.1756
+EVIDENCE LEG=instr scenario=ruff-check ratio=0.983344 dev=-0.016656 RATIO=0.983344 ANCHOR_MEDIAN=110445871767 CAND_MEDIAN=108606285270 ANCHOR_CV=0.1768 CAND_CV=0.1756
+EVIDENCE LEG=instr state=pass max_pos_dev=0 max_neg_dev=-0.016656 window=D8[-5pct,+2pct]
+EVIDENCE VERDICT=PASS

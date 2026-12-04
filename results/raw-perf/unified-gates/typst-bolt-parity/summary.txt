@@ -1,0 +1,10 @@
+# bolt parity gate typst/bolt vs parent baseline (GATE_VERSION=1 perf_mode=native)
+EVIDENCE LEG=lineage state=pass bolt_org_text=20779572 parent_text=20779572
+EVIDENCE LEG=parent-sha state=pass sha=683d085dd61ada71e78cc57f3223b549f205afb0ac943abae941eebfd0bf7015
+EVIDENCE LEG=behavior scenario=typst-compile state=pass outputs=/work/results/raw-perf/unified-gates/typst-bolt-parity/behavior/typst-compile
+EVIDENCE LEG=determinism scenario=typst-compile state=pass mode=pdf-l2
+EVIDENCE LEG=outputs scenario=typst-compile state=pass mode=pdf-l2 metadata_only_bytes=92
+typst-compile anchor_median=20203804038 cand_median=20133877647 ratio=0.996539 anchor_cv=0.9363 cand_cv=0.7666
+EVIDENCE LEG=instr scenario=typst-compile ratio=0.996539 dev=-0.003461 RATIO=0.996539 ANCHOR_MEDIAN=20203804038 CAND_MEDIAN=20133877647 ANCHOR_CV=0.9363 CAND_CV=0.7666
+EVIDENCE LEG=instr state=pass max_pos_dev=0 max_neg_dev=-0.003461 window=D8[-5pct,+2pct]
+EVIDENCE VERDICT=PASS

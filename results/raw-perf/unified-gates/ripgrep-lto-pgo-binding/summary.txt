@@ -1,0 +1,8 @@
+# binding gate ripgrep/lto-pgo vs anchor lto (GATE_VERSION=1 m=0.03 leg_s_mode=report perf_mode=native)
+rg-literal anchor_median=4465552470 cand_median=4245822462 ratio=0.950794 anchor_cv=3.6406 cand_cv=0.9165
+EVIDENCE LEG=R scenario=rg-literal ratio=0.950794 RATIO=0.950794 ANCHOR_MEDIAN=4465552470 CAND_MEDIAN=4245822462 ANCHOR_CV=3.6406 CAND_CV=0.9165
+rg-regex anchor_median=9473393750 cand_median=8673236688 ratio=0.915536 anchor_cv=0.0852 cand_cv=0.0798
+EVIDENCE LEG=R scenario=rg-regex ratio=0.915536 RATIO=0.915536 ANCHOR_MEDIAN=9473393750 CAND_MEDIAN=8673236688 ANCHOR_CV=0.0852 CAND_CV=0.0798
+EVIDENCE LEG=R state=pass best_scenario=rg-regex best_ratio=0.915536 m=0.03 ratios: rg-literal:0.950794 rg-regex:0.915536
+EVIDENCE LEG=S state=absent cand_cold=0 anchor_cold=0 mode=report
+EVIDENCE VERDICT=PASS leg_s_mode=report

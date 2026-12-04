@@ -1,0 +1,8 @@
+{
+  "app": "tokei", "cell": "bolt", "gate": "parity",
+  "scenario": "tokei-kernel", "runs": 10, "warmup": 1, "pin": "6,7",
+  "event": "instructions", "perf": "/usr/sbin/perf", "interleaved": true,
+  "anchor":   {"path": "/work/artifacts/tokei/baseline/tokei", "median": 66501583728, "cv_pct": 0.0389, "samples": [66536941973, 66479301884, 66493646465, 66552036087, 66488651105, 66507273758, 66495893697, 66511077857, 66477855077, 66529577612]},
+  "candidate":{"path": "/work/artifacts/tokei/bolt/tokei", "median": 65693915463, "cv_pct": 0.0416, "samples": [65696977586, 65706636904, 65689653565, 65690853340, 65760009144, 65717546149, 65714729285, 65674173925, 65672351402, 65676186596]},
+  "ratio_median": 0.987855
+}
