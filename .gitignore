@@ -19,3 +19,19 @@ results/raw/
 results/raw-perf/unified-gates/**/behavior/
 scripts/__pycache__/
 .opencode/
+
+# large/binary blobs — never commit (AGENTS.md rule); exceptions only on explicit user request
+*.disasm
+*.so
+*.so.*
+*.a
+*.rlib
+*.rmeta
+*.profdata
+*.profraw
+*.fdata
+perf.data*
+core
+core.*
+compile_commands.json
+build.ninja

@@ -18,6 +18,16 @@ clones / container runtime state — never edit or commit them as repo content:
 - `artifacts/`, `profiles/`, `logs/`
 - `.container-rustup/`, `.container-cargo-registry/`, `.container-tools/`,
   `.container-tools-target/` (persistent container state)
+- Never add huge or binary files to git history — toolchains, build trees,
+  libraries (`*.so`, `*.a`, `*.rlib`, `*.rmeta`), disassembly dumps, perf
+  data, cores, or any blob above ~1 MB — unless the user explicitly
+  requests it. Build output belongs in the gitignored trees; bulk evidence
+  dumps stay on disk untracked or in external archives. (2026-12-04:
+  history rewritten with git-filter-repo to purge `.container-rustup/`,
+  `llvm/`, and `results/pgo-probe/*.disasm` — `.git` 215 MB → 1.1 MB.
+  Full pre-rewrite history bundle:
+  `~/rust-research-opi6-history.bundle`. Commit hashes cited in
+  `results/*.md` pre-date the rewrite.)
 
 App sources under `apps/` are upstream clones; deliberate manifest edits
 (e.g. typst `strip = true` removed for `--emit-relocs`) are documented in
@@ -134,7 +144,7 @@ Numbered scripts run in order — each stage depends on the previous:
   `50-bench.sh` refuses
   unstamped cells. The old primer generate→use recipe is REMOVED from
   `build-variant.sh`; it stays reachable as the documented recovery
-  runbook: `git show 518f871:scripts/build-variant.sh` (lines 93–189).
+  runbook: `git show c5ac09e:scripts/build-variant.sh` (lines 93–189).
   Gate evidence goes to `results/raw-perf/unified-gates/` (never
   `results/raw/`). Batch record:
   `results/build-standardization-2026-12.md`. Gate placement: 85 runs

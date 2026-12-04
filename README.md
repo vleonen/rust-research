@@ -56,7 +56,7 @@ stamped by `87-bolt-parity-gate.sh` (`parity.pass`). `50-bench.sh`
 refuses to measure unstamped cells. Gate evidence lives under
 `results/raw-perf/unified-gates/`. The old primer generate→use recipe is
 removed from `build-variant.sh`; it remains reachable in git as the
-documented recovery runbook: `git show 518f871:scripts/build-variant.sh`
+documented recovery runbook: `git show c5ac09e:scripts/build-variant.sh`
 (lines 93–189).
 
 All profile collection uses **instrumentation** (no `perf` sampling needed):
@@ -293,7 +293,7 @@ not `/tmp/opencode/bench.pdf` (host-only).
 > build, and every artifact carries relocs + the `-B`-pinned `ld.lld` from
 > a single `use` pass. This section is kept as the record of the
 > pre-unified mechanism; the recovery runbook is
-> `git show 518f871:scripts/build-variant.sh` (lines 93–189). Do not
+> `git show c5ac09e:scripts/build-variant.sh` (lines 93–189). Do not
 > reintroduce primer passes without a coordinator ruling.
 
 Single-shot `-Cprofile-use` binds inertly on this toolchain (x86_64
