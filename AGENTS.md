@@ -194,6 +194,12 @@ Numbered scripts run in order — each stage depends on the previous:
   README tables; stale ARCHIVED_ROWS comment fixed; gate-4 md
   cross-check narrowed to md-fallback cells). Gate 1 itself is
   UNCHANGED (exactly 33 raw files per platform) — keep it that way.
+  (2026-12-05, user-directed: emit template gained the LTO_MODE map —
+  effective LTO mode as the third results-cell field; fragments
+  re-inserted, which also refreshed the x86_64 ripgrep pgo-family rows
+  that the 2026-12-04 commit had carried stale, pre-dating the bz-vl
+  D10 rebuild/re-time. Probe record:
+  `results/lto-mode-manifest-probe.md`.)
 - `82-perf-record.sh` (and new `83-study-timing.sh`) on a new study:
   `OUTDIR` is mandatory and must point at the study dir. The default
   `OUTDIR` (`results/raw-perf/`) holds the committed hotspots/annotate

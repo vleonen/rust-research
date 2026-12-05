@@ -31,10 +31,11 @@ other cell `Δ% · .text` with the delta at one decimal (U+2212 minus) and
 `.text` from csv text_kb — including BOLT-family cells, whose `.text` is
 the BOLT output's `.text*` + `.bolt.org.text` total (preserved input text
 plus rewritten code). BOLT-family cells carry `*` after the `.text` token;
-the row's best Δ% is bolded (only the Δ%, never the `.text` token); †
-renders `blocked†`; the ‡ cell takes Δ and `.text` verbatim from the
-archived csv row. Medians of non-baseline cells stay internal (gates 2–3)
-and are not displayed.
+every cell ends with the effective in-binary LTO mode (LTO_MODE map,
+`—` = no LTO); the row's best Δ% is bolded (only the Δ%, never the
+`.text` token); † renders `blocked†` (with its mode); the ‡ cell takes Δ
+and `.text` verbatim from the archived csv row. Medians of non-baseline
+cells stay internal (gates 2–3) and are not displayed.
 
 Era rule: a table is single-era. It mixes exactly one measurement era — the
 raw JSONs plus the csv regenerated from them. Archived values enter a table
@@ -122,6 +123,34 @@ PRESENTED_CELLS = 35
 # platform -> (measured, archived ‡, blocked †) composition asserted by gate 5.
 EXPECTED_MATRIX = {"opi6": (33, 1, 1), "bz-vl": (33, 0, 2)}
 
+# Effective in-binary LTO mode per (app, variant): manifest [profile.release]
+# defaults x build recipe, identical on both hosts. Manifests: ripgrep has no
+# `lto` key (fat lives in its unused `release-lto` profile); ruff
+# `lto = "fat"` with codegen-units 16; tokei `lto = "thin"`; typst
+# `lto = "thin"` with codegen-units 1. The full-LTO recipe family forces
+# fat + cgu 1 via CARGO_PROFILE_RELEASE_* env; the baseline recipe's
+# CARGO_PROFILE_RELEASE_STRIP=none does NOT suppress the manifest `lto` key
+# (cargo 1.100.1 flag probe, 2026-12-05 — record:
+# results/lto-mode-manifest-probe.md). BOLT cells are layout passes over
+# the named parent artifact (bolt<-baseline, pgo-bolt<-pgo,
+# lto-pgo-bolt<-lto-pgo) and inherit its codegen. Rendered as the third cell
+# field; "—" = no LTO.
+LTO_MODE = {
+    "ripgrep": {"baseline": "—", "lto": "fat", "pgo": "—",
+                "lto-pgo": "fat", "bolt": "—", "pgo-bolt": "—",
+                "lto-pgo-bolt": "fat"},
+    "ruff": {v: "fat" for v in VARIANTS},
+    "tokei": {"baseline": "thin", "lto": "fat", "pgo": "thin",
+              "lto-pgo": "fat", "bolt": "thin", "pgo-bolt": "thin",
+              "lto-pgo-bolt": "fat"},
+    "typst": {"baseline": "thin", "lto": "fat", "pgo": "thin",
+              "lto-pgo": "fat", "bolt": "thin", "pgo-bolt": "thin",
+              "lto-pgo-bolt": "fat"},
+}
+# Cells carrying the superscript-a note: same fat mode as the app's baseline,
+# so the full-LTO delta there is codegen-unit width (16->1), not LTO on/off.
+LTO_MODE_NOTE_CELLS = {("ruff", "lto")}
+
 # Footnote lines emitted under the table (README `\*` / † / ‡ convention).
 TABLE_NOTES = {
     "opi6": [
@@ -135,6 +164,19 @@ TABLE_NOTES = {
         "pre-fix binary (csv source: `archived (a8e27ad)`); it measures",
         "fat-LTO + BOLT without effective PGO — see",
         "results/arm64-incidents.md.",
+        "\\· Third field = effective LTO mode of that binary (manifest",
+        "profile × recipe; identical on both hosts); `—` = no LTO. The",
+        "full-LTO family forces fat + cgu 1 via env; the STRIP env in the",
+        "baseline recipe does not suppress the manifest `lto` key (cargo",
+        "1.100.1 flag probe — results/lto-mode-manifest-probe.md). BOLT",
+        "binaries inherit their parent's codegen (layout passes); only",
+        "ripgrep's baseline is LTO-free.",
+        "\\ᵃ ruff's full-LTO cell keeps the same fat LTO as its baseline —",
+        "that column's ruff delta is codegen-unit width (default 16→1),",
+        "not LTO on/off; tokei/typst full-LTO deltas are thin→fat.",
+        "ripgrep has no manifest `lto` key — the manifest-level reason it",
+        "is the D10 binding exception (results/build-standardization-2026-12.md,",
+        "D10).",
     ],
     "bz-vl": [
         "\\* BOLT outputs keep the original text (`.bolt.org.text`) plus the",
@@ -143,6 +185,19 @@ TABLE_NOTES = {
         "\\† ruff `lto-pgo` and ruff `lto-pgo-bolt` are condemned: the",
         "profile-use fat-LTO hang is structural on this toolchain (see",
         'results/pgo-bolt-x86.md, "ruff finding").',
+        "\\· Third field = effective LTO mode of that binary (manifest",
+        "profile × recipe; identical on both hosts); `—` = no LTO. The",
+        "full-LTO family forces fat + cgu 1 via env; the STRIP env in the",
+        "baseline recipe does not suppress the manifest `lto` key (cargo",
+        "1.100.1 flag probe — results/lto-mode-manifest-probe.md). BOLT",
+        "binaries inherit their parent's codegen (layout passes); only",
+        "ripgrep's baseline is LTO-free.",
+        "\\ᵃ ruff's full-LTO cell keeps the same fat LTO as its baseline —",
+        "that column's ruff delta is codegen-unit width (default 16→1),",
+        "not LTO on/off; tokei/typst full-LTO deltas are thin→fat.",
+        "ripgrep has no manifest `lto` key — the manifest-level reason it",
+        "is the D10 binding exception (results/build-standardization-2026-12.md,",
+        "D10).",
     ],
 }
 
@@ -431,10 +486,12 @@ def fmt_delta(d):
 def emit_table(platform, rows, md_medians, fallback_cells):
     """Main table + footnotes + matrix sentence. Assumes every gate passed.
 
-    Cell grammar: baseline `median · .text`; every other cell `Δ% · .text`
-    (Δ 1-decimal, .text from csv text_kb, `*` after the .text token on
-    BOLT-family cells, best Δ% per row bolded — the Δ% only). A fallback
-    cell (csv lacks the row) has no text_kb to show and renders `Δ% · —*`.
+    Cell grammar: baseline `median · .text · mode`; every other cell
+    `Δ% · .text · mode` (Δ 1-decimal, .text from csv text_kb, `*` after the
+    .text token on BOLT-family cells, mode = LTO_MODE[app][v] with `—` for
+    no LTO, best Δ% per row bolded — the Δ% only; the ᵃ note rides the mode
+    on LTO_MODE_NOTE_CELLS). A fallback cell (csv lacks the row) has no
+    text_kb to show and renders `Δ% · —* · mode`.
     """
     lines = ["| Scenario | " + " | ".join(COLUMN_LABELS[v] for v in VARIANTS)
              + " |",
@@ -460,11 +517,14 @@ def emit_table(platform, rows, md_medians, fallback_cells):
             for v in VARIANTS:
                 key = (app, scn, v)
                 status = CELL_STATUS[platform].get(key)
+                mode = LTO_MODE[app][v]
+                note = " ᵃ" if (app, v) in LTO_MODE_NOTE_CELLS else ""
                 if v == "baseline":
                     cells.append(f"{fmt_int(rows[key]['median_ms'])} \u00b7 "
-                                 f"{fmt_int(rows[key]['text_kb'])}")
+                                 f"{fmt_int(rows[key]['text_kb'])} \u00b7 "
+                                 f"{mode}")
                 elif status == "†":
-                    cells.append("blocked\u2020")
+                    cells.append(f"blocked\u2020 \u00b7 {mode}")
                 else:
                     marker, star = "", ""
                     if status == "‡":
@@ -482,14 +542,15 @@ def emit_table(platform, rows, md_medians, fallback_cells):
                     if v == best_variant:
                         d = f"**{d}**"
                     # README marker placement: the ‡ rides the delta (as
-                    # README's −10.7%‡), the BOLT star rides the cell's last
-                    # token after the .text size, so bold close and star never
-                    # run together as three asterisks.
+                    # README's −10.7%‡), the BOLT star rides the cell's
+                    # .text token, and the mode is the final field, so bold
+                    # close, star and markers never run together.
                     if key in fallback_cells:
                         text = "\u2014"  # csv lacks the row: no text_kb to show
                     else:
                         text = fmt_int(rows[key]["text_kb"])
-                    cells.append(f"{d}{marker} \u00b7 {text}{star}")
+                    cells.append(f"{d}{marker} \u00b7 {text}{star} \u00b7 "
+                                 f"{mode}{note}")
             lines.append(f"| {scn} ({app}) | " + " | ".join(cells) + " |")
     lines.append("")
     lines.extend(TABLE_NOTES[platform])

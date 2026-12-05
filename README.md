@@ -26,10 +26,10 @@ Pinning is host-derived in `scripts/env.sh`.
 
 | Variant | Build config |
 |---|---|
-| `baseline` | `--release` defaults + universal artifact flags (see standing rule below) |
+| `baseline` | `--release` defaults + universal artifact flags (see standing rule below); the manifest `[profile.release]` LTO applies (ruff fat, tokei/typst thin — see the results-table footnotes) |
 | `lto` | `CARGO_PROFILE_RELEASE_LTO=fat`, `CODEGEN_UNITS=1`, + universal artifact flags |
 | `pgo` | `-Cprofile-generate` → training → `llvm-profdata merge` → `-Cprofile-use` + universal artifact flags (use pass omits the STRIP override — see standing rule) |
-| `pgo-bolt` | BOLT layout pass over the `pgo` artifact (no pipeline-injected LTO; ruff's manifest adds its own fat-LTO — see Caveats) |
+| `pgo-bolt` | BOLT layout pass over the `pgo` artifact (no pipeline-injected LTO; the parent's manifest LTO is inherited — ruff fat, tokei/typst thin) |
 | `lto-pgo` | LTO + PGO + universal artifact flags (use pass omits the STRIP override — see standing rule) |
 | `bolt` | BOLT layout pass over the `baseline` artifact |
 | `lto-pgo-bolt` | BOLT layout pass over the `lto-pgo` artifact |
@@ -94,14 +94,19 @@ results/           raw hyperfine JSON, results.csv, summary.md
 ## Results (unified build generation, 2026-12-04)
 
 One measurement era, one marked exception. Every measured cell below was
-produced by the unified build generation (standing rule above) in a
-single bench session per host on 2026-12-04: 33 measured cells per host,
-RUNS=30, WARMUP=2. The arm64 table's single ‡ row is NOT from this era —
+produced by the unified build generation (standing rule above) on
+2026-12-04: 33 measured cells per host, RUNS=30, WARMUP=2. One
+same-day supplement: the x86_64 ripgrep `pgo`-family cells were rebuilt
+under the D10 amendment and re-timed after their session, and the
+x86_64 table below carries the re-timed numbers (refresh note there).
+The arm64 table's single ‡ row is NOT from this era —
 it is the archived pre-standardization cell, carried only for matrix
 completeness and marked as archived in its footnote (provenance note
 below).
 Each cell: **Δ wall time vs baseline · binary `.text` size (KB, all
-`.text*` sections)**. Gates: every artifact passed `85`; every
+`.text*` sections) · effective LTO mode** (`—` = no LTO; the third field
+is the manifest × recipe result, not a per-cell measurement — see the
+footnotes under each table). Gates: every artifact passed `85`; every
 pgo/lto-pgo cell passed the `86` binding gate; every BOLT cell passed the
 `87` parity gate (behavioral outputs byte-identical to the parent cell,
 modulo typst PDF metadata). The full validation-leg scorecard, per-cell
@@ -117,11 +122,11 @@ gate evidence, and the cross-era drift analysis live in
 <!-- fragment:arm64 -->
 | Scenario | baseline | full-LTO | PGO | LTO+PGO | BOLT | PGO+BOLT | LTO+PGO+BOLT |
 |---|---|---|---|---|---|---|---|
-| rg-literal (ripgrep) | 1,334 · 2,427 | −1.5% · 2,258 | −3.3% · 2,263 | −5.8% · 2,009 | −1.6% · 4,926* | −4.6% · 4,609* | **−6.2%** · 4,072* |
-| rg-regex (ripgrep) | 2,366 · 2,427 | −1.1% · 2,258 | −5.1% · 2,263 | **−6.1%** · 2,009 | −2.7% · 4,926* | −5.2% · 4,609* | −6.0% · 4,072* |
-| ruff-check (ruff) | 11,955 · 16,626 | −0.7% · 15,361 | −23.4% · 15,214 | blocked† | −4.4% · 33,626* | **−23.9%** · 30,867* | −10.0%‡ · 35,336* |
-| tokei-kernel (tokei) | 4,785 · 2,161 | −0.0% · 1,895 | −26.6% · 1,938 | −19.6% · 1,750 | −9.7% · 4,372* | **−27.4%** · 3,934* | −20.1% · 3,538* |
-| typst-compile (typst) | 3,936 · 20,293 | −1.4% · 19,090 | −17.9% · 16,626 | −18.2% · 15,954 | −6.9% · 40,996* | −18.5% · 33,693* | **−18.8%** · 32,299* |
+| rg-literal (ripgrep) | 1,334 · 2,427 · — | −1.5% · 2,258 · fat | −3.3% · 2,263 · — | −5.8% · 2,009 · fat | −1.6% · 4,926* · — | −4.6% · 4,609* · — | **−6.2%** · 4,072* · fat |
+| rg-regex (ripgrep) | 2,366 · 2,427 · — | −1.1% · 2,258 · fat | −5.1% · 2,263 · — | **−6.1%** · 2,009 · fat | −2.7% · 4,926* · — | −5.2% · 4,609* · — | −6.0% · 4,072* · fat |
+| ruff-check (ruff) | 11,955 · 16,626 · fat | −0.7% · 15,361 · fat ᵃ | −23.4% · 15,214 · fat | blocked† · fat | −4.4% · 33,626* · fat | **−23.9%** · 30,867* · fat | −10.0%‡ · 35,336* · fat |
+| tokei-kernel (tokei) | 4,785 · 2,161 · thin | −0.0% · 1,895 · fat | −26.6% · 1,938 · thin | −19.6% · 1,750 · fat | −9.7% · 4,372* · thin | **−27.4%** · 3,934* · thin | −20.1% · 3,538* · fat |
+| typst-compile (typst) | 3,936 · 20,293 · thin | −1.4% · 19,090 · fat | −17.9% · 16,626 · thin | −18.2% · 15,954 · fat | −6.9% · 40,996* · thin | −18.5% · 33,693* · thin | **−18.8%** · 32,299* · fat |
 
 \* BOLT outputs keep the original text (`.bolt.org.text`) plus the
 reordered hot code, so their `.text` totals are not directly
@@ -133,6 +138,19 @@ results/arm64-incidents.md).
 pre-fix binary (csv source: `archived (a8e27ad)`); it measures
 fat-LTO + BOLT without effective PGO — see
 results/arm64-incidents.md.
+\· Third field = effective LTO mode of that binary (manifest
+profile × recipe; identical on both hosts); `—` = no LTO. The
+full-LTO family forces fat + cgu 1 via env; the STRIP env in the
+baseline recipe does not suppress the manifest `lto` key (cargo
+1.100.1 flag probe — results/lto-mode-manifest-probe.md). BOLT
+binaries inherit their parent's codegen (layout passes); only
+ripgrep's baseline is LTO-free.
+\ᵃ ruff's full-LTO cell keeps the same fat LTO as its baseline —
+that column's ruff delta is codegen-unit width (default 16→1),
+not LTO on/off; tokei/typst full-LTO deltas are thin→fat.
+ripgrep has no manifest `lto` key — the manifest-level reason it
+is the D10 binding exception (results/build-standardization-2026-12.md,
+D10).
 
 Matrix state: 35 presented cells — 33 measured from raw + 1 ‡ archived (csv row, source "archived (a8e27ad)") + 1 † blocked.
 
@@ -142,11 +160,11 @@ Assembled by `python3 scripts/61-unified-tables.py --platform opi6` (hard-fail g
 <!-- fragment:x86_64 -->
 | Scenario | baseline | full-LTO | PGO | LTO+PGO | BOLT | PGO+BOLT | LTO+PGO+BOLT |
 |---|---|---|---|---|---|---|---|
-| rg-literal (ripgrep) | 457 · 2,744 | −4.9% · 2,515 | −6.0% · 2,512 | −7.7% · 2,285 | −5.1% · 3,537* | −6.2% · 3,282* | **−8.1%** · 3,100* |
-| rg-regex (ripgrep) | 828 · 2,744 | −0.6% · 2,515 | −6.3% · 2,512 | **−7.1%** · 2,285 | −1.2% · 3,537* | −6.2% · 3,282* | −6.9% · 3,100* |
-| ruff-check (ruff) | 5,639 · 20,058 | +1.9% · 18,502 | **−22.5%** · 18,014 | blocked† | −0.8% · 26,418* | −22.2% · 24,138* | blocked† |
-| tokei-kernel (tokei) | 2,243 · 2,546 | +6.9% · 2,316 | **−20.4%** · 2,229 | −17.3% · 2,058 | −7.9% · 3,323* | −19.4% · 2,944* | −13.1% · 2,907* |
-| typst-compile (typst) | 1,648 · 24,086 | +0.6% · 22,718 | −8.1% · 19,777 | −9.6% · 18,951 | −2.6% · 27,103* | −8.7% · 22,812* | **−11.3%** · 21,986* |
+| rg-literal (ripgrep) | 457 · 2,744 · — | −4.9% · 2,515 · fat | −2.0% · 2,512 · — | −5.6% · 2,285 · fat | −5.1% · 3,537* · — | −4.2% · 3,282* · — | **−5.8%** · 3,099* · fat |
+| rg-regex (ripgrep) | 828 · 2,744 · — | −0.6% · 2,515 · fat | −4.3% · 2,512 · — | **−5.4%** · 2,285 · fat | −1.2% · 3,537* · — | −4.2% · 3,282* · — | −5.0% · 3,099* · fat |
+| ruff-check (ruff) | 5,639 · 20,058 · fat | +1.9% · 18,502 · fat ᵃ | **−22.5%** · 18,014 · fat | blocked† · fat | −0.8% · 26,418* · fat | −22.2% · 24,138* · fat | blocked† · fat |
+| tokei-kernel (tokei) | 2,243 · 2,546 · thin | +6.9% · 2,316 · fat | **−20.4%** · 2,229 · thin | −17.3% · 2,058 · fat | −7.9% · 3,323* · thin | −19.4% · 2,944* · thin | −13.1% · 2,907* · fat |
+| typst-compile (typst) | 1,648 · 24,086 · thin | +0.6% · 22,718 · fat | −8.1% · 19,777 · thin | −9.6% · 18,951 · fat | −2.6% · 27,103* · thin | −8.7% · 22,812* · thin | **−11.3%** · 21,986* · fat |
 
 \* BOLT outputs keep the original text (`.bolt.org.text`) plus the
 reordered hot code, so their `.text` totals are not directly
@@ -154,6 +172,19 @@ comparable to other variants.
 \† ruff `lto-pgo` and ruff `lto-pgo-bolt` are condemned: the
 profile-use fat-LTO hang is structural on this toolchain (see
 results/pgo-bolt-x86.md, "ruff finding").
+\· Third field = effective LTO mode of that binary (manifest
+profile × recipe; identical on both hosts); `—` = no LTO. The
+full-LTO family forces fat + cgu 1 via env; the STRIP env in the
+baseline recipe does not suppress the manifest `lto` key (cargo
+1.100.1 flag probe — results/lto-mode-manifest-probe.md). BOLT
+binaries inherit their parent's codegen (layout passes); only
+ripgrep's baseline is LTO-free.
+\ᵃ ruff's full-LTO cell keeps the same fat LTO as its baseline —
+that column's ruff delta is codegen-unit width (default 16→1),
+not LTO on/off; tokei/typst full-LTO deltas are thin→fat.
+ripgrep has no manifest `lto` key — the manifest-level reason it
+is the D10 binding exception (results/build-standardization-2026-12.md,
+D10).
 
 Matrix state: 35 presented cells — 33 measured from raw + 2 † blocked/condemned.
 
@@ -161,6 +192,17 @@ pgo-bolt verification source: csv (gates 2–3)
 
 Assembled by `python3 scripts/61-unified-tables.py --platform bz-vl` (hard-fail gates 0–6; every cell cross-checked against results/raw/).
 <!-- END results tables -->
+
+> **2026-12-05 refresh note (x86_64 table).** The ripgrep `pgo`-family
+> rows (8 cells: both ripgrep scenarios × `pgo`/`pgo-bolt`/`lto-pgo`/
+> `lto-pgo-bolt`) were refreshed from the same-day 2026-12-04 D10
+> rebuild of the bz-vl ripgrep family (binaries 17:44–17:50, re-time
+> 17:51–17:53, csv 18:38 bz-vl clock) — the originally committed
+> fragment predated that re-time. Every other number is unchanged from
+> the 2026-12-04 assembly. Backing data: bz-vl `results/raw/` + the
+> rule-10 `results.csv` (uncommitted by standing rule); both platforms'
+> emissions re-validated by `61-unified-tables.py` gates 0–6 and the
+> `--insert-into` self-check.
 
 ### Environment — arm64
 
@@ -212,14 +254,18 @@ Assembled by `python3 scripts/61-unified-tables.py --platform bz-vl` (hard-fail 
 
 ### Key findings (unified generation)
 
-- **PGO remains the dominant single lever on all four apps on both
-  architectures** (ruff ≈ −23%, tokei −20…−27%, typst −8…−18%;
-  ripgrep less, I/O- and memchr-bound on the literal scenario). The
-  per-cell numbers are the tables above.
+- **PGO remains the dominant single lever on all four apps on arm64 and
+  on x86_64 for ruff/tokei/typst** (ruff ≈ −23%, tokei −20…−27%, typst
+  −8…−18%; ripgrep less, I/O- and memchr-bound). The one x86_64
+  exception after the D10 ripgrep rebuild: on rg-literal, full-LTO
+  (−4.9%) and BOLT (−5.1%) edge PGO (−2.0%). The per-cell numbers are
+  the tables above.
 - **BOLT stacks on PGO without perturbing the instruction stream**:
   `pgo-bolt` executes within ±0.6% instructions of its `pgo` parent on
   every cell (gate `87` lineage is size-exact by construction — the
-  input IS the parent artifact), and wall deltas stay within ±1.4%.
+  input IS the parent artifact), and wall deltas stay within ±1.4% on
+  9 of 10 cells — the exception is x86_64 rg-literal at −2.3%
+  (ripgrep D10-rebuild re-time; refresh note under the x86_64 table).
 - **Full LTO on project-tuned baselines is mixed-to-neutral**
   (−4.9…+6.9% across cells and hosts; tokei's `lto` cell sits above
   baseline on the x86_64 host, roughly neutral on arm64).
@@ -348,15 +394,17 @@ measurement regime. Sources: `results/raw-perf/unified-gates/drift-opi6.txt`,
 tests) and `results/build-standardization-2026-12.md` (this batch's
 record).
 
-`pgo-bolt` vs `pgo` wall, unified generation (all cells within ±1.4% on
-both machines): arm64 −1.40% (rg-literal), −0.04% (rg-regex), −0.59%
-(ruff), −1.12% (tokei), −0.74% (typst); x86_64 −0.21%, +0.17%, +0.39%,
-+1.31%, −0.67% (same order). Same sources as above.
+`pgo-bolt` vs `pgo` wall, unified generation: arm64 −1.40% (rg-literal),
+−0.04% (rg-regex), −0.59% (ruff), −1.12% (tokei), −0.74% (typst);
+x86_64 −2.25% (rg-literal), 0.00% (rg-regex), +0.39% (ruff), +1.31%
+(tokei), −0.67% (typst). The x86_64 ripgrep pair reflects the D10
+rebuild + same-day re-time (refresh note under the x86_64 table); all
+other cells sit within ±1.4% on both machines. Same sources as above.
 
 Dropping LTO from the stack (`pgo-bolt` vs `lto-pgo-bolt`) still wins
 tokei on both machines (arm64 −9.1%, x86_64 −7.3%, relative), while LTO
 stays ahead on ripgrep (arm64 +1.68% literal / +0.90% regex; x86_64
-+2.02% / +0.82%) and edges typst toward the full triple (x86_64 +2.96%;
++1.70% / +0.80%) and edges typst toward the full triple (x86_64 +2.96%;
 arm64 +0.30%). ruff's sibling comparison runs against the archived ‡ row
 on arm64 (pre-fix binary, see the table note) and is blocked† on x86_64.
 
@@ -721,7 +769,9 @@ scripts/50-bench.sh           # aarch64 hosts: IMAGE=rust-research-env:aarch64-v
 python3 scripts/60-report.py  # results.csv + summary.md
 python3 scripts/61-unified-tables.py --platform opi6    # or bz-vl on the x86_64 host
 # README tables are script-assembled: on the arm64 host, emit both fragments
-# (the x86_64 one via ssh) and splice them:
+# (--out; the x86_64 one via ssh on the x86_64 host) and splice them:
+#   python3 scripts/61-unified-tables.py --platform opi6 --out a.md
+#   python3 scripts/61-unified-tables.py --platform bz-vl --out x.md  # on bz-vl
 #   python3 scripts/61-unified-tables.py --platform opi6 --arm64-fragment a.md \
 #     --x86_64-fragment x.md --insert-into README.md
 ```
