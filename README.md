@@ -173,10 +173,11 @@ Assembled by `python3 scripts/61-unified-tables.py --platform opi6` (hard-fail g
 reordered hot code, so their `.text` totals are not directly
 comparable to other variants.
 \† ruff `lto-pgo` and ruff `lto-pgo-bolt` stay blocked/condemned. The
-archived-era stall (three reproductions) did not reproduce on
-2026-12-05 under three constructions, including the archived flag
-shape; lto-pgo-bolt keeps its separate archived-input basis; see
-results/ruff-lto-pgo-hang.md.
+archived-era stall reproduced a 4th time (2026-12-05) in the real cell build
+(fresh in-cell profile, native, unified flow); three probe constructions with
+the recorded profile stayed clean; the suspected trigger is
+the profile-content × codegen-units=1 interaction (hypothesis); lto-pgo-bolt
+keeps its separate archived-input basis; see results/ruff-lto-pgo-hang.md.
 \· Third field = effective LTO mode of that binary (manifest
 profile × recipe; identical on both hosts); `—` = no LTO. The
 full-LTO family forces fat + cgu 1 via env; the STRIP env in the
@@ -374,6 +375,15 @@ The 2026-12-04 probe round refined the mechanism picture: with the
 unified flag set, the cargo-profile strip override — not the primer's
 absence — was what broke binding on manifest-LTO apps; see
 `results/build-standardization-2026-12.md`.
+
+Superseding note (2026-12-05, reproduction #4): the real cell build —
+native, unified flow, fresh in-cell profile — reproduced the stall.
+This refutes the archived-era-profile-content and image-vintage
+candidates above as necessary conditions. The warm-target state
+remains a live candidate; the profile-content × codegen-units=1
+interaction remains the suspected trigger (see the † note and
+`results/ruff-lto-pgo-hang.md`). See `results/ruff-lto-pgo-hang.md`
+(addendum).
 
 ## PGO+BOLT analysis (cross-arch)
 
@@ -772,7 +782,15 @@ artifact is preserved at `artifacts/typst/lto-pgo-bolt-old-invalid/`
   re-investigation: three clean reconstructions, bz-vl stalls
   contingent on archived-era state; the opi6 aarch64 verdict is
   untested; see `results/ruff-lto-pgo-hang.md`. Do not re-attempt
-  without a coordinator ruling.
+  without a coordinator ruling. Superseded in part 2026-12-05
+  (reproduction #4): the user-ruled real cell build — native,
+  unified flow, fresh in-cell profile — reproduced the stall; the
+  archived-era-profile-content and image-vintage candidates are
+  refuted as necessary conditions, and the warm-target state
+  remains a live candidate; the profile-content × codegen-units=1
+  interaction remains the suspected trigger (see the † note and
+  `results/ruff-lto-pgo-hang.md`); see `results/ruff-lto-pgo-hang.md`
+  (addendum).
 - Stretch phase: rustc self-optimization — EXECUTED as the 2026-12 study
   (bootstrap `scripts/25`/`26` flow rather than `rust.pgo` config; Phase 6
   above; record in `results/rustc-self-opt-2026-12.md`).

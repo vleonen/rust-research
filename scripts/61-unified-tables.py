@@ -187,10 +187,15 @@ TABLE_NOTES = {
         "reordered hot code, so their `.text` totals are not directly",
         "comparable to other variants.",
         "\\† ruff `lto-pgo` and ruff `lto-pgo-bolt` stay blocked/condemned. The",
-        "archived-era stall (three reproductions) did not reproduce on",
-        "2026-12-05 under three constructions, including the archived flag",
-        "shape; lto-pgo-bolt keeps its separate archived-input basis; see",
-        "results/ruff-lto-pgo-hang.md.",
+        "archived-era stall reproduced a 4th time (2026-12-05) in the real "
+            "cell build",
+        "(fresh in-cell profile, native, unified flow); three probe "
+            "constructions with",
+        "the recorded profile stayed clean; the suspected trigger is",
+        "the profile-content × codegen-units=1 interaction (hypothesis); "
+            "lto-pgo-bolt",
+        "keeps its separate archived-input basis; see "
+            "results/ruff-lto-pgo-hang.md.",
         "\\· Third field = effective LTO mode of that binary (manifest",
         "profile × recipe; identical on both hosts); `—` = no LTO. The",
         "full-LTO family forces fat + cgu 1 via env; the STRIP env in the",

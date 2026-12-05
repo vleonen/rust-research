@@ -200,6 +200,9 @@ Numbered scripts run in order — each stage depends on the previous:
   that the 2026-12-04 commit had carried stale, pre-dating the bz-vl
   D10 rebuild/re-time. Probe record:
   `results/lto-mode-manifest-probe.md`.)
+  (2026-12-05: a bz-vl 35-file amendment was provisionally landed and
+  reverted uncommitted the same day — shelved with the ruff unblock
+  attempt; see results/ruff-lto-pgo-hang.md.)
 - `82-perf-record.sh` (and new `83-study-timing.sh`) on a new study:
   `OUTDIR` is mandatory and must point at the study dir. The default
   `OUTDIR` (`results/raw-perf/`) holds the committed hotspots/annotate
