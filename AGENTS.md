@@ -72,9 +72,17 @@ Numbered scripts run in order — each stage depends on the previous:
   are not comparable (see `79-scaling-sweep-arm64.sh`).
 - App builds bypass rustup: `build-variant.sh` calls the stage1 rustc directly
   via `RUSTC=$RUST_SRC/build/$TRIPLE/stage1/bin/rustc`. Compile-time benches
-  (`70-compile-bench.sh`) instead use rustup toolchains `research-base` /
-  `research-pgo` / `research-pgo-bolt`, registered in the persistent container
-  rustup home `.container-rustup/`.
+  (`70-compile-bench.sh`) run the rustc-self-opt study harness: `research2-*`
+  rustup toolchains (`research2-rs-base` / `-rs-pgo` / `-rs-thin-lto-pgo`;
+  both BOLT toolchains absent — blocked cells), registered in the persistent
+  container rustup home `.container-rustup/`.
+- rustc-self-opt study: `25-build-rustc-pgo.sh` (MODE=base|pgo|thin bootstrap
+  flow), `26-bolt-rustc.sh` (parent-arg BOLT), `70`/`71` bench/report
+  harness, gates `88`/`89`/`90` + `rustc-self-opt-lib.sh`; study dir
+  `results/raw-perf/rustc-self-opt-2026-12/` ONLY (never `results/raw/`);
+  compile-bench legs deliberately UNPINNED per RS-A5 (do not pin them);
+  BOLT cells blocked on x86_64 (nondeterministic corruption — study
+  record); arm64 Phase B deferred.
 - aarch64 work runs containerized: `scripts/docker-run.sh <cmd...>` (image
   `rust-research-env:aarch64-v1.1` = pinned-digest base + `libssl-dev` +
   `pkg-config` for typst's openssl-sys; `docker/Dockerfile` documents the

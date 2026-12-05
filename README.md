@@ -538,72 +538,73 @@ regression on either host; the archived-era arm64 flip and this study's
 native-era x86_64 regression both sit inside the era-variance band
 documented in `results/build-standardization-2026-12.md`.
 
-## Phase 6 — rustc self-optimization (PGO)
+## Phase 6 — rustc self-optimization (rustc-self-opt-2026-12 study)
 
-The compiler itself was optimized with bootstrap-managed PGO
-(`rust.profile-generate` → training → `rust.profile-use`, stage2 flow) and
-registered as the `research-pgo` toolchain next to the plain `research-base`.
-Training workload: clean release builds of all four target apps.
+> Era tag: 2026-12 study. Supersedes the archived-era Phase 6 content
+> (kept in `results/compile-times.md`). Full record:
+> `results/rustc-self-opt-2026-12.md` (x86_64 Phase A; arm64 Phase B
+> DEFERRED pending a user-started phase).
 
-`scripts/70-compile-bench.sh` measures clean-release-build wall time of each
-app under both toolchains. Full per-app numbers: `results/compile-times.md`
-(x86_64 host; archived-era measurement, kept as the compiler-track
-record — no longer part of the app matrix).
+The compiler itself is an optimization target: a 5-cell matrix built by
+`scripts/25-build-rustc-pgo.sh` (`MODE=base|pgo|thin`) and
+`scripts/26-bolt-rustc.sh`, benched by `scripts/70-compile-bench.sh` +
+`scripts/71-compile-report.py`, and admitted only through the gate
+trilogy `88` (artifact) / `89` (binding) / `90` (driver parity) — the
+same methodology as the app-matrix 85/86/87 trilogy. Toolchain family:
+`research2-*`. Compile-bench legs run UNPINNED at default -j under
+pre-leg quiet checks (RS-A5; a pinned -j2 leg was evaluated and
+rejected: ~10x wall, wrong parallel-efficiency regime).
 
-Headline (that record): PGO cut clean-build wall time on all four apps
-(largest tokei, −16.6%); BOLT on the PGO'd compiler added a further
-−1…−2.5% on three of four apps; tokei gave back ~4 points of the PGO
-win — consistent with its parallel-efficiency sensitivity (case study
-above). The rustc executable is a thin launcher (~0.3 KB `.text`); the
-compiler code lives in `librustc_driver.so` — research-base 112,396 KB
-vs research-pgo 112,313 KB `.text` (PGO reshapes layout, size
-~unchanged).
+Landed and stamped: rs-base (plain stage2), rs-pgo (bootstrap PGO,
+trained on clean release builds of the four apps), rs-thin-lto-pgo
+(thin-LTO + PGO, own instrumented build and training). Headline (RUNS=5
+cold builds, unpinned; full table in the record): on the well-resolved
+legs (ruff/typst, cv 0.15-1.56%) PGO buys -2.2% to -3.4% and
+thin-LTO+PGO -2.4% to -4.6%; the ripgrep/tokei deltas (-7.1% to -11.3%)
+are PROVISIONAL (cv 11.9-19.2%), and the thin > pgo ordering is
+provisional on those two apps as well (point estimates only: a 0.3-1.3 pp
+gap on ruff/typst, ~1.3-1.8 SE).
 
-Caveats: the PGO profile was trained on exactly these four builds
-(train = test again), so gains on unseen workloads will be smaller than
-the upper bound shown here — rust-lang's own dist PGO reports
-single-digit percent wins on general workloads. The
-instrumented-training step also required two bootstrap quirks worth
-knowing: `profile-generate` only applies at **stage 2**, and
-`[target.<triple>] rustflags` **shadows** `[rust] rustflags`.
+Binding evidence: gate 89 Leg A (deterministic `.text` size+sha256
+difference vs the rs-base driver) proves profile consumption for rs-pgo
+(Leg B wall ratio 0.904 for rs-pgo, 0.885 for the thin cell, soft
+class on the cv guard); for
+rs-thin-lto-pgo, `lto="thin"` alone changes `.text`, so Leg A there
+shows thin-LTO codegen, not binding (RS-A11) — the wall ratio remains
+that cell's performance signal.
 
-### Phase 6b: BOLT of `librustc_driver` — completed after root-causing
+BLOCKED: both BOLT cells (rs-bolt = BOLT of rs-base; rs-pgo-bolt = BOLT
+of rs-pgo). Six post-RS-A9 strikes (three per parent: -j8/-j4/-j2 and
+-j4/-j4/-j2, 15 GiB swap present) failed identically in the training leg
+while the instrument always succeeded; the instrument logs carry the
+same degenerate-`.cold` signature the archived audit describes (for its
+era: 611 object-hash collisions / 391 functions skipped due to cold
+fragments) plus an identical "Failed to analyze 1411 relocations" count
+— correlation, not cause. Diagnosis by elimination; input-build
+dependence not excluded.
+The cells are blocked, not measured; the Phase-B BOLT port is descoped
+unless revived (gate 90 was never reached — no BOLT output exists).
 
-The first attempts crashed: the instrumented driver **SIGSEGVs rustc**
-deterministically (small build-script crates profiled fine; larger compiles
-crashed) and later produced a deterministic LLVM mid-end miscompile
-(`memchr` → `LLVM ERROR: Invalid size request on a scalable vector` from
-`ArgumentPromotionPass`).
+RS-A9 note: BOLT's relocation-mode instrument hard-requires FILE
+symbols, which the archived era got from `debuginfo-level-rustc = 1` in
+`bootstrap.toml` (alongside `debug = false`; line-table debuginfo leaves
+`.text` effectively unchanged). The repaired build scripts dropped that
+key, so the whole family was rebuilt for comparability before any
+timing.
 
-**Root cause** (gdb exit-breakpoint backtrace + relocation audit, full record
-in `results/segv-investigation.md`): **two independent issues, now separated**:
+### Phase 6b (archived): BOLT of `librustc_driver` — root-caused 2026-12-01
 
-1. **Training SIGSEGV** (regex-syntax, `-j24`, no swap): memory exhaustion —
-   each rustc process maps the ~836 MB instrumented driver plus its own heap;
-   24 concurrent processes exceeded the no-swap 30 GB host. Fixed by enabling
-   15 GiB swap; the identical training then passed. (An earlier note in this
-   file claimed the fix was an "emit-relocs LLVM rebuild" — that rebuild was a
-   silent no-op due to a cmake cache-skip bug and is NOT part of the fix.)
-2. **memchr miscompile** (`LLVM ERROR: Invalid size request on a scalable
-   vector`, deterministic): BOLT-rewrite corruption of this driver — present
-   even in a pure rewrite with all transforms disabled — associated with
-   degenerate zero-size `.cold` stubs carrying **zero relocations** and data
-   objects in their padding regions (611 object-hash collisions). A fresh
-   instrument+train cycle (with swap) produced a driver that passes memchr and
-   regex-syntax; BOLT rewriting this artifact is therefore *nondeterministically*
-   unreliable — validate every output.
-
-**Fix applied**: 15 GiB swap + fresh instrument/train/optimize cycle
-(`scripts/26-bolt-rustc.sh`). The aarch64 LLVM build keeps
-`-Wl,--emit-relocs` linker flags on LLVM's own tools; note `-Wa,--emit-relocs`
-is invalid for GNU as and was removed.
-
-Operational notes: instrumentation peak ~25.6 GB RSS — run with swap; objcopy
-`--strip-debug --keep-file-symbols` avoids the debuginfo OOM while keeping
-the FILE symbols BOLT requires; jemalloc `LD_PRELOAD` applies only to
-`llvm-bolt`. The full attempt history (including the invalid
-memory-pressure theory, refuted by a serial `-j1` reproduction) is preserved
-in `results/segv-investigation.md`.
+The archived-era BOLT debugging record is kept for its method, not for a
+landed cell: the training SIGSEGV was memory exhaustion (-j24
+instrumented builds, no swap; fixed with 15 GiB swap), and a
+deterministic memchr miscompile (`Invalid size request on a scalable
+vector`) was traced to degenerate zero-size `.cold` stubs carrying zero
+relocations in their padding regions — BOLT rewriting this driver is
+*nondeterministically* unreliable, so every output must be validated
+(`results/segv-investigation.md`). Operational notes that still apply:
+instrumentation peak ~25.6 GB RSS (run with swap); objcopy
+`--strip-debug --keep-file-symbols`; jemalloc `LD_PRELOAD` on llvm-bolt
+only.
 
 ## Input-binary integrity audit (archived generation)
 
@@ -705,9 +706,9 @@ artifact is preserved at `artifacts/typst/lto-pgo-bolt-old-invalid/`
   recorded in `results/arm64-incidents.md`; condemned on x86_64 per
   `results/pgo-bolt-x86.md`, "ruff finding"). Do not re-attempt without
   a coordinator ruling.
-- Stretch phase: rustc self-optimization via bootstrap `rust.pgo = "all"` +
-  `rust.bolt = true`, measured on compile times of the same apps (Phase 6
-  above; archived-era record).
+- Stretch phase: rustc self-optimization — EXECUTED as the 2026-12 study
+  (bootstrap `scripts/25`/`26` flow rather than `rust.pgo` config; Phase 6
+  above; record in `results/rustc-self-opt-2026-12.md`).
 
 ## Reproducing
 
