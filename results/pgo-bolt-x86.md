@@ -167,6 +167,19 @@ ruff/pgo-bolt built and benched cleanly. The profile-use hang is therefore
 fat-LTO-specific on bz-vl x86_64. ruff/lto-pgo and ruff/lto-pgo-bolt stay
 condemned; the fault is localized to fat-LTO x profile-use.
 
+2026-12-05 superseding note: the "fat-LTO-specific" isolation above is
+withdrawn. The pgo-bolt input shares the manifest fat-LTO codegen universe
+at cgu 16 — PB3 in `results/arm64-incidents.md`. It lacked the
+pipeline-injected fat-LTO + cgu=1 shape, not LTO itself. That pipeline
+shape now builds cleanly in three bz-vl reconstructions, including the
+archived flag shape (285/284/289 s; `logs/lto-pgo-probe/`). The
+archived-era x3 stalls were real (frozen logs, docker-top spins, freeze
+at `pyproject-toml`) but contingent on unrecoverable archived-era state.
+The native-era success (ruff lto-pgo 3,854.1 ms, -24.0%,
+`results/bz-vl-summary.md` line 32) stands. ruff/lto-pgo-bolt's condemned
+basis (archived arm64-era input, no container-era sibling) is unchanged.
+Full record: `results/ruff-lto-pgo-hang.md`.
+
 ## Operational notes
 
 - Builds launched with `IMAGE=rust-research-env:x86_64-v1.0`; the

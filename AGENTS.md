@@ -206,6 +206,12 @@ Numbered scripts run in order — each stage depends on the previous:
   artifacts backing the lto-pgo record — a default-path re-record that
   would touch existing artifacts refuses with exit 3 unless `FORCE=1`;
   the OUTDIR rule stays.
+- Cargo `Compiling` lines are per-package start markers; capture the
+  process table (pid/etimes/pcpu/rss/crate), not the log tail, to find a
+  stuck unit — a long-lived single rustc at ~100% CPU can be legitimate
+  fat-LTO codegen, so decide by RSS trend + crate identity + no-exit, not
+  log silence. (2026-12-05, ruff lto-pgo investigation:
+  `results/ruff-lto-pgo-hang.md`.)
 
 ## Measurement discipline
 

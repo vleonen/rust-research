@@ -406,3 +406,51 @@ rows in `results.csv`; `ruff/lto-pgo` remains the single blocked cell
 the earlier entries described the 6-variant matrix and stand as history.
 Bench log: `logs/pb4-bench-123023.log`; counter CSVs
 `results/raw-perf/perf-stat-ruff-ruff-check-{pgo-bolt,pgo-bolt-src}.csv`.
+
+## 2026-12-05 (bz-vl protocol) — the lto-pgo stall re-investigated: log-tail misattribution corrected; bz-vl stalls contingent; opi6 verdict untested
+
+A three-leg protocol on bz-vl rebuilt the ruff `lto-pgo` cell three
+times on 2026-12-05 under a process-table watcher. All three legs
+exited 0: the unified shape natively (285 s), the unified shape
+containerized (284 s), and the archived flag shape replayed on a
+fresh scratch target with the D10-retrain profile (289 s). Records:
+`logs/lto-pgo-probe/` on bz-vl. Full record:
+`results/ruff-lto-pgo-hang.md`.
+
+Correction A — log-tail misattribution: cargo `Compiling` lines are
+per-package START markers, not completion markers. The "last three
+`Compiling` lines" quoted for attempts 1–6 above were open STARTS,
+not the stall site. The ruff bin crate — the graph's only true
+fat-LTO unit — never started in the observed hangs: opi6 attempt 6
+(process-level evidence), the bz-vl frozen logs, and the docker-top
+spins; opi6 attempts 1, 3–5 carry log-tail and single-core evidence
+only. The spinner was one
+started-but-unfinished dependency crate. Reading a cargo log tail as
+the stall position was wrong; the discriminator is the process table
+(RSS trend + crate identity + no-exit), not the log.
+
+The bz-vl reproductions freeze deterministically with `pyproject-toml
+v0.13.5` last-started: two frozen-log reproductions (mtime == ctime,
+326/331 `Compiling` lines) and one session-noted reproduction. On
+opi6 only attempt 6 — the coordinator drop, not a counted stall
+(frozen 91 s after launch, 325 lines) — shows that tail; the
+confirmed opi6 stalls (attempts 4–5) freeze with a different
+three-crate tail (`ty_module_resolver`, `ruff_python_formatter`,
+`tikv-jemallocator`). `ruff_python_formatter` is the common element
+across the tails. `results/container-x86-parity.md` (bz-vl-local
+record) finding (c) adds docker-top evidence: 100%-single-core rustc
+codegen spins, one ~3 h 45 m, rc=124/137.
+
+The bz-vl stalls were real but contingent on unrecoverable
+archived-era state (warm-target fingerprint state, the pre-D10
+archived profile content, image vintage). They are not structural
+on x86_64 and not container-coupled. On opi6 the contingency set is
+less pinned: attempts 5–6 ran on fresh isolated targets, and the
+aarch64 stage1 toolchain itself is the untested wedge candidate.
+The blanket "structural" attribution carried by the entries above
+is withdrawn on bz-vl evidence; the opi6 aarch64 verdict is
+downgraded to untested (opi6 builds were out of scope for that
+batch).
+
+Status unchanged: ruff `lto-pgo` stays blocked. The launch ledger
+stays closed. Nothing in this entry reopens the cell.

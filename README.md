@@ -131,9 +131,12 @@ gate evidence, and the cross-era drift analysis live in
 \* BOLT outputs keep the original text (`.bolt.org.text`) plus the
 reordered hot code, so their `.text` totals are not directly
 comparable to other variants.
-\† ruff `lto-pgo` is blocked: the profile-use fat-LTO build stalls
-in rustc codegen of specific crates (six launches; see
-results/arm64-incidents.md).
+\† ruff `lto-pgo` is blocked: the archived-era launches stalled in
+rustc codegen (six launches: four stalls, one external interruption,
+one coordinator drop; see results/arm64-incidents.md). The 2026-12-05
+re-investigation did not reproduce it on bz-vl under three
+constructions, including the archived flag shape; the aarch64 wedge
+axis is untested; see results/ruff-lto-pgo-hang.md.
 \‡ ruff `lto-pgo-bolt` keeps its archived Dec-1 measurement of a
 pre-fix binary (csv source: `archived (a8e27ad)`); it measures
 fat-LTO + BOLT without effective PGO — see
@@ -169,9 +172,11 @@ Assembled by `python3 scripts/61-unified-tables.py --platform opi6` (hard-fail g
 \* BOLT outputs keep the original text (`.bolt.org.text`) plus the
 reordered hot code, so their `.text` totals are not directly
 comparable to other variants.
-\† ruff `lto-pgo` and ruff `lto-pgo-bolt` are condemned: the
-profile-use fat-LTO hang is structural on this toolchain (see
-results/pgo-bolt-x86.md, "ruff finding").
+\† ruff `lto-pgo` and ruff `lto-pgo-bolt` stay blocked/condemned. The
+archived-era stall (three reproductions) did not reproduce on
+2026-12-05 under three constructions, including the archived flag
+shape; lto-pgo-bolt keeps its separate archived-input basis; see
+results/ruff-lto-pgo-hang.md.
 \· Third field = effective LTO mode of that binary (manifest
 profile × recipe; identical on both hosts); `—` = no LTO. The
 full-LTO family forces fat + cgu 1 via env; the STRIP env in the
@@ -350,10 +355,21 @@ unconditionally (probe B8 recipe, `results/pgo-relocs-research.md`;
 de-guarded on x86_64). BOLT input builds were gated on `.text` size:
 `bolt_src <= 1.15 × lto-pgo`. ruff/lto-pgo and ruff/lto-pgo-bolt were
 not buildable under the archived containerized flow on this toolchain
-(profile-use codegen hang, reproduced ×3, matches the arm64 records) —
-this block remains structural in the unified generation (both cells stay
-blocked/condemned). The hang is fat-LTO-specific: ruff/pgo-bolt built
-cleanly without LTO, so the fault is localized to fat-LTO × profile-use.
+(profile-use codegen hang, reproduced ×3, matches the arm64 records).
+Both cells stay blocked/condemned (status unchanged). The old isolation
+claim was wrong: ruff/pgo-bolt's input is the pgo artifact, sharing the
+upstream manifest codegen universe ([profile.release] lto="fat" at
+codegen-units 16 — PB3 in `results/arm64-incidents.md`). It lacked the
+pipeline-injected fat-LTO + cgu=1 shape, not LTO itself. On 2026-12-05
+three reconstructions built cleanly on bz-vl with the recorded
+(D10-retrain) profile: the unified shape natively (285 s) and
+containerized (284 s), and the archived flag shape with a fresh
+scratch target (289 s). The historical stalls — all containerized
+cell builds — are therefore attributed to unrecoverable archived-era
+state (warm-target fingerprints, the archived-era profile content
+that pre-dates the D10 retrain, image vintage), not to the flag
+shape or the container.
+Isolation matrix and forensics: `results/ruff-lto-pgo-hang.md`.
 The 2026-12-04 probe round refined the mechanism picture: with the
 unified flag set, the cargo-profile strip override — not the primer's
 absence — was what broke binding on manifest-LTO apps; see
@@ -749,11 +765,14 @@ artifact is preserved at `artifacts/typst/lto-pgo-bolt-old-invalid/`
   host's historical ≤1.39% cross-cell bar is aspirational, not a gate.
 - tokei numbers may retain CV near 5% (syscall-heavy parallel walk);
   effects cross-checked by two independent runs.
-- ruff's `lto-pgo`/`lto-pgo-bolt` cells are structurally blocked on both
-  architectures (fat-LTO × profile-use codegen hang; six arm64 launches
-  recorded in `results/arm64-incidents.md`; condemned on x86_64 per
-  `results/pgo-bolt-x86.md`, "ruff finding"). Do not re-attempt without
-  a coordinator ruling.
+- ruff's `lto-pgo`/`lto-pgo-bolt` cells stay blocked on both
+  architectures (six arm64 launches recorded in
+  `results/arm64-incidents.md`; condemned on x86_64 per
+  `results/pgo-bolt-x86.md`, "ruff finding"). 2026-12-05
+  re-investigation: three clean reconstructions, bz-vl stalls
+  contingent on archived-era state; the opi6 aarch64 verdict is
+  untested; see `results/ruff-lto-pgo-hang.md`. Do not re-attempt
+  without a coordinator ruling.
 - Stretch phase: rustc self-optimization — EXECUTED as the 2026-12 study
   (bootstrap `scripts/25`/`26` flow rather than `rust.pgo` config; Phase 6
   above; record in `results/rustc-self-opt-2026-12.md`).

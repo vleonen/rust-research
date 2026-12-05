@@ -99,8 +99,9 @@ PLATFORM_SLOT = {"opi6": "arm64", "bz-vl": "x86_64"}
 # Matrix: 5 scenario rows x 7 variants = 35 presented cells per platform.
 # Everything not listed in CELL_STATUS must exist as a raw measurement
 # (33 cells). Per-platform on purpose — the same cell can differ.
-#   "†"  blocked structural: absent from raw (and from this table as a
-#        value). Rendered "blocked†" per README convention.
+#   "†"  blocked (see results/ruff-lto-pgo-hang.md): absent from raw
+#        (and from this table as a value). Rendered "blocked†" per
+#        README convention.
 #   "‡"  archived pre-fix measurement: absent from raw; delta and .text
 #        taken verbatim from the csv row whose source starts with
 #        "archived" (provenance kept in the emitted footnote). That archived
@@ -157,9 +158,12 @@ TABLE_NOTES = {
         "\\* BOLT outputs keep the original text (`.bolt.org.text`) plus the",
         "reordered hot code, so their `.text` totals are not directly",
         "comparable to other variants.",
-        "\\† ruff `lto-pgo` is blocked: the profile-use fat-LTO build stalls",
-        "in rustc codegen of specific crates (six launches; see",
-        "results/arm64-incidents.md).",
+        "\\† ruff `lto-pgo` is blocked: the archived-era launches stalled in",
+        "rustc codegen (six launches: four stalls, one external interruption,",
+        "one coordinator drop; see results/arm64-incidents.md). The 2026-12-05",
+        "re-investigation did not reproduce it on bz-vl under three",
+        "constructions, including the archived flag shape; the aarch64 wedge",
+        "axis is untested; see results/ruff-lto-pgo-hang.md.",
         "\\‡ ruff `lto-pgo-bolt` keeps its archived Dec-1 measurement of a",
         "pre-fix binary (csv source: `archived (a8e27ad)`); it measures",
         "fat-LTO + BOLT without effective PGO — see",
@@ -182,9 +186,11 @@ TABLE_NOTES = {
         "\\* BOLT outputs keep the original text (`.bolt.org.text`) plus the",
         "reordered hot code, so their `.text` totals are not directly",
         "comparable to other variants.",
-        "\\† ruff `lto-pgo` and ruff `lto-pgo-bolt` are condemned: the",
-        "profile-use fat-LTO hang is structural on this toolchain (see",
-        'results/pgo-bolt-x86.md, "ruff finding").',
+        "\\† ruff `lto-pgo` and ruff `lto-pgo-bolt` stay blocked/condemned. The",
+        "archived-era stall (three reproductions) did not reproduce on",
+        "2026-12-05 under three constructions, including the archived flag",
+        "shape; lto-pgo-bolt keeps its separate archived-input basis; see",
+        "results/ruff-lto-pgo-hang.md.",
         "\\· Third field = effective LTO mode of that binary (manifest",
         "profile × recipe; identical on both hosts); `—` = no LTO. The",
         "full-LTO family forces fat + cgu 1 via env; the STRIP env in the",
